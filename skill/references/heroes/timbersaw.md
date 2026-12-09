@@ -87,25 +87,25 @@ Book of the Dead, Trickster Cloak, Havoc Hammer, Paladin Sword, Timeless Relic, 
 ## Dota final items available
 Guardian Greaves, Arcane Blink, Overwhelming Blink, Pipe of Insight, Crimson Guard, Kaya and Sange, Crella's Crozier, Shiva's Guard, Octarine Core, Bloodstone, Assault Cuirass, Wind Waker, Aghanim's Scepter, Consecrated Wraps, Black King Bar, Aghanim's Shard
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Chakram — Pass damage & Damage per second (legendary): Pass damage 80/100/120/140, Damage per second 50/60/70/80.
-- Chakram — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Chakram — Radius (legendary): Radius 50/75/100/125.
-- Exposure Therapy — Mana restore (legendary): Mana restore 1/2/3/4.
-- Flamethrower — Damage per second & Width & Range (legendary): Damage per second 40/50/60/70, Width 30/45/60/75, Range 40/60/80/100.
-- Flamethrower — Duration (legendary): Duration 1.5/2/2.5/3.
-- Reactive Armor — Bonus armor & Bonus hp regen (legendary): Bonus armor 0.1/0.15/0.2/0.25, Bonus hp regen 0.1/0.15/0.2/0.25.
-- Reactive Armor — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Reactive Armor — Stack duration (legendary): Stack duration 1.25/1.5/1.75/2.
-- Reactive Armor — Max stacks (legendary): Max stacks 4/6/8/10.
-- Timber Chain — Cast range & Speed (legendary): Cast range 150/225/300/375, Speed 300/450/600/750.
-- Timber Chain — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Timber Chain — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Timber Chain — Radius & Damage (legendary): Radius 40/60/80/100, Damage 60/90/120/150.
-- Whirling Death — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Whirling Death — Damage & Tree bonus damage (legendary): Damage 80/120/160/200, Tree bonus damage 6/8/10/12.
-- Whirling Death — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Whirling Death — Radius & Attributes per unit hit (legendary): Radius 50/75/100/125, Attributes per unit hit 0.25/0.5/0.75/1.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Chakram — Pass damage & Damage per second (Legendary): Pass damage 80/100/120/140, Damage per second 50/60/70/80.
+- Chakram — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Chakram — Radius (Legendary): Radius 50/75/100/125.
+- Exposure Therapy — Mana restore (Legendary): Mana restore 1/2/3/4.
+- Flamethrower — Damage per second & Width & Range (Legendary): Damage per second 40/50/60/70, Width 30/45/60/75, Range 40/60/80/100.
+- Flamethrower — Duration (Legendary): Duration 1.5/2/2.5/3.
+- Reactive Armor — Bonus armor & Bonus hp regen (Legendary): Bonus armor 0.1/0.15/0.2/0.25, Bonus hp regen 0.1/0.15/0.2/0.25.
+- Reactive Armor — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Reactive Armor — Stack duration (Legendary): Stack duration 1.25/1.5/1.75/2.
+- Reactive Armor — Max stacks (Legendary): Max stacks 4/6/8/10.
+- Timber Chain — Cast range & Speed (Legendary): Cast range 150/225/300/375, Speed 300/450/600/750.
+- Timber Chain — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Timber Chain — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Timber Chain — Radius & Damage (Legendary): Radius 40/60/80/100, Damage 60/90/120/150.
+- Whirling Death — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Whirling Death — Damage & Tree bonus damage (Legendary): Damage 80/120/160/200, Tree bonus damage 6/8/10/12.
+- Whirling Death — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Whirling Death — Radius & Attributes per unit hit (Legendary): Radius 50/75/100/125, Attributes per unit hit 0.25/0.5/0.75/1.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Pick a tree beyond the pack before firing Timber Chain. Whirlwind Rig triggers at the latch and the arrival, so the chosen endpoint matters as much as the route.

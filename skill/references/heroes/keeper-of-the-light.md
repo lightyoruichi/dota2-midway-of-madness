@@ -88,24 +88,24 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Timeless Relic, Spell Pris
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Arcane Blink, Null Talisman, Crella's Crozier, Ristul's Devotion, Bloodstone, Pipe of Insight, Shiva's Guard, Gleipnir
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Blinding Light — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Blinding Light — Duration (legendary): Duration 1/1.5/2/2.5.
-- Blinding Light — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Blinding Light — Miss chance (legendary): Miss chance 10%/15%/20%/25%.
-- Bright Speed — Movement speed bonus (legendary): Movement speed bonus 0.5/0.75/1/1.25.
-- Chakra Magic — Cooldown (legendary): Cooldown adjustment 8/12/16/20.
-- Chakra Magic — Cooldown reduction (legendary): Cooldown reduction 0.5/0.75/1/1.25.
-- Chakra Magic — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Chakra Magic — Mana restore (legendary): Mana restore 40/60/80/100.
-- Illuminate — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Illuminate — Range (legendary): Range 150/225/300/375.
-- Illuminate — Max damage (legendary): Max damage 80/120/160/200.
-- Spirit Form — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Spirit Form — Duration (legendary): Duration 8/12/16/20.
-- Spirit Form — Illuminate heal (legendary): Illuminate heal 20%/30%/40%/50%.
-- Spirit Form — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Will-O-Wisp — Damage (legendary): Damage 80/120/160/200.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Blinding Light — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Blinding Light — Duration (Legendary): Duration 1/1.5/2/2.5.
+- Blinding Light — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Blinding Light — Miss chance (Legendary): Miss chance 10%/15%/20%/25%.
+- Bright Speed — Movement speed bonus (Legendary): Movement speed bonus 0.5/0.75/1/1.25.
+- Chakra Magic — Cooldown (Legendary): Cooldown adjustment 8/12/16/20.
+- Chakra Magic — Cooldown reduction (Legendary): Cooldown reduction 0.5/0.75/1/1.25.
+- Chakra Magic — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Chakra Magic — Mana restore (Legendary): Mana restore 40/60/80/100.
+- Illuminate — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Illuminate — Range (Legendary): Range 150/225/300/375.
+- Illuminate — Max damage (Legendary): Max damage 80/120/160/200.
+- Spirit Form — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Spirit Form — Duration (Legendary): Duration 8/12/16/20.
+- Spirit Form — Illuminate heal (Legendary): Illuminate heal 20%/30%/40%/50%.
+- Spirit Form — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Will-O-Wisp — Damage (Legendary): Damage 80/120/160/200.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Aim Illuminate down the approach before the pack reaches your team. Between waves, give Chakra Magic to the ally whose next cast you need, especially when Prayer Beads can reach a second hero.

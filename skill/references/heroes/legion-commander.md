@@ -83,26 +83,26 @@ Slippers of the Abyss, Treads of Ermacor, Watcher's Gaze, Penta-Edged Sword, Hav
 ## Dota final items available
 Daedalus, Overwhelming Blink, Assault Cuirass, Harpoon, Sange and Yasha, Satanic, Battle Fury, Black King Bar, Consecrated Wraps, Aghanim's Scepter, Crimson Guard, Radiance, Aghanim's Shard, Sabatons of Mordiggian, Butterfly, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Gladiators, Unite! — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Gladiators, Unite! — Bonus damage per unit kill & Bonus damage per captain kill & Max permanent damage per cast (legendary): Bonus damage per unit kill 0/1/1/1, Bonus damage per captain kill 0/3/6/9, Max permanent damage per cast 0/6/9/12.
-- Gladiators, Unite! — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Gladiators, Unite! — Radius & Duration (legendary): Radius 125/150/175/200, Duration 1/2/3/4.
-- Moment of Courage — Lifesteal (legendary): Lifesteal 12%/15%/18%/21%.
-- Moment of Courage — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Moment of Courage — Attack damage (legendary): Attack damage 20%/30%/40%/50%.
-- Outfight Them! — Armor (legendary): Armor 0.5/1/1.5/2.
-- Overwhelming Odds — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Overwhelming Odds — Bonus attack speed (legendary): Bonus attack speed 25/50/75/100.
-- Overwhelming Odds — Damage per creep & Damage per hero (legendary): Damage per creep 6/8/10/12, Damage per hero 30/45/60/75.
-- Overwhelming Odds — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Overwhelming Odds — Barrier per unit & Barrier per captain (legendary): Barrier per unit 9/12/15/18, Barrier per captain 40/60/80/100.
-- Overwhelming Odds — Barrier duration (legendary): Barrier duration 1/2/3/4.
-- Press The Attack — Duration (legendary): Duration 1/1.5/1.5/2.
-- Press The Attack — Hp regen (legendary): Hp regen 12/18/24/30.
-- Press The Attack — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Press The Attack — Bonus move speed (legendary): Bonus move speed 6%/8%/10%/12%.
-- Press The Attack — Radius (legendary): Radius 50/75/100/125.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Gladiators, Unite! — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Gladiators, Unite! — Bonus damage per unit kill & Bonus damage per captain kill & Max permanent damage per cast (Legendary): Bonus damage per unit kill 0/1/1/1, Bonus damage per captain kill 0/3/6/9, Max permanent damage per cast 0/6/9/12.
+- Gladiators, Unite! — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Gladiators, Unite! — Radius & Duration (Legendary): Radius 125/150/175/200, Duration 1/2/3/4.
+- Moment of Courage — Lifesteal (Legendary): Lifesteal 12%/15%/18%/21%.
+- Moment of Courage — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Moment of Courage — Attack damage (Legendary): Attack damage 20%/30%/40%/50%.
+- Outfight Them! — Armor (Legendary): Armor 0.5/1/1.5/2.
+- Overwhelming Odds — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Overwhelming Odds — Bonus attack speed (Legendary): Bonus attack speed 25/50/75/100.
+- Overwhelming Odds — Damage per creep & Damage per hero (Legendary): Damage per creep 6/8/10/12, Damage per hero 30/45/60/75.
+- Overwhelming Odds — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Overwhelming Odds — Barrier per unit & Barrier per captain (Legendary): Barrier per unit 9/12/15/18, Barrier per captain 40/60/80/100.
+- Overwhelming Odds — Barrier duration (Legendary): Barrier duration 1/2/3/4.
+- Press The Attack — Duration (Legendary): Duration 1/1.5/1.5/2.
+- Press The Attack — Hp regen (Legendary): Hp regen 12/18/24/30.
+- Press The Attack — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Press The Attack — Bonus move speed (Legendary): Bonus move speed 6%/8%/10%/12%.
+- Press The Attack — Radius (Legendary): Radius 50/75/100/125.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** With Pyrebrand, put Press the Attack on the ally standing in the densest group. Healing a distant backliner still helps them survive, but puts the burn out of reach.

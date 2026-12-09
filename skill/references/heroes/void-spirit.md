@@ -85,23 +85,23 @@ Wand of the Brine, Slippers of the Abyss, Treads of Ermacor, Book of the Dead, E
 ## Dota final items available
 Guardian Greaves, Daedalus, Mjollnir, Butterfly, Parasma, Satanic, Moon Shard, Crella's Crozier, Octarine Core, Bloodstone, Arcane Blink, Wind Waker, Gleipnir, Aghanim's Scepter, Aghanim's Shard, Black King Bar
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Aether Remnant — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Aether Remnant — Damage (legendary): Damage 90/125/180/225.
-- Aether Remnant — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Aether Remnant — Pull duration (legendary): Pull duration 0.6/0.8/1/1.2.
-- Astral Step — Charge restore time & Mana cost (legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Astral Step — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Astral Step — Range (legendary): Range 100/150/200/250.
-- Astral Step — Void mark damage & Movement slow (legendary): Void mark damage 100/150/200/250, Movement slow 20%/25%/30%/35%.
-- Dissimilate — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Dissimilate — Damage (legendary): Damage 100/150/200/250.
-- Dissimilate — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Intrinsic Edge — Secondary stat bonus & Attribute damage bonus (legendary): Secondary stat bonus 6%/9%/12%/15%, Attribute damage bonus 4%/6%/8%/10%.
-- Resonant Pulse — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Resonant Pulse — Base damage barrier & Barrier per captain hit & Barrier per unit hit (legendary): Base damage barrier 80/120/160/200, Barrier per captain hit 20/30/40/50, Barrier per unit hit 4/6/8/10.
-- Resonant Pulse — Damage (legendary): Damage 80/120/160/200.
-- Resonant Pulse — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Aether Remnant — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Aether Remnant — Damage (Legendary): Damage 90/125/180/225.
+- Aether Remnant — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Aether Remnant — Pull duration (Legendary): Pull duration 0.6/0.8/1/1.2.
+- Astral Step — Charge restore time & Mana cost (Legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Astral Step — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Astral Step — Range (Legendary): Range 100/150/200/250.
+- Astral Step — Void mark damage & Movement slow (Legendary): Void mark damage 100/150/200/250, Movement slow 20%/25%/30%/35%.
+- Dissimilate — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Dissimilate — Damage (Legendary): Damage 100/150/200/250.
+- Dissimilate — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Intrinsic Edge — Secondary stat bonus & Attribute damage bonus (Legendary): Secondary stat bonus 6%/9%/12%/15%, Attribute damage bonus 4%/6%/8%/10%.
+- Resonant Pulse — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Resonant Pulse — Base damage barrier & Barrier per captain hit & Barrier per unit hit (Legendary): Base damage barrier 80/120/160/200, Barrier per captain hit 20/30/40/50, Barrier per unit hit 4/6/8/10.
+- Resonant Pulse — Damage (Legendary): Damage 80/120/160/200.
+- Resonant Pulse — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** With Dimensional Blade, aim Astral Step to finish beside the pack instead of beyond melee reach. Turn your next attack through the group to spread the mark.

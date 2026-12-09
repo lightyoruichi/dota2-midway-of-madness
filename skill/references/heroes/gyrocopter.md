@@ -88,26 +88,26 @@ Treads of Ermacor, Ballista, Paladin Sword, Timeless Relic, Spell Prism, Elven T
 ## Dota final items available
 Hurricane Pike, Mjollnir, Desolator, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, Swift Blink, Kaya and Sange, Octarine Core, Shiva's Guard, Hydra's Breath, Aghanim's Scepter, Black King Bar, Aghanim's Shard, Wind Waker, Sabatons of Mordiggian
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Afterburner — Movespeed (heroes) & Movespeed (creeps) (legendary): Movespeed (heroes) 1/2/3/4, Movespeed (creeps) 0.5/1/1.5/2.
-- Call Down — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Call Down — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Call Down — Radius & Missile slow (legendary): Radius 50/75/100/125, Missile slow 15%/20%/25%/30%.
-- Call Down — Strikes & Missile damage (legendary): Strikes 1/2/3/4, Missile damage 150/200/250/300.
-- Flak Cannon — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Flak Cannon — Additional targets (legendary): Additional targets 2/3/4/5.
-- Flak Cannon — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Flak Cannon — Max attacks (legendary): Max attacks 1/2/3/4.
-- Homing Missile — Charge restore time & Mana cost (legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Homing Missile — Damage (legendary): Damage 110/205/300/395.
-- Homing Missile — Damage amplification & Damage amplification duration (legendary): Damage amplification 3%/4%/5%/6%, Damage amplification duration 1/2/3/4.
-- Homing Missile — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Rocket Barrage — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Rocket Barrage — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Rocket Barrage — Radius (legendary): Radius 45/85/125/165.
-- Rocket Barrage — Rockets per second (legendary): Rockets per second 3/4/5/6.
-- Side Gunner — Side gunners (legendary): Side gunners 0/0/0/1.
-- Side Gunner — Attack interval (legendary): Attack interval 0/10/15/20.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Afterburner — Movespeed (heroes) & Movespeed (creeps) (Legendary): Movespeed (heroes) 1/2/3/4, Movespeed (creeps) 0.5/1/1.5/2.
+- Call Down — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Call Down — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Call Down — Radius & Missile slow (Legendary): Radius 50/75/100/125, Missile slow 15%/20%/25%/30%.
+- Call Down — Strikes & Missile damage (Legendary): Strikes 1/2/3/4, Missile damage 150/200/250/300.
+- Flak Cannon — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Flak Cannon — Additional targets (Legendary): Additional targets 2/3/4/5.
+- Flak Cannon — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Flak Cannon — Max attacks (Legendary): Max attacks 1/2/3/4.
+- Homing Missile — Charge restore time & Mana cost (Legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Homing Missile — Damage (Legendary): Damage 110/205/300/395.
+- Homing Missile — Damage amplification & Damage amplification duration (Legendary): Damage amplification 3%/4%/5%/6%, Damage amplification duration 1/2/3/4.
+- Homing Missile — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Rocket Barrage — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Rocket Barrage — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Rocket Barrage — Radius (Legendary): Radius 45/85/125/165.
+- Rocket Barrage — Rockets per second (Legendary): Rockets per second 3/4/5/6.
+- Side Gunner — Side gunners (Legendary): Side gunners 0/0/0/1.
+- Side Gunner — Attack interval (Legendary): Attack interval 0/10/15/20.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Use Flak Cannon when several targets enter attack range together. With Rocket Rig, let a frontline ally carry the barrage while you keep firing from behind.

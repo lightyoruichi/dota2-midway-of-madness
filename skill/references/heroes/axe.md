@@ -86,24 +86,24 @@ Treads of Ermacor, Penta-Edged Sword, Havoc Hammer, Elven Tunic, Paladin Sword, 
 ## Dota final items available
 Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, Overwhelming Blink, Sange and Yasha, Harpoon, Consecrated Wraps, Radiance, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Wind Waker, Satanic, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Battle Hunger — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Battle Hunger — Duration (legendary): Duration 2/3/4/5.
-- Battle Hunger — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Battle Hunger — Lifesteal & Heal per second (legendary): Lifesteal 3%/5%/7%/9%, Heal per second 6/9/12/15.
-- Berserker's Call — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Berserker's Call — Radius & Duration (legendary): Radius 50/75/100/125, Duration 0.5/0.75/1/1.25.
-- Berserker's Call — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Berserker's Call — Bonus armor & Bonus attack speed (legendary): Bonus armor 6/9/12/15, Bonus attack speed 15/30/45/60.
-- Counter Helix — Damage (legendary): Damage 40/60/80/100.
-- Counter Helix — Attack damage reduction (legendary): Attack damage reduction 3/5/7/9.
-- Counter Helix — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Counter Helix — Radius (legendary): Radius 50/75/125/150.
-- Culling Blade — Damage (legendary): Damage 100/150/200/250.
-- Culling Blade — Leap distance & Cast range (legendary): Leap distance 100/175/250/325, Cast range 100/175/250/325.
-- Culling Blade — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Culling Blade — Speed bonus & Speed duration (legendary): Speed bonus 9%/12%/15%/18%, Speed duration 1/2/3/4.
-- One Man Army — Armor as strength (legendary): Armor as strength 20%/30%/40%/50%.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Battle Hunger — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Battle Hunger — Duration (Legendary): Duration 2/3/4/5.
+- Battle Hunger — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Battle Hunger — Lifesteal & Heal per second (Legendary): Lifesteal 3%/5%/7%/9%, Heal per second 6/9/12/15.
+- Berserker's Call — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Berserker's Call — Radius & Duration (Legendary): Radius 50/75/100/125, Duration 0.5/0.75/1/1.25.
+- Berserker's Call — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Berserker's Call — Bonus armor & Bonus attack speed (Legendary): Bonus armor 6/9/12/15, Bonus attack speed 15/30/45/60.
+- Counter Helix — Damage (Legendary): Damage 40/60/80/100.
+- Counter Helix — Attack damage reduction (Legendary): Attack damage reduction 3/5/7/9.
+- Counter Helix — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Counter Helix — Radius (Legendary): Radius 50/75/125/150.
+- Culling Blade — Damage (Legendary): Damage 100/150/200/250.
+- Culling Blade — Leap distance & Cast range (Legendary): Leap distance 100/175/250/325, Cast range 100/175/250/325.
+- Culling Blade — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Culling Blade — Speed bonus & Speed duration (Legendary): Speed bonus 9%/12%/15%/18%, Speed duration 1/2/3/4.
+- One Man Army — Armor as strength (Legendary): Armor as strength 20%/30%/40%/50%.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Taunt the front of the pack so attacks land on Axe and feed Counter Helix. Leave a low-health creep for Culling Blade if you have Executioner's Whetstone.

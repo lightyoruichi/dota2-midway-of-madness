@@ -93,24 +93,24 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Timeless Relic, Spell Pris
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Kaya and Sange, Octarine Core, Wind Waker, Consecrated Wraps, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Caduceus, Desolator, Daedalus, Arcane Blink, Hurricane Pike, Moon Shard, Monkey King Bar, Null Talisman
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Weave — Armor change per stack (legendary): Armor change per stack 0.4/0.6/0.8/1.
-- Nothl Projection — Cast range (legendary): Cast range 100/150/200/250.
-- Nothl Projection — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Nothl Projection — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Nothl Projection — Max duration (legendary): Max duration 2/3/4/5.
-- Poison Touch — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Poison Touch — Damage per second (legendary): Damage per second 6/9/12/15.
-- Poison Touch — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Poison Touch — Targets (legendary): Targets 6/9/12/15.
-- Shadow Wave — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Shadow Wave — Damage (legendary): Damage 30/45/60/75.
-- Shadow Wave — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Shadow Wave — Max targets & Max heal targets (legendary): Max targets 2/3/4/5, Max heal targets 2/3/4/5.
-- Shallow Grave — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Shallow Grave — Duration (legendary): Duration 0.4/0.6/0.8/1.
-- Shallow Grave — Heal amplify (legendary): Heal amplify 6%/9%/12%/15%.
-- Shallow Grave — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Weave — Armor change per stack (Legendary): Armor change per stack 0.4/0.6/0.8/1.
+- Nothl Projection — Cast range (Legendary): Cast range 100/150/200/250.
+- Nothl Projection — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Nothl Projection — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Nothl Projection — Max duration (Legendary): Max duration 2/3/4/5.
+- Poison Touch — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Poison Touch — Damage per second (Legendary): Damage per second 6/9/12/15.
+- Poison Touch — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Poison Touch — Targets (Legendary): Targets 6/9/12/15.
+- Shadow Wave — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Shadow Wave — Damage (Legendary): Damage 30/45/60/75.
+- Shadow Wave — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Shadow Wave — Max targets & Max heal targets (Legendary): Max targets 2/3/4/5, Max heal targets 2/3/4/5.
+- Shallow Grave — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Shallow Grave — Duration (Legendary): Duration 0.4/0.6/0.8/1.
+- Shallow Grave — Heal amplify (Legendary): Heal amplify 6%/9%/12%/15%.
+- Shallow Grave — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Keep the frontline within Shadow Wave's bounce range. With Dezun Charm, refresh the physical barrier as Weave stacks rise, and hold Shallow Grave for lethal pressure.

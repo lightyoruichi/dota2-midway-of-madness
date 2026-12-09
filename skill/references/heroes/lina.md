@@ -81,24 +81,24 @@ Wand of the Brine, Slippers of the Abyss, Treads of Ermacor, Book of the Dead, T
 ## Dota final items available
 Guardian Greaves, Daedalus, Mjollnir, Butterfly, Hurricane Pike, Hydra's Breath, Parasma, Satanic, Moon Shard, Yasha and Kaya, Crella's Crozier, Octarine Core, Bloodstone, Arcane Blink, Wind Waker, Gleipnir, Aghanim's Scepter, Black King Bar, Aghanim's Shard
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Dragon Slave — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Dragon Slave — Damage (legendary): Damage 60/90/120/150.
-- Dragon Slave — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Dragon Slave — Width & Dragon slave width end (legendary): Width 30/60/90/120, Dragon slave width end 30/60/90/120.
-- Fiery Soul — Attack speed bonus & Move speed bonus (legendary): Attack speed bonus 4/6/8/10, Move speed bonus 0.5%/0.75%/1%/1.25%.
-- Fiery Soul — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Fiery Soul — Max stacks (legendary): Max stacks 1/2/3/4.
-- Flame Cloak — Duration (legendary): Duration 1/2/3/4.
-- Flame Cloak — Spell amplification & Magic resistance (legendary): Spell amplification 6%/8%/10%/12%, Magic resistance 6%/8%/10%/12%.
-- Laguna Blade — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Laguna Blade — Damage (legendary): Damage 150/225/300/375.
-- Laguna Blade — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Light Strike Array — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Light Strike Array — Radius & Stun duration (legendary): Radius 50/75/100/125, Stun duration 0.4/0.6/0.8/1.
-- Light Strike Array — Damage (legendary): Damage 50/75/100/125.
-- Light Strike Array — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Slow Burn — Burn damage (legendary): Burn damage 3%/4%/5%/6%.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Dragon Slave — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Dragon Slave — Damage (Legendary): Damage 60/90/120/150.
+- Dragon Slave — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Dragon Slave — Width & Dragon slave width end (Legendary): Width 30/60/90/120, Dragon slave width end 30/60/90/120.
+- Fiery Soul — Attack speed bonus & Move speed bonus (Legendary): Attack speed bonus 4/6/8/10, Move speed bonus 0.5%/0.75%/1%/1.25%.
+- Fiery Soul — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Fiery Soul — Max stacks (Legendary): Max stacks 1/2/3/4.
+- Flame Cloak — Duration (Legendary): Duration 1/2/3/4.
+- Flame Cloak — Spell amplification & Magic resistance (Legendary): Spell amplification 6%/8%/10%/12%, Magic resistance 6%/8%/10%/12%.
+- Laguna Blade — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Laguna Blade — Damage (Legendary): Damage 150/225/300/375.
+- Laguna Blade — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Light Strike Array — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Light Strike Array — Radius & Stun duration (Legendary): Radius 50/75/100/125, Stun duration 0.4/0.6/0.8/1.
+- Light Strike Array — Damage (Legendary): Damage 50/75/100/125.
+- Light Strike Array — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Slow Burn — Burn damage (Legendary): Burn damage 3%/4%/5%/6%.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Clear the small wave with Dragon Slave, then turn toward the healthiest enemies before using Laguna Blade. Splintered Bolt sends its two extra strikes into the space in front of Lina.

@@ -86,28 +86,28 @@ Wand of the Brine, Book of the Dead, Havoc Hammer, Paladin Sword, Timeless Relic
 ## Dota final items available
 Guardian Greaves, Kaya and Sange, Crella's Crozier, Octarine Core, Bloodstone, Shiva's Guard, Arcane Blink, Overwhelming Blink, Wind Waker, Black King Bar, Assault Cuirass, Aghanim's Scepter, Aghanim's Shard, Boots of Bearing, Consecrated Wraps, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Quick Wit — Attack speed per intelligence (legendary): Attack speed per intelligence 0.25/0.5/0.75/1.
-- Ion Shell — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Ion Shell — Damage per second (legendary): Damage per second 20/30/40/50.
-- Ion Shell — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Ion Shell — Radius (legendary): Radius 30/40/50/60.
-- Normal Punch — Max damage (legendary): Max damage 100/150/200/250.
-- Normal Punch — Max stun duration & Max knockback distance (legendary): Max stun duration 0.5/0.75/1/1.25, Max knockback distance 50/75/100/125.
-- Surge — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Surge — Duration (legendary): Duration 1/1.5/2/2.5.
-- Surge — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Surge — Bonus movement speed (legendary): Bonus movement speed 50/75/100/125.
-- Surge — Trail damage per second (legendary): Trail damage per second 30/45/60/75.
-- Surge — Trail radius & Trail movement slow (legendary): Trail radius 30/45/60/75, Trail movement slow -10%/-15%/-20%/-25%.
-- Vacuum — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Vacuum — Damage (legendary): Damage 100/150/200/250.
-- Vacuum — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Vacuum — Radius (legendary): Radius 50/75/100/150.
-- Wall of Replica — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Wall of Replica — Replica damage outgoing & Replica damage & Wall duration (legendary): Replica damage outgoing 10/15/20/25, Replica damage 10%/15%/20%/25%, Wall duration 3/4/5/6.
-- Wall of Replica — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Wall of Replica — Damage & Slow duration (legendary): Damage 30/45/60/75, Slow duration 0.5/0.75/1/1.25.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Quick Wit — Attack speed per intelligence (Legendary): Attack speed per intelligence 0.25/0.5/0.75/1.
+- Ion Shell — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Ion Shell — Damage per second (Legendary): Damage per second 20/30/40/50.
+- Ion Shell — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Ion Shell — Radius (Legendary): Radius 30/40/50/60.
+- Normal Punch — Max damage (Legendary): Max damage 100/150/200/250.
+- Normal Punch — Max stun duration & Max knockback distance (Legendary): Max stun duration 0.5/0.75/1/1.25, Max knockback distance 50/75/100/125.
+- Surge — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Surge — Duration (Legendary): Duration 1/1.5/2/2.5.
+- Surge — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Surge — Bonus movement speed (Legendary): Bonus movement speed 50/75/100/125.
+- Surge — Trail damage per second (Legendary): Trail damage per second 30/45/60/75.
+- Surge — Trail radius & Trail movement slow (Legendary): Trail radius 30/45/60/75, Trail movement slow -10%/-15%/-20%/-25%.
+- Vacuum — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Vacuum — Damage (Legendary): Damage 100/150/200/250.
+- Vacuum — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Vacuum — Radius (Legendary): Radius 50/75/100/150.
+- Wall of Replica — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Wall of Replica — Replica damage outgoing & Replica damage & Wall duration (Legendary): Replica damage outgoing 10/15/20/25, Replica damage 10%/15%/20%/25%, Wall duration 3/4/5/6.
+- Wall of Replica — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Wall of Replica — Damage & Slow duration (Legendary): Damage 30/45/60/75, Slow duration 0.5/0.75/1/1.25.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Set Ion Shell at a choke with the Kaleidoscope, then Vacuum enemies into it. Cast Surge on the ally leaving the choke if the pack breaks through.

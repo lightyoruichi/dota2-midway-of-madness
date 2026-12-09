@@ -83,25 +83,25 @@ Slippers of the Abyss, Treads of Ermacor, Book of the Dead, Watcher's Gaze, Tric
 ## Dota final items available
 Hurricane Pike, Daedalus, Kaya and Sange, Octarine Core, Bloodstone, Gleipnir, Wind Waker, Aghanim's Scepter, Hydra's Breath, Black King Bar, Aghanim's Shard, Satanic, Caduceus, Mjollnir
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Boomstick — Max damage amp (legendary): Max damage amp 6%/9%/12%/18%.
-- Firesnap Cookie — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Firesnap Cookie — Impact damage (legendary): Impact damage 90/135/180/225.
-- Firesnap Cookie — Impact radius (legendary): Impact radius 50/75/100/125.
-- Firesnap Cookie — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Lil' Shredder — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Lil' Shredder — Attacks (legendary): Attacks 1/2/3/4.
-- Lil' Shredder — Base damage per shot & Attack damage (legendary): Base damage per shot 16/24/32/40, Attack damage 4%/6%/8%/10%.
-- Lil' Shredder — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Mortimer Kisses — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Mortimer Kisses — Firespit pool duration & Impact radius (legendary): Firespit pool duration 1.25/1.5/1.75/2, Impact radius 30/60/90/120.
-- Mortimer Kisses — Damage per glob & Burn dps (legendary): Damage per glob 80/120/160/200, Burn dps 20/30/40/50.
-- Mortimer Kisses — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Mortimer Kisses — Glob count (legendary): Glob count 1/2/3/4.
-- Scatterblast — Cast range & Point-blank range & Blast width end (legendary): Cast range 100/125/150/175, Point-blank range 50/75/100/125, Blast width end 50/75/100/125.
-- Scatterblast — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Scatterblast — Damage (legendary): Damage 90/135/180/225.
-- Scatterblast — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Boomstick — Max damage amp (Legendary): Max damage amp 6%/9%/12%/18%.
+- Firesnap Cookie — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Firesnap Cookie — Impact damage (Legendary): Impact damage 90/135/180/225.
+- Firesnap Cookie — Impact radius (Legendary): Impact radius 50/75/100/125.
+- Firesnap Cookie — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Lil' Shredder — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Lil' Shredder — Attacks (Legendary): Attacks 1/2/3/4.
+- Lil' Shredder — Base damage per shot & Attack damage (Legendary): Base damage per shot 16/24/32/40, Attack damage 4%/6%/8%/10%.
+- Lil' Shredder — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Mortimer Kisses — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Mortimer Kisses — Firespit pool duration & Impact radius (Legendary): Firespit pool duration 1.25/1.5/1.75/2, Impact radius 30/60/90/120.
+- Mortimer Kisses — Damage per glob & Burn dps (Legendary): Damage per glob 80/120/160/200, Burn dps 20/30/40/50.
+- Mortimer Kisses — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Mortimer Kisses — Glob count (Legendary): Glob count 1/2/3/4.
+- Scatterblast — Cast range & Point-blank range & Blast width end (Legendary): Cast range 100/125/150/175, Point-blank range 50/75/100/125, Blast width end 50/75/100/125.
+- Scatterblast — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Scatterblast — Damage (Legendary): Damage 90/135/180/225.
+- Scatterblast — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Set up Mortimer Kisses before the frontline gets pushed back. With Autocannon, keep aiming the bombardment at distant threats while the automatic Scatterblast handles a nearer enemy.

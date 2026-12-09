@@ -191,6 +191,8 @@ Note: A strong physical-team upgrade when Desolator is already doing work and th
 
 # Dota final items (41) — available per hero pool
 
+(limited offer) = site flag: shows up in the 20%-off Limited Offer slot.
+
 - **Aghanim's Scepter** 4200g, 4 slots (limited offer): +10 All attributes, +175 Health, +175 Mana. Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes. Recipe: Point Booster (1200) + Staff of Wizardry (1000) + Ogre Axe (1000) + Blade of Alacrity (1000) = 4200g. Heroes: arc_warden, axe, crystal_maiden, dark_seer, dazzle, gyrocopter, hoodwink, invoker, keeper_of_the_light, kez, kunkka, largo, legion_commander, lina, marci, mars, mirana, muerta, oracle, shredder, snapfire, sniper, spirit_breaker, techies, troll_warlord, ursa, venomancer, void_spirit, windrunner
 - **Arcane Blink** 6800g, 2 slots (limited offer): +25 Intelligence. Arcane Blink: Teleport to a target point up to 1400 units away. After teleportation, you restore 250 health and 100 mana. Arcane Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan. Recipe: blink-dagger + Mystic Staff (2800) + scroll 1750 = 6800g. Heroes: crystal_maiden, dark_seer, dazzle, invoker, keeper_of_the_light, lina, oracle, shredder, techies, void_spirit
 - **Assault Cuirass** 5125g, 3 slots (limited offer): +30 Attack speed, +10 Armor. Assault Aura: Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5. Radius: 1200 Recipe: buckler + Hyperstone (2000) + platemail + scroll 1300 = 5125g. Heroes: axe, dark_seer, kunkka, largo, legion_commander, mars, shredder, spirit_breaker

@@ -91,25 +91,25 @@ Treads of Ermacor, Ballista, Trickster Cloak, Spell Prism, Paladin Sword, Slippe
 ## Dota final items available
 Mjollnir, Daedalus, Hurricane Pike, Octarine Core, Monkey King Bar, Satanic, Black King Bar, Aghanim's Scepter, Aghanim's Shard, Swift Blink, Gleipnir, Bloodthorn, Moon Shard, Hydra's Breath, Eye of Skadi, Wind Waker
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Focus Fire — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Focus Fire — Duration (legendary): Duration 2/4/6/8.
-- Focus Fire — Damage reduction (legendary): Damage reduction 3%/6%/9%/12%.
-- Focus Fire — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Powershot — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Powershot — Arrow width & Range & Cast range (legendary): Arrow width 10/15/20/25, Range 200/300/400/500, Cast range 200/300/400/500.
-- Powershot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Powershot — Slow & Slow duration (legendary): Slow 5%/10%/15%/20%, Slow duration 0.5/1/1.5/2.
-- Shackleshot — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Shackleshot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Shackleshot — Shackle distance (legendary): Shackle distance 125/175/225/275.
-- Shackleshot — Shackle duration (legendary): Shackle duration 0.5/0.75/1/1.25.
-- Tailwind — Duration (legendary): Duration 0.25/0.5/0.75/1.
-- Tailwind — Move speed bonus per stack & Max movespeed (legendary): Move speed bonus per stack 4%/6%/8%/10%, Max movespeed 25/50/75/100.
-- Windrun — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Windrun — Duration (legendary): Duration 0.4/0.6/0.8/1.
-- Windrun — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Windrun — Move speed bonus (legendary): Move speed bonus 5%/10%/15%/20%.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Focus Fire — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Focus Fire — Duration (Legendary): Duration 2/4/6/8.
+- Focus Fire — Damage reduction (Legendary): Damage reduction 3%/6%/9%/12%.
+- Focus Fire — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Powershot — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Powershot — Arrow width & Range & Cast range (Legendary): Arrow width 10/15/20/25, Range 200/300/400/500, Cast range 200/300/400/500.
+- Powershot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Powershot — Slow & Slow duration (Legendary): Slow 5%/10%/15%/20%, Slow duration 0.5/1/1.5/2.
+- Shackleshot — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Shackleshot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Shackleshot — Shackle distance (Legendary): Shackle distance 125/175/225/275.
+- Shackleshot — Shackle duration (Legendary): Shackle duration 0.5/0.75/1/1.25.
+- Tailwind — Duration (Legendary): Duration 0.25/0.5/0.75/1.
+- Tailwind — Move speed bonus per stack & Max movespeed (Legendary): Move speed bonus per stack 4%/6%/8%/10%, Max movespeed 25/50/75/100.
+- Windrun — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Windrun — Duration (Legendary): Duration 0.4/0.6/0.8/1.
+- Windrun — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Windrun — Move speed bonus (Legendary): Move speed bonus 5%/10%/15%/20%.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** With Scattering Prism, vary your distance to control which enemies enter the firing radius. To concentrate on a Captain, move so fewer small creeps are in range.

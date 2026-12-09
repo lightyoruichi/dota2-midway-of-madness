@@ -83,23 +83,23 @@ Slippers of the Abyss, Elven Tunic, Paladin Sword, Giant's Ring, Minotaur Horn, 
 ## Dota final items available
 Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, Overwhelming Blink, Consecrated Wraps, Radiance, Wind Waker, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Ristul's Devotion, Octarine Core, Bracer
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Empowering Haste — Hero movespeed & Creep movespeed (legendary): Hero movespeed 2%/3%/4%/5%, Creep movespeed 1%/1.5%/2%/2.5%.
-- Bulldoze — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Bulldoze — Damage barrier (legendary): Damage barrier 50/75/100/125.
-- Bulldoze — Duration (legendary): Duration 1/1.5/2/2.5.
-- Bulldoze — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Bulldoze — Movement speed (legendary): Movement speed 3%/4%/5%/6%.
-- Charge of Darkness — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Charge of Darkness — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Charge of Darkness — Charge bonus speed (legendary): Charge bonus speed 50/75/100/125.
-- Greater Bash — Chance to bash (legendary): Chance to bash 2%/3%/4%/5%.
-- Greater Bash — Movement speed as damage (legendary): Movement speed as damage 6%/9%/12%/15%.
-- Greater Bash — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Nether Strike — Cast range (legendary): Cast range 100/150/200/250.
-- Nether Strike — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Nether Strike — Bonus damage (legendary): Bonus damage 50/75/100/125.
-- Nether Strike — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Empowering Haste — Hero movespeed & Creep movespeed (Legendary): Hero movespeed 2%/3%/4%/5%, Creep movespeed 1%/1.5%/2%/2.5%.
+- Bulldoze — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Bulldoze — Damage barrier (Legendary): Damage barrier 50/75/100/125.
+- Bulldoze — Duration (Legendary): Duration 1/1.5/2/2.5.
+- Bulldoze — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Bulldoze — Movement speed (Legendary): Movement speed 3%/4%/5%/6%.
+- Charge of Darkness — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Charge of Darkness — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Charge of Darkness — Charge bonus speed (Legendary): Charge bonus speed 50/75/100/125.
+- Greater Bash — Chance to bash (Legendary): Chance to bash 2%/3%/4%/5%.
+- Greater Bash — Movement speed as damage (Legendary): Movement speed as damage 6%/9%/12%/15%.
+- Greater Bash — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Nether Strike — Cast range (Legendary): Cast range 100/150/200/250.
+- Nether Strike — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Nether Strike — Bonus damage (Legendary): Bonus damage 50/75/100/125.
+- Nether Strike — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Target an enemy behind the pack so Charge of Darkness crosses the frontline. With Frenzied Whistle, check your mana and the far edge of the room before charging away from allies.

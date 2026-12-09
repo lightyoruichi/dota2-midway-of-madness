@@ -82,23 +82,23 @@ Slippers of the Abyss, Treads of Ermacor, Watcher's Gaze, Ballista, Elven Tunic,
 ## Dota final items available
 Hurricane Pike, Daedalus, Butterfly, Monkey King Bar, Mjollnir, Satanic, Eye of Skadi, Moon Shard, Swift Blink, Aghanim's Scepter, Aghanim's Shard, Hydra's Breath, Black King Bar, Sabatons of Mordiggian, Wind Waker, Kaya and Sange
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Assassinate — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Assassinate — Damage (legendary): Damage 150/225/300/375.
-- Assassinate — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Concussive Grenade — Damage & Knockback distance (legendary): Damage 50/100/150/200, Knockback distance 50/100/150/200.
-- Concussive Grenade — Radius & Move slow & Slow duration (legendary): Radius 25/50/75/100, Move slow 5%/10%/15%/20%, Slow duration 0.5/1/1.5/2.
-- Headshot — Damage & Max knockback distance (legendary): Damage 30/45/60/75, Max knockback distance 15/20/25/30.
-- Headshot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Headshot — Chance (legendary): Chance 4%/6%/8%/10%.
-- Keen Scope — Bonus damage (legendary): Bonus damage 0.25%/0.5%/0.75%/1%.
-- Shrapnel — Charge restore time & Mana cost (legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Shrapnel — Damage (legendary): Damage 16/24/32/40.
-- Shrapnel — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Shrapnel — Radius (legendary): Radius 50/75/100/125.
-- Take Aim — Active bonus attack range & Passive bonus attack range (legendary): Active bonus attack range 75/100/125/150, Passive bonus attack range 30/40/50/60.
-- Take Aim — Duration (legendary): Duration 1/2/3/4.
-- Take Aim — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Assassinate — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Assassinate — Damage (Legendary): Damage 150/225/300/375.
+- Assassinate — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Concussive Grenade — Damage & Knockback distance (Legendary): Damage 50/100/150/200, Knockback distance 50/100/150/200.
+- Concussive Grenade — Radius & Move slow & Slow duration (Legendary): Radius 25/50/75/100, Move slow 5%/10%/15%/20%, Slow duration 0.5/1/1.5/2.
+- Headshot — Damage & Max knockback distance (Legendary): Damage 30/45/60/75, Max knockback distance 15/20/25/30.
+- Headshot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Headshot — Chance (Legendary): Chance 4%/6%/8%/10%.
+- Keen Scope — Bonus damage (Legendary): Bonus damage 0.25%/0.5%/0.75%/1%.
+- Shrapnel — Charge restore time & Mana cost (Legendary): Charge restore time adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Shrapnel — Damage (Legendary): Damage 16/24/32/40.
+- Shrapnel — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Shrapnel — Radius (Legendary): Radius 50/75/100/125.
+- Take Aim — Active bonus attack range & Passive bonus attack range (Legendary): Active bonus attack range 75/100/125/150, Passive bonus attack range 30/40/50/60.
+- Take Aim — Duration (Legendary): Duration 1/2/3/4.
+- Take Aim — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Wait until you have a clear firing lane before activating Take Aim. Drum Magazine's attack speed only lasts for that window, so reposition before the first shot.

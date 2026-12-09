@@ -91,24 +91,24 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Havoc Hammer, Telescope, T
 ## Dota final items available
 Crella's Crozier, Shiva's Guard, Arcane Blink, Consecrated Wraps, Aghanim's Scepter, Guardian Greaves, Bloodstone, Wind Waker, Null Talisman, Gleipnir, Octarine Core, Black King Bar, Aghanim's Shard, Caduceus, Boots of Bearing
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Proximity Mines — Ability charges & Mana cost (legendary): Ability charges 0/0/1/2, Mana cost adjustment 0/0/8/10.
-- Proximity Mines — Damage (legendary): Damage 125/200/275/350.
-- Proximity Mines — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Proximity Mines — Explosion radius (legendary): Explosion radius 50/75/100/125.
-- M.A.D. — Mana pool as regen (legendary): Mana pool as regen 0.05%/0.1%/0.15%/0.2%.
-- Reactive Tazer — Bonus movement speed (legendary): Bonus movement speed 6%/8%/10%/12%.
-- Reactive Tazer — Damage (legendary): Damage 90/135/180/225.
-- Reactive Tazer — Buff duration (legendary): Buff duration 1/1.5/2/2.5.
-- Reactive Tazer — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Sticky Bomb — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Sticky Bomb — Damage (legendary): Damage 90/135/180/225.
-- Sticky Bomb — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Sticky Bomb — Stick radius & Explosion radius (legendary): Stick radius 50/75/100/125, Explosion radius 50/75/100/125.
-- Blast Off! — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Blast Off! — Full damage (legendary): Full damage 120/180/240/300.
-- Blast Off! — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Blast Off! — Explosion radius (legendary): Explosion radius 50/75/100/125.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Proximity Mines — Ability charges & Mana cost (Legendary): Ability charges 0/0/1/2, Mana cost adjustment 0/0/8/10.
+- Proximity Mines — Damage (Legendary): Damage 125/200/275/350.
+- Proximity Mines — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Proximity Mines — Explosion radius (Legendary): Explosion radius 50/75/100/125.
+- M.A.D. — Mana pool as regen (Legendary): Mana pool as regen 0.05%/0.1%/0.15%/0.2%.
+- Reactive Tazer — Bonus movement speed (Legendary): Bonus movement speed 6%/8%/10%/12%.
+- Reactive Tazer — Damage (Legendary): Damage 90/135/180/225.
+- Reactive Tazer — Buff duration (Legendary): Buff duration 1/1.5/2/2.5.
+- Reactive Tazer — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Sticky Bomb — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Sticky Bomb — Damage (Legendary): Damage 90/135/180/225.
+- Sticky Bomb — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Sticky Bomb — Stick radius & Explosion radius (Legendary): Stick radius 50/75/100/125, Explosion radius 50/75/100/125.
+- Blast Off! — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Blast Off! — Full damage (Legendary): Full damage 120/180/240/300.
+- Blast Off! — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Blast Off! — Explosion radius (Legendary): Explosion radius 50/75/100/125.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Mine the approach while the room is quiet. Throw Sticky Bomb into a tightly packed wave so the two weaker bombs from Cluster Charge still have targets nearby.

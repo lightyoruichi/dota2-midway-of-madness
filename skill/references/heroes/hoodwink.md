@@ -89,27 +89,27 @@ Wand of the Brine, Treads of Ermacor, Book of the Dead, Watcher's Gaze, Trickste
 ## Dota final items available
 Daedalus, Crella's Crozier, Wind Waker, Swift Blink, Aghanim's Scepter, Yasha and Kaya, Hurricane Pike, Octarine Core, Butterfly, Guardian Greaves, Mjollnir, Hydra's Breath, Gleipnir, Black King Bar, Aghanim's Shard, Caduceus
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Acorn Shot — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Acorn Shot — Bonus damage & Base damage (legendary): Bonus damage 45/75/105/145, Base damage 5%/10%/15%/20%.
-- Acorn Shot — Bounce count (legendary): Bounce count 1/2/3/4.
-- Acorn Shot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Bushwhack — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Bushwhack — Total damage (legendary): Total damage 90/135/180/225.
-- Bushwhack — Radius (legendary): Radius 50/75/100/125.
-- Bushwhack — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Decoy — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Decoy — Sharpshooter damage & Bushwhack radius (legendary): Sharpshooter damage 15%/25%/30%/35%, Bushwhack radius 50/75/100/125.
-- Hunter's Boomerang — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Hunter's Boomerang — Damage & Spell amplification (legendary): Damage 100/150/200/250, Spell amplification 2%/3%/4%/5%.
-- Mistwoods Wayfarer — Redirect chance (legendary): Redirect chance 5%/10%/15%/20%.
-- Scurry — Buff duration (legendary): Buff duration 2/2.5/3/3.5.
-- Scurry — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Scurry — Bonus movement speed (legendary): Bonus movement speed 10%/12%/14%/16%.
-- Sharpshooter — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Sharpshooter — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Sharpshooter — Max damage (legendary): Max damage 350/525/700/875.
-- Acorn Shot — Augment Amplifier (legendary): Increases the power of Acorn Shot Augments in this item by 25%/50%/75%/100%.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Acorn Shot — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Acorn Shot — Bonus damage & Base damage (Legendary): Bonus damage 45/75/105/145, Base damage 5%/10%/15%/20%.
+- Acorn Shot — Bounce count (Legendary): Bounce count 1/2/3/4.
+- Acorn Shot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Bushwhack — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Bushwhack — Total damage (Legendary): Total damage 90/135/180/225.
+- Bushwhack — Radius (Legendary): Radius 50/75/100/125.
+- Bushwhack — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Decoy — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Decoy — Sharpshooter damage & Bushwhack radius (Legendary): Sharpshooter damage 15%/25%/30%/35%, Bushwhack radius 50/75/100/125.
+- Hunter's Boomerang — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Hunter's Boomerang — Damage & Spell amplification (Legendary): Damage 100/150/200/250, Spell amplification 2%/3%/4%/5%.
+- Mistwoods Wayfarer — Redirect chance (Legendary): Redirect chance 5%/10%/15%/20%.
+- Scurry — Buff duration (Legendary): Buff duration 2/2.5/3/3.5.
+- Scurry — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Scurry — Bonus movement speed (Legendary): Bonus movement speed 10%/12%/14%/16%.
+- Sharpshooter — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Sharpshooter — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Sharpshooter — Max damage (Legendary): Max damage 350/525/700/875.
+- Acorn Shot — Augment Amplifier (Legendary): Increases the power of Acorn Shot Augments in this item by 25%/50%/75%/100%.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Aim Bushwhack where the pack will bunch up beside a tree. If you have Squirrel Scope, save Sharpshooter for the Captain's last sliver of health to earn the permanent spell bonus.

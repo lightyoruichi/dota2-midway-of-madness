@@ -94,26 +94,26 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Timeless Relic, Spell Pris
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Caduceus, Arcane Blink, Ethereal Blade, Crella's Crozier, Bloodstone, Shiva's Guard
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Diviner's Deck — Cards pulled (legendary): Cards pulled 0/0/0/1.
-- False Promise — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- False Promise — Duration (legendary): Duration 1/2/3/4.
-- False Promise — Delayed heal amplification (legendary): Delayed heal amplification 15%/30%/45%/60%.
-- False Promise — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Fate's Edict — Cast range & Mana cost (legendary): Cast range 100/150/200/250, Mana cost adjustment 4/6/8/10.
-- Fate's Edict — Charge restore time (legendary): Charge restore time adjustment 8/12/16/20.
-- Fate's Edict — Damage reduction (legendary): Damage reduction 6%/9%/12%/15%.
-- Fate's Edict — Duration (legendary): Duration 0.5/1/1.5/2.
-- Fortune's End — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Fortune's End — Damage (legendary): Damage 50/100/150/200.
-- Fortune's End — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Fortune's End — Min root duration & Max root duration & Radius (legendary): Min root duration 0.25/0.5/0.75/1, Max root duration 0.25/0.5/0.75/1, Radius 50/75/100/125.
-- Purifying Flames — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Purifying Flames — Damage (legendary): Damage 90/135/180/225.
-- Purifying Flames — Heal per second & Total heal (legendary): Heal per second 5/10/15/20, Total heal 50/100/150/200.
-- Purifying Flames — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Rain of Destiny — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Rain of Destiny — Damage/heal per second & Duration & Radius (legendary): Damage/heal per second 5/10/15/20, Duration 1/2/3/4, Radius 50/100/150/200.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Diviner's Deck — Cards pulled (Legendary): Cards pulled 0/0/0/1.
+- False Promise — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- False Promise — Duration (Legendary): Duration 1/2/3/4.
+- False Promise — Delayed heal amplification (Legendary): Delayed heal amplification 15%/30%/45%/60%.
+- False Promise — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Fate's Edict — Cast range & Mana cost (Legendary): Cast range 100/150/200/250, Mana cost adjustment 4/6/8/10.
+- Fate's Edict — Charge restore time (Legendary): Charge restore time adjustment 8/12/16/20.
+- Fate's Edict — Damage reduction (Legendary): Damage reduction 6%/9%/12%/15%.
+- Fate's Edict — Duration (Legendary): Duration 0.5/1/1.5/2.
+- Fortune's End — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Fortune's End — Damage (Legendary): Damage 50/100/150/200.
+- Fortune's End — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Fortune's End — Min root duration & Max root duration & Radius (Legendary): Min root duration 0.25/0.5/0.75/1, Max root duration 0.25/0.5/0.75/1, Radius 50/75/100/125.
+- Purifying Flames — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Purifying Flames — Damage (Legendary): Damage 90/135/180/225.
+- Purifying Flames — Heal per second & Total heal (Legendary): Heal per second 5/10/15/20, Total heal 50/100/150/200.
+- Purifying Flames — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Rain of Destiny — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Rain of Destiny — Damage/heal per second & Duration & Radius (Legendary): Damage/heal per second 5/10/15/20, Duration 1/2/3/4, Radius 50/100/150/200.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Put False Promise on the ally taking the burst, then heal during its delay. With Flameweaver's Spark, account for the extra Purifying Flames each time you cast another ability.

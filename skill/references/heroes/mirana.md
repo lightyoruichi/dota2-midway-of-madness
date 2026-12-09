@@ -78,22 +78,22 @@ Slippers of the Abyss, Treads of Ermacor, Trickster Cloak, Ballista, Elven Tunic
 ## Dota final items available
 Guardian Greaves, Hydra's Breath, Manta Style, Hurricane Pike, Mjollnir, Daedalus, Butterfly, Satanic, Swift Blink, Moon Shard, Octarine Core, Aghanim's Scepter, Black King Bar, Aghanim's Shard, Wind Waker
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Sacred Arrow — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Sacred Arrow — Maximum bonus damage (legendary): Maximum bonus damage 90/135/180/225.
-- Sacred Arrow — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Celestial Quiver — Cooldown & Bonus damage (legendary): Cooldown adjustment 8/12/16/20, Bonus damage 12/18/24/30.
-- Leap — Ability charges (legendary): Ability charges 0/0/1/2.
-- Leap — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Leap — Movement bonus & Attack speed bonus (legendary): Movement bonus 6%/8%/10%/12%, Attack speed bonus 20/30/40/50.
-- Solar Flare — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Solar Flare — Total duration (legendary): Total duration 1/2/3/4.
-- Solar Flare — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Solar Flare — Max attack speed & Max damage (legendary): Max attack speed 20/30/40/50, Max damage 20/30/40/50.
-- Starstorm — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Starstorm — Damage (legendary): Damage 90/135/180/225.
-- Starstorm — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Starstorm — Radius & Starfall secondary radius (legendary): Radius 75/100/125/150, Starfall secondary radius 75/100/125/150.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Sacred Arrow — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Sacred Arrow — Maximum bonus damage (Legendary): Maximum bonus damage 90/135/180/225.
+- Sacred Arrow — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Celestial Quiver — Cooldown & Bonus damage (Legendary): Cooldown adjustment 8/12/16/20, Bonus damage 12/18/24/30.
+- Leap — Ability charges (Legendary): Ability charges 0/0/1/2.
+- Leap — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Leap — Movement bonus & Attack speed bonus (Legendary): Movement bonus 6%/8%/10%/12%, Attack speed bonus 20/30/40/50.
+- Solar Flare — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Solar Flare — Total duration (Legendary): Total duration 1/2/3/4.
+- Solar Flare — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Solar Flare — Max attack speed & Max damage (Legendary): Max attack speed 20/30/40/50, Max damage 20/30/40/50.
+- Starstorm — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Starstorm — Damage (Legendary): Damage 90/135/180/225.
+- Starstorm — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Starstorm — Radius & Starfall secondary radius (Legendary): Radius 75/100/125/150, Starfall secondary radius 75/100/125/150.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Line up Sacred Arrow with a clear lane to the Captain. With Moonlit Fletching, hold the arrow until it can finish the target, and keep Leap available if the front collapses.

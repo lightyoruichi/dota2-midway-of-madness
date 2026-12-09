@@ -105,31 +105,31 @@ Treads of Ermacor, Book of the Dead, Telescope, Ballista, Paladin Sword, Timeles
 ## Dota final items available
 Guardian Greaves, Octarine Core, Bloodstone, Refresher Orb, Shiva's Guard, Crella's Crozier, Ethereal Blade, Gleipnir, Wind Waker, Arcane Blink, Overwhelming Blink, Bloodthorn, Hurricane Pike, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Caduceus
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Alacrity — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Alacrity — Bonus attack speed (wex) & Duration (legendary): Bonus attack speed (wex) 15/25/35/45, Duration 1/2/3/4.
-- Chaos Meteor — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Chaos Meteor — Burn damage per second (exort) & Travel distance (wex) (legendary): Burn damage per second (exort) 7/14/21/28, Travel distance (wex) 90/170/250/330.
-- Cold Snap — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Cold Snap — Freeze damage (quas) & Cold snap duration (quas) (legendary): Freeze damage (quas) 7/14/21/28, Cold snap duration (quas) 0.35/0.7/1.05/1.4.
-- Deafening Blast — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Deafening Blast — Damage (exort) & Knockback duration (quas) (legendary): Damage (exort) 35/70/105/140, Knockback duration (quas) 0.2/0.35/0.5/0.65.
-- E.M.P. — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- E.M.P. — Radius (legendary): Radius 45/85/125/165.
-- E.M.P. — Mana per unit hit & Mana per captain hit & Damage (wex) (legendary): Mana per unit hit 2/4/6/8, Mana per captain hit 15/25/35/45, Damage (wex) 25/50/75/100.
-- Exort — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Forge Spirit — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Forge Spirit — Damage (exort) & Health (quas) (legendary): Damage (exort) 9/17/25/33, Health (quas) 90/170/250/330.
-- Ghost Walk — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Ghost Walk — Self speed (wex) & Health regeneration (quas) (legendary): Self speed (wex) 4%/8%/12%/16%, Health regeneration (quas) 2/4/6/8.
-- Ice Wall — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Ice Wall — Damage per second (exort) & Wall duration (quas) (legendary): Damage per second (exort) 9/17/25/33, Wall duration (quas) 0.45/0.85/1.25/1.65.
-- Quas — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Sun Strike — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Sun Strike — Radius & Damage (exort) (legendary): Radius 20/40/60/80, Damage (exort) 45/85/125/165.
-- Tornado — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Tornado — Base damage & Travel distance (wex) (legendary): Base damage 20/40/60/80, Travel distance (wex) 135/255/375/495.
-- Wex — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Alacrity — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Alacrity — Bonus attack speed (wex) & Duration (Legendary): Bonus attack speed (wex) 15/25/35/45, Duration 1/2/3/4.
+- Chaos Meteor — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Chaos Meteor — Burn damage per second (exort) & Travel distance (wex) (Legendary): Burn damage per second (exort) 7/14/21/28, Travel distance (wex) 90/170/250/330.
+- Cold Snap — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Cold Snap — Freeze damage (quas) & Cold snap duration (quas) (Legendary): Freeze damage (quas) 7/14/21/28, Cold snap duration (quas) 0.35/0.7/1.05/1.4.
+- Deafening Blast — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Deafening Blast — Damage (exort) & Knockback duration (quas) (Legendary): Damage (exort) 35/70/105/140, Knockback duration (quas) 0.2/0.35/0.5/0.65.
+- E.M.P. — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- E.M.P. — Radius (Legendary): Radius 45/85/125/165.
+- E.M.P. — Mana per unit hit & Mana per captain hit & Damage (wex) (Legendary): Mana per unit hit 2/4/6/8, Mana per captain hit 15/25/35/45, Damage (wex) 25/50/75/100.
+- Exort — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Forge Spirit — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Forge Spirit — Damage (exort) & Health (quas) (Legendary): Damage (exort) 9/17/25/33, Health (quas) 90/170/250/330.
+- Ghost Walk — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Ghost Walk — Self speed (wex) & Health regeneration (quas) (Legendary): Self speed (wex) 4%/8%/12%/16%, Health regeneration (quas) 2/4/6/8.
+- Ice Wall — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Ice Wall — Damage per second (exort) & Wall duration (quas) (Legendary): Damage per second (exort) 9/17/25/33, Wall duration (quas) 0.45/0.85/1.25/1.65.
+- Quas — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Sun Strike — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Sun Strike — Radius & Damage (exort) (Legendary): Radius 20/40/60/80, Damage (exort) 45/85/125/165.
+- Tornado — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Tornado — Base damage & Travel distance (wex) (Legendary): Base damage 20/40/60/80, Travel distance (wex) 135/255/375/495.
+- Wex — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Line Chaos Meteor up with the pack's direction of travel. With Sol Apex Mirror, check your own position before Sun Strike: the landing point can trade places with the enemies you hit.

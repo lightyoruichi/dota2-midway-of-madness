@@ -87,27 +87,27 @@ Treads of Ermacor, Penta-Edged Sword, Havoc Hammer, Elven Tunic, Paladin Sword, 
 ## Dota final items available
 Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, Overwhelming Blink, Sange and Yasha, Harpoon, Consecrated Wraps, Radiance, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Wind Waker, Satanic, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Arena Of Blood — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Arena Of Blood — Kill buff damage & Kill heal and mana (legendary): Kill buff damage 10%/15%/20%/25%, Kill heal and mana 5%/10%/15%/20%.
-- Arena Of Blood — Duration (legendary): Duration 0.5/0.75/1/1.25.
-- Arena Of Blood — Ally hp regen (legendary): Ally hp regen 20/30/40/50.
-- Arena Of Blood — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Arena Of Blood — Spear damage (legendary): Spear damage 40/60/80/100.
-- Bulwark — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Bulwark — Front reduction & Side reduction (legendary): Front reduction 4%/6%/8%/10%, Side reduction 2%/3%/4%/5%.
-- Bulwark — Speed penalty when active (legendary): Speed penalty when active -4%/-8%/-12%/-16%.
-- Dauntless — Hp regen per unit & Hp regen per captain & Hp regen per boss (legendary): Hp regen per unit 1%/2%/3%/4%, Hp regen per captain 5%/10%/15%/20%, Hp regen per boss 10%/20%/30%/40%.
-- God's Rebuke — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- God's Rebuke — Critical damage (legendary): Critical damage 20%/30%/40%/50%.
-- God's Rebuke — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- God's Rebuke — Distance (legendary): Distance 50/75/100/125.
-- Spear of Mars — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Spear of Mars — Damage (legendary): Damage 50/75/100/125.
-- Spear of Mars — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Spear of Mars — Max captains skewered (legendary): Max captains skewered 0/0/1/1.
-- Spear of Mars — Damage per second (legendary): Damage per second 15/20/25/30.
-- Spear of Mars — Stun duration (legendary): Stun duration 0.2/0.3/0.4/0.5.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Arena Of Blood — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Arena Of Blood — Kill buff damage & Kill heal and mana (Legendary): Kill buff damage 10%/15%/20%/25%, Kill heal and mana 5%/10%/15%/20%.
+- Arena Of Blood — Duration (Legendary): Duration 0.5/0.75/1/1.25.
+- Arena Of Blood — Ally hp regen (Legendary): Ally hp regen 20/30/40/50.
+- Arena Of Blood — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Arena Of Blood — Spear damage (Legendary): Spear damage 40/60/80/100.
+- Bulwark — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Bulwark — Front reduction & Side reduction (Legendary): Front reduction 4%/6%/8%/10%, Side reduction 2%/3%/4%/5%.
+- Bulwark — Speed penalty when active (Legendary): Speed penalty when active -4%/-8%/-12%/-16%.
+- Dauntless — Hp regen per unit & Hp regen per captain & Hp regen per boss (Legendary): Hp regen per unit 1%/2%/3%/4%, Hp regen per captain 5%/10%/15%/20%, Hp regen per boss 10%/20%/30%/40%.
+- God's Rebuke — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- God's Rebuke — Critical damage (Legendary): Critical damage 20%/30%/40%/50%.
+- God's Rebuke — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- God's Rebuke — Distance (Legendary): Distance 50/75/100/125.
+- Spear of Mars — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Spear of Mars — Damage (Legendary): Damage 50/75/100/125.
+- Spear of Mars — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Spear of Mars — Max captains skewered (Legendary): Max captains skewered 0/0/1/1.
+- Spear of Mars — Damage per second (Legendary): Damage per second 15/20/25/30.
+- Spear of Mars — Stun duration (Legendary): Stun duration 0.2/0.3/0.4/0.5.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Drop Arena of Blood across the route to the backline. Once it is up, use Spear of Mars to pin a priority target to a wall while allies attack from outside the scrum.

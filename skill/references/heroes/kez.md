@@ -104,28 +104,28 @@ Slippers of the Abyss, Treads of Ermacor, Watcher's Gaze, Penta-Edged Sword, Elv
 ## Dota final items available
 Harpoon, Eye of Skadi, Butterfly, Daedalus, Satanic, Swift Blink, Moon Shard, Battle Fury, Mjollnir, Aghanim's Scepter, Black King Bar, Manta Style, Octarine Core, Aghanim's Shard, Sabatons of Mordiggian, Wind Waker, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Echo Slash / Falcon Rush — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Echo Slash / Falcon Rush — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Echo Slash — Attack damage (legendary): Attack damage 10%/15%/20%/25%.
-- Echo Slash — Attacks (legendary): Attacks 0/0/1/2.
-- Falcon Rush — Echo attack damage (legendary): Echo attack damage 6%/9%/12%/15%.
-- Falcon Rush — Duration (legendary): Duration 0.75/1.25/1.5/1.75.
-- Grappling Claw — Cast range & Grapple speed (legendary): Cast range 100/200/300/400, Grapple speed 400/800/1200/1600.
-- Grappling Claw / Talon Toss — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Grappling Claw / Talon Toss — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Kazurai Katana — Damage per second (legendary): Damage per second 3%/4%/5%/6%.
-- Kazurai Katana / Shodo Sai — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Kazurai Katana / Shodo Sai — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Raptor Dance — Radius (legendary): Radius 50/100/150/200.
-- Raptor Dance / Raven's Veil — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Raptor Dance / Raven's Veil — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Raptor Dance — Strikes (legendary): Strikes 1/2/3/4.
-- Raven's Veil — Buff duration & Bonus movement speed (legendary): Buff duration 2/3/4/5, Bonus movement speed 10%/15%/20%/25%.
-- Shodo Sai — Critical damage (legendary): Critical damage 20%/25%/30%/35%.
-- Shodo Sai — Critical chance (legendary): Critical chance 3%/4%/5%/6%.
-- Talon Toss — Bounce count (legendary): Bounce count 1/2/3/4.
-- Talon Toss — Damage (legendary): Damage 90/135/180/225.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Echo Slash / Falcon Rush — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Echo Slash / Falcon Rush — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Echo Slash — Attack damage (Legendary): Attack damage 10%/15%/20%/25%.
+- Echo Slash — Attacks (Legendary): Attacks 0/0/1/2.
+- Falcon Rush — Echo attack damage (Legendary): Echo attack damage 6%/9%/12%/15%.
+- Falcon Rush — Duration (Legendary): Duration 0.75/1.25/1.5/1.75.
+- Grappling Claw — Cast range & Grapple speed (Legendary): Cast range 100/200/300/400, Grapple speed 400/800/1200/1600.
+- Grappling Claw / Talon Toss — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Grappling Claw / Talon Toss — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Kazurai Katana — Damage per second (Legendary): Damage per second 3%/4%/5%/6%.
+- Kazurai Katana / Shodo Sai — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Kazurai Katana / Shodo Sai — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Raptor Dance — Radius (Legendary): Radius 50/100/150/200.
+- Raptor Dance / Raven's Veil — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Raptor Dance / Raven's Veil — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Raptor Dance — Strikes (Legendary): Strikes 1/2/3/4.
+- Raven's Veil — Buff duration & Bonus movement speed (Legendary): Buff duration 2/3/4/5, Bonus movement speed 10%/15%/20%/25%.
+- Shodo Sai — Critical damage (Legendary): Critical damage 20%/25%/30%/35%.
+- Shodo Sai — Critical chance (Legendary): Critical chance 3%/4%/5%/6%.
+- Talon Toss — Bounce count (Legendary): Bounce count 1/2/3/4.
+- Talon Toss — Damage (Legendary): Damage 90/135/180/225.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Leave yourself an enemy to grapple to when trading at close range. Kraw's Old Faithful makes the claw's attack a heal, so use it after taking damage if your position allows.

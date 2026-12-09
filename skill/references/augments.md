@@ -1,6 +1,6 @@
 # Augments (non-hero-skill)
 
-Socketed into items. Rarity common/rare/epic/legendary scales the value. Hero skill augments live in each hero file.
+Socketed into items. Rarity Common/Uncommon/Rare/Legendary scales the value (Ancient+ only via upgrade). Hero skill augments live in each hero file.
 
 ## Socket Tools
 - **Augment Duplicator** (special): Click to select an augment to duplicate.
@@ -8,11 +8,11 @@ Socketed into items. Rarity common/rare/epic/legendary scales the value. Hero sk
 - **Augment Upgrader** (special): Click to select an augment to upgrade.
 
 ## Item Support
-- **Item Active Ability** (legendary): Increase that item's active values by 25%/50%/75%/100%.
-- **Item Extra Charge** (legendary): Give that item's active ability a second charge.
-- **Item Base Stats** (legendary): Increase that item's stat bonuses and passive ability values by 25%/50%/75%/100%.
-- **Adjacent Amplifier** (legendary): Increase the power of the augments in the sockets directly above and below it by 25%/50%/75%/100%.
-- **Augment Amplifier** (legendary): Increase the power of every other augment in that item by 0%/15%/25%/35%.
+- **Item Active Ability** (Legendary): Increase that item's active values by 25%/50%/75%/100%.
+- **Item Extra Charge** (Legendary): Give that item's active ability a second charge.
+- **Item Base Stats** (Legendary): Increase that item's stat bonuses and passive ability values by 25%/50%/75%/100%.
+- **Adjacent Amplifier** (Legendary): Increase the power of the augments in the sockets directly above and below it by 25%/50%/75%/100%.
+- **Augment Amplifier** (Legendary): Increase the power of every other augment in that item by 0%/15%/25%/35%.
 
 ## Eldritch
 - **Eldritch — Agility** (eldritch): While the socketed item is equipped, applies -3 agility and scales with Augment rarity.

@@ -92,23 +92,23 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Havoc Hammer, Telescope, P
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Pipe of Insight, Consecrated Wraps, Crimson Guard, Kaya and Sange, Shiva's Guard, Octarine Core, Assault Cuirass, Wind Waker, Aghanim's Scepter, Black King Bar, Aghanim's Shard, Caduceus, Bloodstone, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Amphibian Rhapsody — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Catchy Lick — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Catchy Lick — Bonus health regen & Damage (legendary): Bonus health regen 3/4/5/6, Damage 90/135/180/225.
-- Catchy Lick — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Catchy Lick — Cast range & Enemy pull distance & Ally pull distance (legendary): Cast range 100/150/200/250, Enemy pull distance 50/75/100/125, Ally pull distance 50/75/100/125.
-- Croak of Genius — Damage reverb (legendary): Damage reverb 5%/6%/7%/8%.
-- Croak of Genius — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Croak of Genius — Mana cost reduction (legendary): Mana cost reduction 5%/6%/7%/8%.
-- Hotfeet Hustle — Move speed (legendary): Move speed 6%/8%/10%/12%.
-- Encore — Bonus duration (legendary): Bonus duration 6%/9%/12%/15%.
-- Bullbelly Blitz — Damage (legendary): Damage 12/18/24/30.
-- Frogstomp — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Frogstomp — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Frogstomp — Radius (legendary): Radius 50/75/100/125.
-- Frogstomp — Damage per stomp & Number of stomps (legendary): Damage per stomp 12/18/24/30, Number of stomps 1/2/3/4.
-- Island Elixir — Heal (legendary): Heal 15/20/25/30.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Amphibian Rhapsody — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Catchy Lick — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Catchy Lick — Bonus health regen & Damage (Legendary): Bonus health regen 3/4/5/6, Damage 90/135/180/225.
+- Catchy Lick — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Catchy Lick — Cast range & Enemy pull distance & Ally pull distance (Legendary): Cast range 100/150/200/250, Enemy pull distance 50/75/100/125, Ally pull distance 50/75/100/125.
+- Croak of Genius — Damage reverb (Legendary): Damage reverb 5%/6%/7%/8%.
+- Croak of Genius — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Croak of Genius — Mana cost reduction (Legendary): Mana cost reduction 5%/6%/7%/8%.
+- Hotfeet Hustle — Move speed (Legendary): Move speed 6%/8%/10%/12%.
+- Encore — Bonus duration (Legendary): Bonus duration 6%/9%/12%/15%.
+- Bullbelly Blitz — Damage (Legendary): Damage 12/18/24/30.
+- Frogstomp — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Frogstomp — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Frogstomp — Radius (Legendary): Radius 50/75/100/125.
+- Frogstomp — Damage per stomp & Number of stomps (Legendary): Damage per stomp 12/18/24/30, Number of stomps 1/2/3/4.
+- Island Elixir — Heal (Legendary): Heal 15/20/25/30.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** If you find Bottomless Gullet, use Catchy Lick to finish a weakened primary target. Frogling Flippers turn the Strength you keep into more Frogstomp damage later in the run.

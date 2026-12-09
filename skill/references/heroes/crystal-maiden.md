@@ -88,23 +88,23 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Telescope, Timeless Relic,
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Kaya and Sange, Shiva's Guard, Crella's Crozier, Octarine Core, Bloodstone, Arcane Blink, Wind Waker, Gleipnir, Consecrated Wraps, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Caduceus
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Arcane Aura — Cooldown (legendary): Cooldown adjustment 8/12/16/20.
-- Arcane Aura — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Arcane Aura — Mana regen & Mana restore (legendary): Mana regen 0.5/0.75/1/1.25, Mana restore 50/75/100/125.
-- Crystal Nova — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Crystal Nova — Damage (legendary): Damage 75/125/175/225.
-- Crystal Nova — Radius & Movement slow (legendary): Radius 50/75/100/125, Movement slow -10%/-14%/-18%/-22%.
-- Crystal Nova — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Freezing Field — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Freezing Field — Explosion damage & Explosions (legendary): Explosion damage 75/125/175/225, Explosions 10/20/30/40.
-- Freezing Field — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Freezing Field — Radius & Attack slow & Movement slow (legendary): Radius 75/100/125/150, Attack slow -40/-60/-80/-100, Movement slow -10%/-15%/-20%/-25%.
-- Frostbite — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Frostbite — Damage per second (legendary): Damage per second 40/60/80/100.
-- Frostbite — Duration (legendary): Duration 1.5/2/2.5/3.
-- Frostbite — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Glacial Guard — Mana spent to barrier (legendary): Mana spent to barrier 10%/15%/20%/25%.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Arcane Aura — Cooldown (Legendary): Cooldown adjustment 8/12/16/20.
+- Arcane Aura — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Arcane Aura — Mana regen & Mana restore (Legendary): Mana regen 0.5/0.75/1/1.25, Mana restore 50/75/100/125.
+- Crystal Nova — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Crystal Nova — Damage (Legendary): Damage 75/125/175/225.
+- Crystal Nova — Radius & Movement slow (Legendary): Radius 50/75/100/125, Movement slow -10%/-14%/-18%/-22%.
+- Crystal Nova — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Freezing Field — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Freezing Field — Explosion damage & Explosions (Legendary): Explosion damage 75/125/175/225, Explosions 10/20/30/40.
+- Freezing Field — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Freezing Field — Radius & Attack slow & Movement slow (Legendary): Radius 75/100/125/150, Attack slow -40/-60/-80/-100, Movement slow -10%/-15%/-20%/-25%.
+- Frostbite — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Frostbite — Damage per second (Legendary): Damage per second 40/60/80/100.
+- Frostbite — Duration (Legendary): Duration 1.5/2/2.5/3.
+- Frostbite — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Glacial Guard — Mana spent to barrier (Legendary): Mana spent to barrier 10%/15%/20%/25%.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** With Frosty Locket, centre Crystal Nova on the point where the frontline meets the wave. One cast can hit the pack and shield the ally holding it.

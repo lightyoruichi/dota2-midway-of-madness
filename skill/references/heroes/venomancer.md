@@ -82,23 +82,23 @@ Wand of the Brine, Book of the Dead, Trickster Cloak, Telescope, Paladin Sword, 
 ## Dota final items available
 Boots of Bearing, Guardian Greaves, Caduceus, Shiva's Guard, Octarine Core, Bloodstone, Gleipnir, Wind Waker, Radiance, Hydra's Breath, Aghanim's Scepter, Black King Bar, Aghanim's Shard, Falcon Blade, Parasma
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Noxious Plague — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Noxious Plague — Initial damage & Damage per second (legendary): Initial damage 90/135/180/225, Damage per second 60/80/100/120.
-- Noxious Plague — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Noxious Plague — Spread count (legendary): Spread count 0/0/0/1.
-- Plague Ward — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Plague Ward — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Plague Ward — Ward damage (legendary): Ward damage 15/20/25/30.
-- Poison Sting — Damage per second (legendary): Damage per second 12/15/18/21.
-- Snakekiss — Bonus move speed & Bonus attack speed (legendary): Bonus move speed 6%/8%/10%/12%, Bonus attack speed 6/12/15/18.
-- Snakekiss — Duration (legendary): Duration 1.5/2/2.5/3.
-- Snakekiss — Initial heal & Heal per second (legendary): Initial heal 20/25/30/35, Heal per second 6/8/10/12.
-- Snakekiss — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Venomous Gale — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Venomous Gale — Cast range & Projectile speed (legendary): Cast range 250/300/350/400, Projectile speed 325/450/525/600.
-- Venomous Gale — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Venomous Gale — Initial damage & Damage per tick (legendary): Initial damage 75/100/125/150, Damage per tick 30/45/60/75.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Noxious Plague — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Noxious Plague — Initial damage & Damage per second (Legendary): Initial damage 90/135/180/225, Damage per second 60/80/100/120.
+- Noxious Plague — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Noxious Plague — Spread count (Legendary): Spread count 0/0/0/1.
+- Plague Ward — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Plague Ward — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Plague Ward — Ward damage (Legendary): Ward damage 15/20/25/30.
+- Poison Sting — Damage per second (Legendary): Damage per second 12/15/18/21.
+- Snakekiss — Bonus move speed & Bonus attack speed (Legendary): Bonus move speed 6%/8%/10%/12%, Bonus attack speed 6/12/15/18.
+- Snakekiss — Duration (Legendary): Duration 1.5/2/2.5/3.
+- Snakekiss — Initial heal & Heal per second (Legendary): Initial heal 20/25/30/35, Heal per second 6/8/10/12.
+- Snakekiss — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Venomous Gale — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Venomous Gale — Cast range & Projectile speed (Legendary): Cast range 250/300/350/400, Projectile speed 325/450/525/600.
+- Venomous Gale — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Venomous Gale — Initial damage & Damage per tick (Legendary): Initial damage 75/100/125/150, Damage per tick 30/45/60/75.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Put wards along the path slowed enemies must follow. Once you have Nesting Urn, place the next ward near the old ones to combine them and refresh their duration.

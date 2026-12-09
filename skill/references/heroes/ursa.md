@@ -85,20 +85,20 @@ Treads of Ermacor, Penta-Edged Sword, Paladin Sword, Spell Prism, Giant's Ring, 
 ## Dota final items available
 Battle Fury, Mjollnir, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, Swift Blink, Sange and Yasha, Harpoon, Black King Bar, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Hydra's Breath, Falcon Blade, Wind Waker, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Earthshock — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Earthshock — Damage (legendary): Damage 90/135/180/225.
-- Earthshock — Radius & Leap distance & Movement slow (legendary): Radius 40/60/80/100, Leap distance 40/60/80/100, Movement slow -4%/-6%/-8%/-10%.
-- Enrage — Cooldown (legendary): Cooldown adjustment 8/12/16/20.
-- Enrage — Damage reduction (legendary): Damage reduction 2%/3%/4%/5%.
-- Enrage — Duration (legendary): Duration 0.25/0.5/0.75/1.
-- Fury Swipes — Reset time & Reset time (bosses) (legendary): Reset time 1/1.5/2/2.5, Reset time (bosses) 1/1.5/2/2.5.
-- Fury Swipes — Damage per attack (legendary): Damage per attack 3/4/5/6.
-- Fury Swipes — Max stacks (legendary): Max stacks 0/1/1/2.
-- Maul — Health as damage (legendary): Health as damage 0.2%/0.3%/0.4%/0.5%.
-- Overpower — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Overpower — Bonus attack speed (legendary): Bonus attack speed 30%/45%/60%/75%.
-- Overpower — Attacks (legendary): Attacks 0/1/1/2.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Earthshock — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Earthshock — Damage (Legendary): Damage 90/135/180/225.
+- Earthshock — Radius & Leap distance & Movement slow (Legendary): Radius 40/60/80/100, Leap distance 40/60/80/100, Movement slow -4%/-6%/-8%/-10%.
+- Enrage — Cooldown (Legendary): Cooldown adjustment 8/12/16/20.
+- Enrage — Damage reduction (Legendary): Damage reduction 2%/3%/4%/5%.
+- Enrage — Duration (Legendary): Duration 0.25/0.5/0.75/1.
+- Fury Swipes — Reset time & Reset time (bosses) (Legendary): Reset time 1/1.5/2/2.5, Reset time (bosses) 1/1.5/2/2.5.
+- Fury Swipes — Damage per attack (Legendary): Damage per attack 3/4/5/6.
+- Fury Swipes — Max stacks (Legendary): Max stacks 0/1/1/2.
+- Maul — Health as damage (Legendary): Health as damage 0.2%/0.3%/0.4%/0.5%.
+- Overpower — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Overpower — Bonus attack speed (Legendary): Bonus attack speed 30%/45%/60%/75%.
+- Overpower — Attacks (Legendary): Attacks 0/1/1/2.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Build Fury Swipes on the enemy that will survive the first burst. With Sharp Shredders, finish a nearby weak creep while Overpower is active to extend the buff.

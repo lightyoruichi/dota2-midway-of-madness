@@ -34,6 +34,11 @@ def mat_name(x):
     return f"{mats[x][1]} ({mats[x][4]})" if x in mats else x
 
 
+# site labels tiers common/rare/epic/legendary; the game calls them Common/Uncommon/Rare/Legendary
+RARITY = {"common": "Common", "rare": "Uncommon", "epic": "Rare", "legendary": "Legendary"}
+rar = lambda a: RARITY.get(a.get("rarityTier", ""), a.get("rarityTier", ""))
+
+
 def fmt_recipes(recs):
     out = []
     for r in recs or []:
@@ -104,8 +109,8 @@ for h in heroes:
         md += ["", "## Dota final items available", ", ".join(item_name(i) for i in d["equipment"])]
     sk = [a for a in augs if a.get("heroId") == hid and a["category"] == "hero_skill"]
     if sk:
-        md += ["", "## Skill augments (values by rarity common/rare/epic/legendary)"]
-        md += [f"- {a['name']} ({a.get('rarityTier', '')}): {a['description']}" for a in sk]
+        md += ["", "## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)"]
+        md += [f"- {a['name']} ({rar(a)}): {a['description']}" for a in sk]
     g = guide_section(slug)
     if g:
         md += ["", "## Site build guide (midwaymadness.org)", g]
@@ -137,7 +142,7 @@ for a in sorted(antiques, key=lambda a: a["name"]):
     if a.get("priorityNote"):
         md.append(f"Note: {a['priorityNote']}")
     md.append("")
-md += ["# Dota final items (41) — available per hero pool", ""]
+md += ["# Dota final items (41) — available per hero pool", "", "(limited offer) = site flag: shows up in the 20%-off Limited Offer slot.", ""]
 for f in sorted(finals, key=lambda f: f["name"]):
     eff = " | ".join(f"{e['name']}: {e['description']}".replace("\n", " ") for e in f.get("effects", []))
     md.append(f"- **{f['name']}** {f.get('itemCost')}g, {f.get('augmentSlots')} slots{' (limited offer)' if f.get('limitedOffer') else ''}: "
@@ -157,10 +162,10 @@ for slug, m in sorted(allm.items(), key=lambda kv: kv[1][1]):
 
 # ---------- general augments (non hero-skill) ----------
 cats = L("augments-v01-7004")["categoryLabels"]
-md = ["# Augments (non-hero-skill)", "", "Socketed into items. Rarity common/rare/epic/legendary scales the value. Hero skill augments live in each hero file.", ""]
+md = ["# Augments (non-hero-skill)", "", "Socketed into items. Rarity Common/Uncommon/Rare/Legendary scales the value (Ancient+ only via upgrade). Hero skill augments live in each hero file.", ""]
 for c in ["socket_tool", "item_support", "eldritch", "tarot", "encounter"]:
     md.append(f"## {cats[c]}")
-    md += [f"- **{a['name']}** ({a.get('rarityTier', '')}): {a['description']}" for a in augs if a["category"] == c]
+    md += [f"- **{a['name']}** ({rar(a)}): {a['description']}" for a in augs if a["category"] == c]
     md.append("")
 (OUT / "augments.md").write_text("\n".join(md))
 

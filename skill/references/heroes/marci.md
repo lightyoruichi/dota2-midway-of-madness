@@ -92,24 +92,24 @@ Treads of Ermacor, Slippers of the Abyss, Elven Tunic, Paladin Sword, Giant's Ri
 ## Dota final items available
 Daedalus, Mjollnir, Butterfly, Satanic, Moon Shard, Sange and Yasha, Harpoon, Consecrated Wraps, Radiance, Octarine Core, Overwhelming Blink, Wind Waker, Aghanim's Scepter, Aghanim's Shard, Black King Bar, Sabatons of Mordiggian, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Bodyguard — Bonus base attack damage (legendary): Bonus base attack damage 9%/12%/15%/18%.
-- Bodyguard — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Bodyguard — Lifesteal (legendary): Lifesteal 9%/12%/15%/18%.
-- Bodyguard — Shared barrier amount & Duration (legendary): Shared barrier amount 60/90/120/180, Duration 1.5/2/2.5/3.
-- Rebound — Cast range & Cast / jump range (legendary): Cast range 100/150/200/250, Cast / jump range 100/150/200/250.
-- Rebound — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Rebound — Impact damage & Stun duration (legendary): Impact damage 90/135/180/225, Stun duration 0.5/0.75/1/1.25.
-- Rebound — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Dispose — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Dispose — Slow duration & Movement slow & Radius (legendary): Slow duration 0.5/0.75/1/1.25, Movement slow 10%/15%/20%/25%, Radius 50/75/100/125.
-- Dispose — Impact damage (legendary): Impact damage 90/135/180/225.
-- Dispose — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Special Delivery — Radius & Damage (legendary): Radius 50/75/100/125, Damage 25/50/75/100.
-- Unleash — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Unleash — Duration & Strikes per fury (legendary): Duration 1/2/3/4, Strikes per fury 1/2/3/4.
-- Unleash — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Unleash — Pulse radius & Pulse damage (legendary): Pulse radius 50/75/100/125, Pulse damage 50/75/100/125.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Bodyguard — Bonus base attack damage (Legendary): Bonus base attack damage 9%/12%/15%/18%.
+- Bodyguard — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Bodyguard — Lifesteal (Legendary): Lifesteal 9%/12%/15%/18%.
+- Bodyguard — Shared barrier amount & Duration (Legendary): Shared barrier amount 60/90/120/180, Duration 1.5/2/2.5/3.
+- Rebound — Cast range & Cast / jump range (Legendary): Cast range 100/150/200/250, Cast / jump range 100/150/200/250.
+- Rebound — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Rebound — Impact damage & Stun duration (Legendary): Impact damage 90/135/180/225, Stun duration 0.5/0.75/1/1.25.
+- Rebound — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Dispose — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Dispose — Slow duration & Movement slow & Radius (Legendary): Slow duration 0.5/0.75/1/1.25, Movement slow 10%/15%/20%/25%, Radius 50/75/100/125.
+- Dispose — Impact damage (Legendary): Impact damage 90/135/180/225.
+- Dispose — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Special Delivery — Radius & Damage (Legendary): Radius 50/75/100/125, Damage 25/50/75/100.
+- Unleash — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Unleash — Duration & Strikes per fury (Legendary): Duration 1/2/3/4, Strikes per fury 1/2/3/4.
+- Unleash — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Unleash — Pulse radius & Pulse damage (Legendary): Pulse radius 50/75/100/125, Pulse damage 50/75/100/125.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Use Rebound to land beside a target you can keep punching. With Springstep Boots and a point in Unleash, finish the landing combo before changing targets.

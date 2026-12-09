@@ -89,27 +89,27 @@ Treads of Ermacor, Penta-Edged Sword, Havoc Hammer, Paladin Sword, Timeless Reli
 ## Dota final items available
 Harpoon, Battle Fury, Daedalus, Black King Bar, Shiva's Guard, Crimson Guard, Assault Cuirass, Satanic, Eye of Skadi, Octarine Core, Overwhelming Blink, Wind Waker, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Admiral's Rum — Damage delayed & Cooldown (legendary): Damage delayed 6%/9%/12%/15%, Cooldown adjustment 8/12/16/20.
-- Ghostship — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Ghostship — Damage (legendary): Damage 150/225/300/375.
-- Ghostship — Cannonball damage & Num cannon volleys (legendary): Cannonball damage 20%/25%/30%/35%, Num cannon volleys 0/1/2/3.
-- Ghostship — Additional ships (legendary): Additional ships 0/0/1/2.
-- Ghostship — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Ghostship — Width & Stun duration (legendary): Width 50/75/100/125, Stun duration 1/1.5/2/2.5.
-- Tidal Wave — Damage (legendary): Damage 100/150/200/250.
-- Tidal Wave — Radius & Drag duration (legendary): Radius 75/100/125/150, Drag duration 0.25/0.5/0.75/1.
-- Tidebringer — Cooldown (legendary): Cooldown adjustment 8/12/16/20.
-- Tidebringer — Cleave range (legendary): Cleave range 125/150/175/200.
-- Tidebringer — Damage bonus & Cleave damage (legendary): Damage bonus 35/55/75/95, Cleave damage 25%/30%/35%/40%.
-- Tidebringer — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Torrent — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Torrent — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Torrent — Radius & Move slow (legendary): Radius 50/75/100/125, Move slow -10%/-15%/-20%/-25%.
-- Torrent — Damage (legendary): Damage 90/135/180/225.
-- X Marks the Spot — Bonus movement speed & Bonus armor (legendary): Bonus movement speed 6%/9%/12%/15%, Bonus armor 3/4/5/6.
-- X Marks the Spot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- X Marks the Spot — Return damage (legendary): Return damage 75/125/175/225.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Admiral's Rum — Damage delayed & Cooldown (Legendary): Damage delayed 6%/9%/12%/15%, Cooldown adjustment 8/12/16/20.
+- Ghostship — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Ghostship — Damage (Legendary): Damage 150/225/300/375.
+- Ghostship — Cannonball damage & Num cannon volleys (Legendary): Cannonball damage 20%/25%/30%/35%, Num cannon volleys 0/1/2/3.
+- Ghostship — Additional ships (Legendary): Additional ships 0/0/1/2.
+- Ghostship — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Ghostship — Width & Stun duration (Legendary): Width 50/75/100/125, Stun duration 1/1.5/2/2.5.
+- Tidal Wave — Damage (Legendary): Damage 100/150/200/250.
+- Tidal Wave — Radius & Drag duration (Legendary): Radius 75/100/125/150, Drag duration 0.25/0.5/0.75/1.
+- Tidebringer — Cooldown (Legendary): Cooldown adjustment 8/12/16/20.
+- Tidebringer — Cleave range (Legendary): Cleave range 125/150/175/200.
+- Tidebringer — Damage bonus & Cleave damage (Legendary): Damage bonus 35/55/75/95, Cleave damage 25%/30%/35%/40%.
+- Tidebringer — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Torrent — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Torrent — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Torrent — Radius & Move slow (Legendary): Radius 50/75/100/125, Move slow -10%/-15%/-20%/-25%.
+- Torrent — Damage (Legendary): Damage 90/135/180/225.
+- X Marks the Spot — Bonus movement speed & Bonus armor (Legendary): Bonus movement speed 6%/9%/12%/15%, Bonus armor 3/4/5/6.
+- X Marks the Spot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- X Marks the Spot — Return damage (Legendary): Return damage 75/125/175/225.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Aim Ghostship at the ground where the frontline will stop the wave. Captain's Wheel creates follow-up Torrents around the crash, so avoid pulling the survivors out of that area.

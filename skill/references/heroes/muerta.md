@@ -82,27 +82,27 @@ Wand of the Brine, Treads of Ermacor, Book of the Dead, Telescope, Ballista, Pal
 ## Dota final items available
 Mjollnir, Hurricane Pike, Daedalus, Wind Waker, Swift Blink, Yasha and Kaya, Parasma, Black King Bar, Octarine Core, Bloodstone, Hydra's Breath, Aghanim's Scepter, Aghanim's Shard, Caduceus, Crella's Crozier
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Dead Shot — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Dead Shot — Damage (legendary): Damage 90/135/180/225.
-- Dead Shot — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Dead Shot — Radius & Ricochet radius end (legendary): Radius 25/50/75/100, Radius 25/50/75/100, Ricochet radius end 25/50/75/100.
-- Dead Shot — Ricochet expansion per second (legendary): Ricochet expansion per second 75/100/125/150.
-- Gunslinger — Bonus damage (legendary): Bonus damage 12/16/20/24.
-- Gunslinger — Chance (legendary): Chance 6%/9%/12%/15%.
-- Gunslinger — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Pierce the Veil — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Pierce the Veil — Base damage bonus (legendary): Base damage bonus 6%/9%/12%/15%.
-- Pierce the Veil — Duration (legendary): Duration 0.5/0.75/1/1.25.
-- Pierce the Veil — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Spectral Blast — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Spectral Blast — Damage & Max knockback distance (legendary): Damage 90/135/180/225, Max knockback distance 50/75/100/125.
-- Supernatural — Spell amp per stage (legendary): Spell amp per stage 0.4%/0.6%/0.8%/1%.
-- The Calling — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- The Calling — Damage (legendary): Damage 50/75/100/125.
-- The Calling — Radius (legendary): Radius 50/75/100/125.
-- The Calling — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- The Calling — Revenants count & Max speed (legendary): Revenants count 0/1/2/3, Max speed 0/0.2/0.3/0.4.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Dead Shot — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Dead Shot — Damage (Legendary): Damage 90/135/180/225.
+- Dead Shot — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Dead Shot — Radius & Ricochet radius end (Legendary): Radius 25/50/75/100, Radius 25/50/75/100, Ricochet radius end 25/50/75/100.
+- Dead Shot — Ricochet expansion per second (Legendary): Ricochet expansion per second 75/100/125/150.
+- Gunslinger — Bonus damage (Legendary): Bonus damage 12/16/20/24.
+- Gunslinger — Chance (Legendary): Chance 6%/9%/12%/15%.
+- Gunslinger — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Pierce the Veil — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Pierce the Veil — Base damage bonus (Legendary): Base damage bonus 6%/9%/12%/15%.
+- Pierce the Veil — Duration (Legendary): Duration 0.5/0.75/1/1.25.
+- Pierce the Veil — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Spectral Blast — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Spectral Blast — Damage & Max knockback distance (Legendary): Damage 90/135/180/225, Max knockback distance 50/75/100/125.
+- Supernatural — Spell amp per stage (Legendary): Spell amp per stage 0.4%/0.6%/0.8%/1%.
+- The Calling — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- The Calling — Damage (Legendary): Damage 50/75/100/125.
+- The Calling — Radius (Legendary): Radius 50/75/100/125.
+- The Calling — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- The Calling — Revenants count & Max speed (Legendary): Revenants count 0/1/2/3, Max speed 0/0.2/0.3/0.4.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Shoot across the pack instead of straight at an isolated creep. Deadeye Flintlocks rewards a line of enemies behind the initial target while Gunslinger keeps firing.

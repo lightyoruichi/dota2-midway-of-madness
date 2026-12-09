@@ -92,24 +92,24 @@ Treads of Ermacor, Penta-Edged Sword, Paladin Sword, Spell Prism, Giant's Ring, 
 ## Dota final items available
 Battle Fury, Mjollnir, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, Swift Blink, Sange and Yasha, Harpoon, Black King Bar, Aghanim's Scepter, Aghanim's Shard, Sabatons of Mordiggian, Hydra's Breath, Falcon Blade, Wind Waker, Ristul's Devotion
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Battle Trance — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Battle Trance — Attack speed (legendary): Attack speed 15/20/25/30.
-- Battle Trance — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
-- Battle Trance — Lifesteal (legendary): Lifesteal 6%/9%/12%/15%.
-- Battle Trance — Trance duration (legendary): Trance duration 0/0/0/1.
-- Berserker's Rage — Bonus move speed (legendary): Bonus move speed 8/12/16/20.
-- Berserker's Rage — Ensnare chance & Maim chance & Ensnare duration & Maim duration (legendary): Ensnare chance 6%/8%/10%/12%, Maim chance 6%/8%/10%/12%, Ensnare duration 0.4/0.6/0.8/1, Maim duration 0.4/0.6/0.8/1.
-- Berserker's Rage — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Berserker's Rage — Maim damage & Maim attack slow & Maim move slow (legendary): Maim damage 6/9/12/15, Maim attack slow 8/12/16/20, Maim move slow 8%/12%/16%/20%.
-- Fervor — Attack speed per stack (legendary): Attack speed per stack 2/3/4/5.
-- Fervor — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Fervor — Max stacks (legendary): Max stacks 0/0/1/2.
-- Battle Stance — Armor per 30 attack speed (legendary): Armor per 30 attack speed 0.2/0.3/0.4/0.5.
-- Whirling Axes (Ranged) / Whirling Axes (Melee) — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Whirling Axes (Ranged) / Whirling Axes (Melee) — Axe damage & Damage (legendary): Whirling Axes (Ranged): Axe damage 90/135/180/225. Whirling Axes (Melee): Damage 90/135/180/225.
-- Whirling Axes (Ranged) / Whirling Axes (Melee) — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Whirling Axes (Ranged) / Whirling Axes (Melee) — Range & Slow duration & Radius & Blind duration (legendary): Whirling Axes (Ranged): Range 150/225/300/375, Slow duration 1.5/2/2.5/3. Whirling Axes (Melee): Radius 50/75/100/125, Blind duration 1.5/2/2.5/3.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Battle Trance — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Battle Trance — Attack speed (Legendary): Attack speed 15/20/25/30.
+- Battle Trance — Extra ability levels (Legendary): Extra ability levels 0/0/0/1.
+- Battle Trance — Lifesteal (Legendary): Lifesteal 6%/9%/12%/15%.
+- Battle Trance — Trance duration (Legendary): Trance duration 0/0/0/1.
+- Berserker's Rage — Bonus move speed (Legendary): Bonus move speed 8/12/16/20.
+- Berserker's Rage — Ensnare chance & Maim chance & Ensnare duration & Maim duration (Legendary): Ensnare chance 6%/8%/10%/12%, Maim chance 6%/8%/10%/12%, Ensnare duration 0.4/0.6/0.8/1, Maim duration 0.4/0.6/0.8/1.
+- Berserker's Rage — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Berserker's Rage — Maim damage & Maim attack slow & Maim move slow (Legendary): Maim damage 6/9/12/15, Maim attack slow 8/12/16/20, Maim move slow 8%/12%/16%/20%.
+- Fervor — Attack speed per stack (Legendary): Attack speed per stack 2/3/4/5.
+- Fervor — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Fervor — Max stacks (Legendary): Max stacks 0/0/1/2.
+- Battle Stance — Armor per 30 attack speed (Legendary): Armor per 30 attack speed 0.2/0.3/0.4/0.5.
+- Whirling Axes (Ranged) / Whirling Axes (Melee) — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Whirling Axes (Ranged) / Whirling Axes (Melee) — Axe damage & Damage (Legendary): Whirling Axes (Ranged): Axe damage 90/135/180/225. Whirling Axes (Melee): Damage 90/135/180/225.
+- Whirling Axes (Ranged) / Whirling Axes (Melee) — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Whirling Axes (Ranged) / Whirling Axes (Melee) — Range & Slow duration & Radius & Blind duration (Legendary): Whirling Axes (Ranged): Range 150/225/300/375, Slow duration 1.5/2/2.5/3. Whirling Axes (Melee): Radius 50/75/100/125, Blind duration 1.5/2/2.5/3.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Stay on a high-health target long enough to build Fervor. Rage Band softens a forced switch, but you still give up half your stacks each time you change targets.

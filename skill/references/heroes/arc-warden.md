@@ -85,24 +85,24 @@ Treads of Ermacor, Book of the Dead, Ballista, Timeless Relic, Force Boots, Prin
 ## Dota final items available
 Mjollnir, Butterfly, Hurricane Pike, Hydra's Breath, Satanic, Wind Waker, Gleipnir, Aghanim's Scepter, Black King Bar, Aghanim's Shard, Caduceus, Swift Blink, Eye of Skadi, Manta Style, Bloodthorn, Daedalus
 
-## Skill augments (values by rarity common/rare/epic/legendary)
-- Flux — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Flux — Damage/heal per second (legendary): Damage/heal per second 10/20/30/40.
-- Flux — Duration (legendary): Duration 1/2/3/4.
-- Flux — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Magnetic Field — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Magnetic Field — Attack speed bonus (legendary): Attack speed bonus 15/30/45/60.
-- Magnetic Field — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Magnetic Field — Radius (legendary): Radius 40/80/120/160.
-- Spark Wraith — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
-- Spark Wraith — Wraith impact radius (legendary): Wraith impact radius 40/80/120/160.
-- Spark Wraith — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
-- Spark Wraith — Total wraiths (legendary): Total wraiths 0/0/0/1.
-- Spark Wraith — Damage (legendary): Damage 40/80/120/160.
-- Runic Infusion — Rune count (legendary): Rune count 0/1/2/3.
-- Runic Infusion — Rune buff duration (legendary): Rune buff duration 1.5/3/4.5/6.
-- Tempest Double — Cooldown & Cast range (legendary): Cooldown adjustment 5/10/15/20, Cast range 75/150/225/300.
-- Tempest Double — Duration (legendary): Duration 2/4/6/8.
+## Skill augments (values by rarity Common/Uncommon/Rare/Legendary; tag = highest tier it rolls at)
+- Flux — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Flux — Damage/heal per second (Legendary): Damage/heal per second 10/20/30/40.
+- Flux — Duration (Legendary): Duration 1/2/3/4.
+- Flux — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Magnetic Field — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Magnetic Field — Attack speed bonus (Legendary): Attack speed bonus 15/30/45/60.
+- Magnetic Field — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Magnetic Field — Radius (Legendary): Radius 40/80/120/160.
+- Spark Wraith — Cooldown & Mana cost (Legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Spark Wraith — Wraith impact radius (Legendary): Wraith impact radius 40/80/120/160.
+- Spark Wraith — Extra ability levels (Legendary): Extra ability levels 0/0/1/2.
+- Spark Wraith — Total wraiths (Legendary): Total wraiths 0/0/0/1.
+- Spark Wraith — Damage (Legendary): Damage 40/80/120/160.
+- Runic Infusion — Rune count (Legendary): Rune count 0/1/2/3.
+- Runic Infusion — Rune buff duration (Legendary): Rune buff duration 1.5/3/4.5/6.
+- Tempest Double — Cooldown & Cast range (Legendary): Cooldown adjustment 5/10/15/20, Cast range 75/150/225/300.
+- Tempest Double — Duration (Legendary): Duration 2/4/6/8.
 
 ## Site build guide (midwaymadness.org)
 **Tip:** Put Magnetic Field around the ranged line and lay Spark Wraiths on its approach. Keep Tempest Double casting while the original stays inside the field.
