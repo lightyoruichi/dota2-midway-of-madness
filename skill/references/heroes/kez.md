@@ -1,0 +1,133 @@
+# Kez — Midway of Madness
+
+agi · Stance Switch · Melee Burst · Unlock: 100 Cogs · Strange Exchange path: attack > power > survival
+
+Kez swaps weapons and skill sets. Kraw's Old Faithful adds lifesteal to Grappling Claw.
+
+## Base stats
+HP 600 · Mana 291 · Armor 5.5 · Dmg [49, 55] · Melee 225 · MS 310 · BAT 1.9 · STR/AGI/INT 20+2.8 / 27+3.5 / 18+1.9
+
+## Abilities (Midway variants)
+- **Q Echo Slash**: Kez slashes forward in a 800 distance line with his Katana, attacking enemies in an area and applying a brief 100% impact slow. After a short delay, the area is attacked again.
+  - Midway: Midway override with backward strikes 0.
+  - Values: Cooldown 21/18/15/12s; Mana cost 75/90/105/120; Cast point 0.2s; Attack damage 30/45/60/75%; Base damage 40/70/100/130; Attacks 2
+- **W Grappling Claw**: Kez swings on a grappling hook towards the target unit or tree. When the grappling hook collides with the target, that unit has slowed movement speed. Upon reaching the enemy target, Kez lands an attack on them.
+  - Values: Cooldown 13/11/9/7s; Mana cost 40; Cast range 650/750/850/950; Projectile speed 3000; Grapple speed 1800; Slow duration 0.7/0.8/0.9/1s; Move slow 70/80/90/100%
+- **E Kazurai Katana**: Katana attacks and abilities apply a stacking damage over time to enemies that deals a percentage of the original attack's damage as additional damage over time.
+Kez may activate the ability to impale the target with his attack, preventing them from moving or turning. The target's Katana debuff bursts, causing some of the stacks to deal damage instantly.
+  - Values: Cooldown 24/18/12/6s; Mana cost 40; Cast range 200; Duration 7s; Damage per second 3/6/9/12%; Max burst stacks 500
+- **Innate Switch Discipline**: Kez switches between his Kazurai Katana and Shodo Sai.
+He gains different attack capabilities and abilities based on the weapon equipped. The abilities level up together, and when an ability is used, the associated alternate weapon ability also goes on cooldown.
+Kez deals extra damage on the first Katana hit or ability after switching to Katana, and gains bonus speed after switching to Sai.
+  - Values: Cooldown 8s
+- **R Raptor Dance**: Kez enters into an uncontrollable state for 1 second, becoming invulnerable for 0.2s and receiving a basic dispel.
+If the cast completes successfully, Kez performs a series of deadly radial slashes around him that deal a fixed damage attack based on the target's max health with enhanced lifesteal.
+  - Midway: Midway override with base damage 60 / 120 / 180, max health as damage 0%, lifesteal from creeps 1.
+  - Values: Mana cost 100/125/150; Cast point 1s; Cooldown 40/35/30s; Strikes 4; Radius 425; Base damage 60/120/180; Max health as damage 0%; Slash lifesteal 100%
+- **Q Falcon Rush**: Kez gains the ability to rush towards enemy targets to deliver echoing secondary attacks with reduced damage and Item Potency. While in this state, Kez has phased collision and slow resistance.
+  - Values: Cooldown 21/18/15/12s; Mana cost 85/90/95/100; Echo attack damage 30/35/40/45%; Duration 3.75/4.5/5.25/6s
+- **W Talon Toss**: Kez throws a Sai at the target unit.The Sai bounces to nearby targets, applying a fixed damage attack and silence to each.
+  - Midway: Midway override with bounce count 1 / 2 / 3 / 4, bounce range 500.
+  - Values: Cooldown 13/11/9/7s; Mana cost 60/65/70/75; Cast range 650/750/850/950; Cast point 0.2s; Damage 80/140/200/260; Silence duration 2/2.25/2.5/2.75s; Bounce count 1/2/3/4; Bounce range 500
+- **E Shodo Sai**: Kez has a chance to critically strike the target when attacking with Sais.
+Kez may activate the ability to disarm himself, lock his facing, and parry attacks and attack effects from the targeted direction for 1.5 seconds. If an attack is parried from an enemy Unit in this way, that Unit is stunned for 0.4s and gains a Mark. When a Marked target is attacked by Kez, it will guarantee a critical strike and stun the target.
+The sub-ability may be used to cancel the blocking early.
+  - Midway: Midway override with parry only heroes 0, parry any damage 0, parry mark lifesteal 0%.
+  - Values: Cooldown 24/18/12/6s; Mana cost 30/20/10/0; Critical chance 24%; Critical damage 125/150/175/200%; Mark stun duration 0.5/0.6/0.7/0.8s
+- **R Raven's Veil**: Kez releases a wave of smoke that applies his Mark to nearby enemy heroes, briefly reducing their vision. Kez receives a basic dispel and gains bonus movement speed and invisibility until he attacks or casts a spell.
+  - Midway: Midway override with mark only heroes 0, buff allies 0, mark trigger cooldown reduction 0.
+  - Values: Mana cost 100/125/150; Cast point 0.3s; Cooldown 40/35/30s; Blast radius 1500; Blast speed 1500; Buff duration 8/10/12s; Vision debuff duration 4s; Bonus movement speed 15/25/35%
+- **Extra Cancel**: Stop blocking physical attacks.
+  - Values: 
+
+## Exclusive souvenirs
+- **Adept's Talon** [Attack/Survival/Damage]: Shodo Sai can parry any type of damage. Attacks that trigger a parry mark have 50% lifesteal. _Aug: Parry mark lifesteal 0%/0%/30%/45%._
+- **Kraw's Old Faithful** [Attack/Survival/Control]: Grappling Claw's attack has 100% lifesteal.
+Casting Grappling Claw leaves an image behind at your starting position, every 250 distance you are pulled, and where you land. After 1 second, each image performs a Raptor Dance strike with 25% of its radius and damage. _Aug: Grappling claw lifesteal 0%/0%/20%/30%, Raptor dance strength 0%/0%/10%/20%._
+- **Resonant Uchigatana** [Attack]: Echo Slash width is increased by 10. Each Echo Slash strike is followed half a strike interval later by an echo slashing backwards from where Kez started. _Aug: Width bonus 0/0/5/10._
+- **Shadowhawk's Charm** [Cooldown/Mobility/Spell]: Raven's Veil can be learned at level 1 and gains +1 max level.
+Raven's Veil also grants its buff to allies as it spreads. Triggering a mark reduces the cooldown of Kez's ability with the longest cooldown and its paired ability by 2s, and grants 2s of Raven's Veil invisibility. _Aug: Cooldown reduction 0/0/1/1.5, Invisibility duration 0/0/1/1.5._
+
+## Main pool (shared)
+- **Admiral's Cutlass** (CD 13s) [Attack/Damage/Area]: Your next attack deals 35 bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+Cooldown: 13s _Aug: Cleave range 0/0/250/375, Cleave width 0/0/100/150.; Bonus damage 0/0/0/35, Cleave damage 0%/0%/0%/75%._
+- **Yurnero's Katana** (CD 15s) [Attack/Cooldown/Stats]: Your attacks have a 15% chance to critically strike. The critical strike deals 100% + 1% per point of Agility.
+Your next attack triggers a Swiftslash for 2s, granting 50 attack speed. Every Swiftslash attack critically strikes.
+Cooldown: 15s _Aug: Critical chance 0%/0%/4%/5%, Critical damage per agility 0%/0%/0.4%/0.5%.; Swiftslash attack speed 0/0/25/35, Cooldown adjustment 0/0/14/20._
+- **Claszureme Cloak** (CD 5s) [Mobility/Survival/Damage]: Grants a 20% chance to gain phased movement, invulnerability and 1000 movement speed for 1.5s when taking damage, once every 5 seconds. _Aug: Chance 0%/0%/10%/15%, Duration 0/0/0.5/0.75, Movement speed 0/0/300/400._
+- **Xin's Flame** [Mobility/Spell/Survival]: When you teleport or are moved by an allied spell or item, leave a Fire Remnant of yourself which lasts for 60s. Right-click a remnant to dash to it, dealing 180 magical damage to enemies you pass through and to enemies within 450 units of the remnant when you arrive.
+Up to 3 remnants can exist at once. You are invulnerable while dashing. _Aug: Dash damage 0/0/150/180.; Burst radius 0/0/50/75._
+- **Gummy Vitamin** [Summon/Attack/Damage]: When attacking an enemy, spawn 1 zombie(s) that deal 20 + 10% of your Strength as damage and last for 4s. _Aug: Zombie damage 0/0/15/20, Zombie damage from strength 0%/0%/5%/10%.; Zombies 0/0/0/1, Zombie duration 0/0/0/1._
+- **Jaw of the Vile** [Survival/Attack]: Grants 18% lifesteal. Permanently gain 1 max health for every 10 creeps you kill, and 10 max health for every Captain you kill. _Aug: Max health per captain 0/0/4/5, Max health per creep kills 0/0/1/2.; Lifesteal 0%/0%/7%/9%._
+- **Fishing Pole** [Damage/Attack/Survival]: Blocks 20 physical damage from each attack. Every 600 damage you take applies a strong dispel to you.
+Killing a Captain, or a Captain dying with one of your debuffs on it, drops a fish. Eating a fish permanently grants 5 attack range and 2 damage block. _Aug: Damage block 0/0/15/20, Damage per dispel 0/0/12/15.; Damage block per fish 0/0/1/2, Attack range per fish 0/0/3/5._
+- **Old Pebble** [Attack/Survival/Mobility]: When acquired and each time you complete a combat stage, you grow 7% larger, permanently gaining 1 armor, 20 base attack damage and 4 movement speed, but losing 5% attack speed. _Aug: Base damage per growth 0/0/15/20.; Armor per growth 0/0/0.75/1, Movement speed per growth 0/0/3/4._
+- **Oyo Malt Draught** [Survival/Control/Mobility]: Gain 20% Status Resistance.
+Alternate between a 25% movespeed bonus or 10% movespeed slow every 1s. When below 25% health gain 2% Max HP Regen. _Aug: Max hp regen 0%/0%/1.5%/2%, Movement speed 0%/0%/15%/20%.; Health threshold 0%/0%/8%/10%, Status resistance 0%/0%/15%/20%._
+- **Strygwyr's Tooth** (CD 10s) [Survival/Spell/Damage]: Heal 1% max health on killing a unit.
+Casting your first ability paints a Blood Rite with a 600 radius at its target. After 2.6s, it deals 150 + 10% of your current health as pure damage to enemies inside.
+Cooldown: 10s _Aug: Blood rite damage 0/0/70/100, Cooldown adjustment 0/0/14/20.; Max health healed on kill 0%/0%/0.75%/1%._
+- **Zaru'Kina Cape** [Survival/Mobility/Attack]: Every attack grants a stack which gives 6% movement speed and 3% evasion for 6s.
+Can have up to 10 stacks. _Aug: Duration 0/0/2/3.; Movement speed per stack 0%/0%/5%/6%, Evasion per stack 0%/0%/1%/1.5%._
+- **Slom Whistle** [Control/Damage/Stats]: Gain 2 Raptors that orbit around you and dive bomb nearby enemies for 5 + 50% of your Strength as damage, rooting them for 0.8s. _Aug: Dive damage 0/0/10/10, Dive damage from strength 0%/0%/15%/20%.; Raptors 0/0/1/2._
+
+## Flex pool
+- **Aggron's Lucky Tibia** [Spell]: After an ability is cast, it has a 25% chance to be refreshed. _Aug: Refresh chance 0%/0%/10%/15%._
+- **Nothl Spear** [Survival/Spell/Attack]: You no longer have mana. Your abilities have a health cost of 2x their mana cost. Gain health regeneration equal to 3% of your Strength. Your attacks burn enemies for 12 magical damage per second for 8s. Each attack adds a stack. _Aug: Burn damage per stack 0/0/9/12.; Regen from strength 0%/0%/2%/3%._
+- **Skeletal Grimoire** [Survival/Damage]: Each kill raises a Skeleton Warrior or Skeleton Archer for 10s. Skeletons fight on their own and cannot be controlled.
+Skeleton Warriors have 200 health and deal 30 damage. Skeleton Archers have 150 health and deal 25 damage.
+Max Skeletons: 20 _Aug: Archer health 0/0/200/300, Archer damage 0/0/35/50.; Warrior health 0/0/300/450, Warrior damage 0/0/45/60._
+- **Axe** [Attack/Damage]: Every 5 attacks you perform or receive, spin and deal 50% of your attack damage as pure damage to enemies within 275 units. _Aug: Helix damage 0%/0%/40%/50%.; Helix radius 0/0/50/75._
+- **Aziyog Scythe** [Attack/Damage]: Killing an enemy grants cleave which grows 35 units per kill (4x for Captains). Each extension lasts 8 seconds. Melee attacks cleave for 40% damage.
+The bonus from kills can reach a maximum of 1500 units. _Aug: Cleave damage 0%/0%/30%/40%.; Cleave growth per kill 0/0/25/35, Duration 0/0/4/5._
+- **Slyrak's Heart** [Attack/Area/Transform]: Turn into a ranged Dragon after killing 20 enemies for 15s.
+While a dragon, you gain 35 movement speed, 300 attack range and 150 ability cast range. Additionally your attacks deal 50% splash damage to enemies within 275 units. _Aug: Duration 0/0/4/5.; Splash radius 0/0/50/75, Splash damage 0%/0%/25%/35%._
+- **Razzil's Midas Tonic** [Economy]: Killing a unit drops a gold bag which awards 2 to 5 gold. _Aug: Min gold 0/0/1/2, Max gold 0/0/3/3._
+- **Azwraith's Spear** [Summon/Attack/Damage]: Your attacks have a 40% chance to create an illusion that attacks your target for 7s. Illusions deal 60% damage and take 300% damage. Illusions have a 9% chance to create illusions with half the duration. Up to 6 illusions can exist at once. _Aug: Illusion damage out 0%/0%/10%/15%, Illusion damage dealt 0%/0%/10%/15%.; Max illusions 0/0/2/3, Chance 0%/0%/7%/10%._
+- **Nightsilver Glaive** [Attack/Damage/Area]: Your attacks create glaives to bounce 3 times between enemies within 500 range, dealing 50% less damage per bounce. _Aug: Bounces 0/0/2/3.; Damage loss per bounce 0%/0%/-8%/-10%, Bounce range 0/0/75/100._
+- **Nishai Totem** [Spell/Control/Damage]: Casting an ability stuns enemies within 350 range for 1.1 seconds and deals 90 damage. Enemies killed by your abilities are launched away, dealing 100 + 50% of your Strength as magical damage to enemies they pass through and stunning them for 1.1 seconds. _Aug: Launch damage 0/0/75/100, Launch strength damage 0%/0%/25%/50%.; Stun duration 0/0/0.2/0.3, Stun damage 0/0/70/90._
+- **Shadow Priest's Chasuble** (CD 6s) [Damage/Survival]: When you or an ally within 700 units takes over 200 damage at once, release a Shadow Wave toward them that bounces up to 5 times. Allies hit heal 125 and enemies hit take 125 physical damage. Allies hit gain 4 armor and enemies hit lose 4 armor for 5s. _Aug: Armor change 0/0/2/3, Max targets 0/0/2/3.; Heal/damage 0/0/100/125._
+- **Shopkeeper's Favor** [Economy]: The first 2 shop re-roll(s) each stage are free and do not raise the re-roll price. _Aug: Free rerolls 0/0/1/2._
+- **Side Gunner** [Attack]: Gain 1 Side Gunner(s) which attack enemies with your attack every 1.5s. _Aug: Attack interval 0/0/15/20.; Side gunners 0/0/0/1._
+- **Spectral Prowlers** [Mobility/Damage/Stats]: Become permanently phased and gain 20% movement speed.
+As you move, you leave a spectral trail that lasts 1s. Allies on the trail are phased and gain the same movement speed. Enemies on the trail take 20 + 50% of your Agility as pure damage per second. _Aug: Damage per second 0/0/16/20, Damage from agility 0%/0%/10%/15%.; Movement speed 0%/0%/10%/12%._
+- **Phoenix Ash** [Damage/Transform/Stats]: Upon dying, turn into a burning sun that burns nearby enemies for 40 + 100% of your Strength as magical damage per second. After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and refreshed abilities. The sun has 8 pip health.
+Can only trigger once per stage. _Aug: Burn damage per second 0/0/20/40.; Stun duration 0/0/1/1.5, Pip health 0/0/4/6._
+- **Snowball from Cobalt** [Control/Attack/Damage]: Enemies within 350 units are slowed by 10%, lose 40 attack speed and take 10% more physical damage. _Aug: Physical damage taken 0%/0%/8%/10%, Attack speed slow 0/0/15/20.; Slow 0%/0%/0%/10%, Radius 0/0/0/100._
+- **Trample Claws** [Damage/Attack/Area]: Moving 350 units damages nearby enemies for 60% of your attack damage in a 300 area of effect. _Aug: Attack damage 0%/0%/45%/60%, Radius 0/0/50/75.; Distance per trample 0/0/12/18._
+- **Unicycle** (CD 15s) [Spell/Attack/Damage]: Press your neutral item key to mount a unicycle. While riding, you turn sharply toward where you click, can still attack and cast spells, and ride through enemies, dealing 200 magical damage to each enemy you hit. Press your neutral item key, Stop or Hold to dismount. _Aug: Damage 0/0/400/600, Max speed 0/0/100/150._
+- **Rizzrak's Saw** [Damage/Spell/Stats]: Casting an ability whirls extremely sharp edges around you, dealing 100 pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. You gain 1 of each attribute per enemy hit for 6s. _Aug: Attributes per enemy 0/0/0.7/1, Duration 0/0/2/3.; Damage 0/0/75/150, Bonus damage per tree 0/0/8/12._
+
+## Antiques available
+Slippers of the Abyss, Treads of Ermacor, Watcher's Gaze, Penta-Edged Sword, Elven Tunic, Paladin Sword, Spell Prism, Prince's Knife, Trident
+
+## Dota final items available
+Harpoon, Eye of Skadi, Butterfly, Daedalus, Satanic, Swift Blink, Moon Shard, Battle Fury, Mjollnir, Aghanim's Scepter, Black King Bar, Manta Style, Octarine Core, Aghanim's Shard, Sabatons of Mordiggian, Wind Waker, Ristul's Devotion
+
+## Skill augments (values by rarity common/rare/epic/legendary)
+- Echo Slash / Falcon Rush — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Echo Slash / Falcon Rush — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+- Echo Slash — Attack damage (legendary): Attack damage 10%/15%/20%/25%.
+- Echo Slash — Attacks (legendary): Attacks 0/0/1/2.
+- Falcon Rush — Echo attack damage (legendary): Echo attack damage 6%/9%/12%/15%.
+- Falcon Rush — Duration (legendary): Duration 0.75/1.25/1.5/1.75.
+- Grappling Claw — Cast range & Grapple speed (legendary): Cast range 100/200/300/400, Grapple speed 400/800/1200/1600.
+- Grappling Claw / Talon Toss — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Grappling Claw / Talon Toss — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+- Kazurai Katana — Damage per second (legendary): Damage per second 3%/4%/5%/6%.
+- Kazurai Katana / Shodo Sai — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Kazurai Katana / Shodo Sai — Extra ability levels (legendary): Extra ability levels 0/0/1/2.
+- Raptor Dance — Radius (legendary): Radius 50/100/150/200.
+- Raptor Dance / Raven's Veil — Cooldown & Mana cost (legendary): Cooldown adjustment 8/12/16/20, Mana cost adjustment 4/6/8/10.
+- Raptor Dance / Raven's Veil — Extra ability levels (legendary): Extra ability levels 0/0/0/1.
+- Raptor Dance — Strikes (legendary): Strikes 1/2/3/4.
+- Raven's Veil — Buff duration & Bonus movement speed (legendary): Buff duration 2/3/4/5, Bonus movement speed 10%/15%/20%/25%.
+- Shodo Sai — Critical damage (legendary): Critical damage 20%/25%/30%/35%.
+- Shodo Sai — Critical chance (legendary): Critical chance 3%/4%/5%/6%.
+- Talon Toss — Bounce count (legendary): Bounce count 1/2/3/4.
+- Talon Toss — Damage (legendary): Damage 90/135/180/225.
+
+## Site build guide (midwaymadness.org)
+**Tip:** Leave yourself an enemy to grapple to when trading at close range. Kraw's Old Faithful makes the claw's attack a heal, so use it after taking damage if your position allows.
+
+
