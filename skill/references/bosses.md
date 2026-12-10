@@ -438,3 +438,46 @@ At zero lives, Automaton Curse takes 30% max HP per death, capped at 90%. Buying
 A team wipe can send the party backstage. If the run ends with Defeat, queue again to start in the Starting Room.
 How to play · Best heroes
 Dota 2 game art © Valve Corporation.
+
+## Dec 10 patch changes (game files)
+Overrides everything above.
+
+### Boss stat changes (base, before difficulty scaling)
+- **Mechanical Messiah · Save Your Soul**: no base change
+- **Maelrawn's Fabrication · Anchor Management**: no base change
+- **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside**: no base change
+- **Construct of Ethreain · Rimes with Death**: no base change
+- **Rogue Replica · Clockwork Cleaver**: no base change
+- **Elemental Mimictron · Liquid Metal**: no base change
+- **The Puppet King**: no base change
+- **Silk Spinner · Silk And Destroy**: hp 4200 → 3850; move_speed 350 → 330
+- **Festering Jester · Grave Mistake**: no base change
+- **Mane Attraction · Pride and Predators**: no base change
+### Boss ability value changes
+- **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside** Open Wounds Leap: radius 350 → 275
+- **Construct of Ethreain · Rimes with Death** Linear Chain Frost: damage 1000 1150 1300 1450 1600 → 950 1100 1250 1400 1550
+- **Construct of Ethreain · Rimes with Death** Icicle: damage 900 1025 1150 1275 1400 → 850 975 1100 1225 1350
+- **The Puppet King** Unicycle Dash: damage 1400 1600 1800 2000 2200 2400 → 1820 2080 2340 2600 2860 3120
+
+### Cogliacci (true form data)
+HP 150000 · armor 65 · magic resist 35 · MS 275
+- **dark_carnival_cogliacci_whip** (dark_carnival_cogliacci_whip):  | start_width 450; end_width 225; damage 2100 2300 2500 2700 2900 3100; whips_per_phase 3; whip_fx_hand_height 150; whip_interval 0.5; crack_duration 0.5; crack_initial_time 1.66; crack_interval 0.33; crack_end_width_step 60
+- **dark_carnival_cogliacci_unicycle_move** (dark_carnival_cogliacci_unicycle_move):  | speed 1300 1400 1500 1600 1700 1800; hit_radius 225; damage 1820 2080 2340 2600 2860 3120; knockback_duration 0.55 0.6 0.65 0.7 0.75 0.8; knockback_distance 90 100 110 120 130 140; knockback_height 90 100 110 120 130 140; whoopee_cloud_radius 450; whoopee_cloud_duration 6.0; whoopee_cloud_dps 450 500 550 600 650 700; whoopee_cloud_tick_interval 0.5
+- **dark_carnival_cogliacci_impalement_arts** (dark_carnival_cogliacci_impalement_arts):  | channel_end_delay 0.5; wave_count 4; daggers_per_wave 8; dagger_interval 0.35; wave_interval 0.0; dagger_angle_step 90; wave_angle_offset 45; warning_lead_time 1.0; orbit_start_radius 100; orbit_expand_speed 250
+- **dark_carnival_cogliacci_the_box_summons** (dark_carnival_cogliacci_the_box_summons):  | max_box_count 8; box_interval 1.45 1.4 1.35 1.3 1.25 1.2; box_arc_half_width 750; box_arc_forward_min 200; box_arc_forward_bulge 200; box_slot_search_step 32; chase_delay 1.0; chase_box_count 4; clown_box_count 4; box_travel_time 1.2 1.15 1.1 1.05 1.0 0.95
+- **dark_carnival_cogliacci_spotlight** (dark_carnival_cogliacci_spotlight):  | radius 305 290 275 260 245 230; blind_vision 1; darkness_dps 120 130 140 150 160 170; darkness_dps_pct 31 33 35 37 39 41; damage_interval 0.1; move_away_speed 220 240 255 270 285 300; spotlight_delay 1.0; home_leash_radius 1800; escalation_speed_per_cast 5; escalation_radius_pct_per_cast 2.5
+- **dark_carnival_cogliacci_wheel_of_wonder** (dark_carnival_cogliacci_wheel_of_wonder):  | num_wheels 20; num_waves 4; wheel_radius 70; wheel_spacing 150; wheel_interval 0.1; wheel_damage 1500 1600 1700 1800 1900 2000; wheel_speed 650 680 710 740 770 800; wheel_wave_interval 0.0; wheel_spawn_delay 0.4; wheel_release_delay 0.2
+- **dark_carnival_cogliacci_weak_man_tonic** (dark_carnival_cogliacci_weak_man_tonic):  | projectile_speed 1200; knockback_distance 500; knockback_duration 0.4; knockback_height 80; model_scale_reduction_pct 50; max_health_reduction_pct 30 35 40 45 50 55; damage_reduction_pct 30 35 40 45 50 55; model_scale_animate_time 0.3; vessel_health_factor 10
+- **dark_carnival_cogliacci_bounce_attack** (dark_carnival_cogliacci_bounce_attack):  | channel_end_delay 0.5; throw_duration 1.0; throw_visual_speed_pct 50; fall_duration 1.35; seconds_per_rotation 1.0; gravity 3000; bounce_gravity 2572; bounce_count 3; bounce_height 425; bounce_height_decay_pct 35
+- **dark_carnival_cogliacci_passive** (dark_carnival_cogliacci_passive):  | status_resist 20 30 40 50 60 70; transformation_min_ascension 3; first_form_extra_health_pct -40; transformed_extra_health_pct -60; transformation_wheel_health_pct 15
+- **dark_carnival_cogliacci_transformation** (dark_carnival_cogliacci_transformation):  | transform_delay 3.0; extra_wait_after_cast 1.2 1.15 1.1 1.05 1.0 0.95; transformed_extra_wait_after_cast 1.2 0.86 0.52 0.18 -0.16 -0.5; heal_duration 5.0; heal_interval 0; home_tolerance 50; howling_mass_start_distance 2000; howling_mass_max_velocity 550; howling_mass_roll_in_allowance 2.5; howling_mass_arrive_distance 50
+Summons/props: npc_dota_cogliacci_box_clown, npc_dota_cogliacci_summon_box, npc_dota_cogliacci_bounce_ball, npc_dota_cogliacci_impalement_dagger, npc_dota_cogliacci_weak_man_tonic_vessel, npc_dota_cogliacci_howling_mass, npc_dota_announcer_cogliacci
+
+### Difficulties (in-game text)
+- 1 Clown: Welcome to the Midway of Madness!
+- 2 Joker: Cooldowns no longer refresh after stages and Shrines don't heal to full.
+- 3 Jester: Eldritch augments and souvenirs start appearing.
+- 4 Harlequin: Cogliacci is even stronger. Bosses get Eldritch modifiers when reaching 50% health.
+- 5 Puppet King: Eldritch enemies spawn twice as much and have harder modifiers.
+- 6+ Insanity: Every victory raises the difficulty for the next run endlessly. Insanity difficulty uses the lowest difficulty out of the members of your party.
+Each difficulty's modifier carries over to the next ones. +X% per Difficulty level above Clown (max 100%)X+X for beating a Difficulty for the first timeX+X% per additional party member

@@ -15,7 +15,8 @@ SKIP: Monkey King Bar limited offer (can't afford it, Daedalus ranks higher)
 
 | Area | File(s) in `skill/references/` |
 |---|---|
-| All 29 heroes: stats, Midway ability values, souvenir pools, skill augments, items available | `heroes/*.md`, `heroes.md` |
+| All 31 heroes: stats, Midway ability values, souvenir pools, skill augments, items available, plus a "Dec 10 patch changes" block per hero (Dawnbreaker and Bex & Bogg from game files only) | `heroes/*.md`, `heroes.md` |
+| Dec 10 patch from the game files: Valve notes, souvenir/augment/ability/item/boss value and behavior changes, new antiques, difficulty rules | `game-update.md` |
 | 176 souvenirs + 228 souvenir augments | `souvenirs.md` |
 | 27 antiques, 41 final items, every component with price and builds-into | `items.md` |
 | 578 augments (socket tools, eldritch, tarot, encounter) | `augments.md` |

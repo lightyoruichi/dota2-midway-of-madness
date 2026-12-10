@@ -136,4 +136,4 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
-- New item **Pyrebrand** (cost ?; = Radiance): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.   Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.   Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.
+- New item **Pyrebrand** (cost ?; = Radiance): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.  Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.  Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.

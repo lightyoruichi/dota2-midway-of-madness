@@ -98,6 +98,7 @@ How to read this file:
 - **Troll Warlord**: Berserker's Kit (19%) > Hypnotic Salts (16%) ≈ Trick Hatchets (13%).
 - **Venomancer**: Spiteblood Gland (26%, level-1 Plague) > Miasma Fang (23%). Serpent Locket (13%, DCP #1) helps attack allies.
 - **Void Spirit**: Dimensional Blade (26%) ≈ Aether Echoes (24%, level-1 ult).
+- **New Dec 10 heroes** (analysis from game files, no data): Dawnbreaker: Gleaming Hammer (team aura, Solar Guardian at L1) > Solar Battery (burst attacker) > Sunward Armor > Pulsar Explosion (wave clear only). Bex & Bogg: Engorger's Orb (ult at L1 + scaling) > Bloated Bilesac (if Cosmic Horrors maxed) > Fertile Wraps > Curse Whistle (only with no other sustain).
 - **Chapter 2 heroes** (now unlockable since Dec 10; picks from tier-list.md, analysis): Arc Warden: Attunement Core (no Double penalties). Dazzle: Dezun Charm / Gravedigger's Cloak. Invoker: Tarak's Triune Orb. KotL: Prayer Beads. Mars: Colosseum / Legion Standard. Oracle: Fatespinner's Threads (reflects 200% of reduced damage) / False Prophet's Manuscripts (stacking +20% damage amp per save). Ursa: Bear Scout's Sash / Dirty Claws. Windranger: Bladed Fletchettes (team Windrun aura) / Behemoth's Sinew. Spirit Breaker: Heavy Dice.
 
 ## Traps & warnings

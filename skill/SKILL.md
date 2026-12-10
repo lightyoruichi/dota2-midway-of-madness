@@ -11,7 +11,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 ## Workflow
 1. **Identify**: hero, **the 3 teammates' heroes**, difficulty (1 Clown, 2 Joker, 3 Jester, 4 Harlequin, 5 Puppet King, 6+ Insanity), round (R1–R15), gold, lives, souvenirs, items + augments, what's on offer (Crumpy draft / shop / NPC reward / Sideshow). Read screenshots carefully. Ask only for what blocks the answer (usually the offer). If teammates aren't given and the call is team-sensitive (survival vs damage souvenir, team items, role), ask once: "Who are your 3 teammates?" Otherwise answer and note the assumption.
 2. **Team check** (every answer where teammates are known): map the 4 to roles (frontline / wave clear / boss DPS / sustain) using the Team section below. Decide YOUR job in this team, then pick for that job. Check `known-bugs.md` for the hero and any crash pairing.
-3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`; its **"Dec 10 patch changes"** block at the end overrides the values above it) and that hero's section in `references/winning-builds.md`. Dawnbreaker and Bex & Bogg have game-file-only hero files: no win data, so say the advice is analysis.
+3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`; its **"Dec 10 patch changes"** block at the end overrides the values above it) and that hero's section in `references/winning-builds.md` (only 20 heroes have one; Chapter 2 heroes Arc Warden, Dazzle, Invoker, KotL, Mars, Oracle, Spirit Breaker, Ursa, Windranger and the two new heroes have no win data: say so). Dawnbreaker and Bex & Bogg have game-file-only hero files: no win data, so say the advice is analysis.
 4. Load others only when needed:
 
 | Question | File |
@@ -26,7 +26,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 | How builds shift with teammates | `team-stats.md` "Build shifts by teammates" for the hero |
 | Broken combos, high-difficulty tips, player habits | `community-notes.md` |
 | Bug / "is this working?" / crash | `known-bugs.md` |
-| Bosses | `bosses.md` |
+| Bosses | `bosses.md` (its end block "Dec 10 patch changes" overrides the rest) |
 | Cogs, unlocks, difficulty rules | `mode-guide.md`, `strange-exchange.md` |
 | Anything changed Dec 10: patch notes, all souvenir/augment/ability value changes, new antiques + recipes (incl. Hoodwink/LC/Techies tomes), boss stats, difficulty rules, Cogliacci true form | `game-update.md` |
 
@@ -64,7 +64,7 @@ SKILL.md Core numbers and `game-update.md` override every other file (run-flow, 
 - NPC rewards: Fortuna's gold is the best pick; never pass an Augment Upgrader; skip Asmodeal's trade, Kino, Splashy. R13 Midway Massacre pays ~5,000 into the last shop: save rerolls for it, spend everything before R14.
 - **Dec 10 patch**: ability augments buffed (flat-damage augments 90-225 → 100-250; some duration/level augments now 0 at Common), souvenir augments mostly nerfed (a few buffed, e.g. Dragon Wings cast range, Lightning Hands: check `game-update.md`); duration-extending and infinite-scaling souvenirs now capped per stage/use. Value ability augments over souvenir augments. Bosses' magic resist scales with difficulty: physical/armor-shred boss killers gain value at D4+. Shifty returns items in 2 rounds. Dota+ hero XP per stage.
 - "Puppet King" = difficulty 5 **and** Cogliacci's title; ask if unclear.
-- Difficulties (each modifier carries up): 2 Joker no cooldown refresh between stages, shrines don't full-heal · 3 Jester Eldritch augments/souvenirs · 4 Harlequin (new) Cogliacci stronger (true form), bosses gain Eldritch modifiers at 50% HP · 5 Puppet King (new) Eldritch enemies 2x with harder modifiers · Insanity (after beating 5): endless, +1 each win, party uses the lowest member's level. Cogs +10% per level above Clown (max 100%). Cogliacci true form from Harlequin: 150k HP, 65 armor, status resist 20-70% by difficulty. Unicycle now physical; Spotlight does 2x to illusions/summons; Wheel kills summons outright; he no longer randomly moves to mid or wheels from the bottom.
+- Difficulties (each modifier carries up): 2 Joker no cooldown refresh between stages, shrines don't full-heal · 3 Jester Eldritch augments/souvenirs · 4 Harlequin (new) Cogliacci stronger (true form), bosses gain Eldritch modifiers at 50% HP · 5 Puppet King (new) Eldritch enemies 2x with harder modifiers · Insanity (after beating 5): endless, +1 each win, party uses the lowest member's level. Cogs +10% per level above Clown (max 100%). Cogliacci true form from Harlequin: 150k HP, 65 armor, status resist 20-70% by difficulty. Unicycle now physical but ~30% more damage (1820–3120); Spotlight does 2x to illusions/summons; Wheel kills summons outright; he no longer randomly moves to mid or wheels from the bottom.
 - Cogliacci: coffins from ~70% HP, wheels from ~40%. Hooks come from the side opposite the spotlight; hide in the side nooks for wheels; Blink Dagger is standard. Break the rescue box together.
 
 ## Rules of thumb
@@ -84,9 +84,9 @@ Winning-team shape (216 wins): 79% had a frontline (63% exactly one); 67% had su
 - **Crash pairing**: Venomancer (Spiteblood Gland / Noxious Plague) on huge packs, especially with Largo, can crash the match. Flag it.
 - **Team aura item**: if nobody has it, someone (usually frontline/flex) builds Vladmir's Offering → Ristul's Devotion. Ranged carries still buy their own lifesteal.
 - **Comp shape**: escort 1–2 single-target boss killers (magic damage best) while 2–3 heroes clear and tank. 2 melee + 2 ranged is a safe default.
-- **Pubs**: assume teammates won't group. Don't build around auras/songs/Duel setups that need positioning unless it's a premade. Leave Captain kills for a Training Scope Sniper (capped at 5 per stage since Dec 10).
+- **Pubs**: assume teammates won't group. Don't build around auras/songs/Duel setups that need positioning unless it's a premade. Leave Captain kills for a Training Scope Sniper: +3 agi and +30 Assassinate damage per Captain (hero-file "+50" is stale site text), max 5 Captain kills per stage (stage = one room/round) since Dec 10.
 - Legion Commander + Sniper show up in most winning comps.
-- **New heroes (analysis, no data)**: Dawnbreaker = frontline + sustain (Luminosity heals allies, Solar Guardian; melee strength). Bex & Bogg = control + wave clear (Cosmic Horrors, Shriek, Eldritch Grasp), semi-frontline only inside The Howling Mass (barrier 600–1800); not a boss carry.
+- **New heroes (analysis, no data)**: item pools are unknown; suggest role-standard items (frontline: Crimson Guard, Pipe, Assault Cuirass, Greaves) and tell the user to confirm they're in their shop. Dawnbreaker = frontline + sustain (Luminosity heals allies, Solar Guardian; melee strength). Bex & Bogg = control + wave clear (Cosmic Horrors, Shriek, Eldritch Grasp), semi-frontline only inside The Howling Mass (barrier 600–1800); not a boss carry.
 
 ## Data
 midwaymadness.org feeds + run reports, midwaywiki datamine, dotacounterpick stats (all pre-Dec 10), plus `game-update.md` from the installed game files (Dec 10). Patch 7.42a. Refresh: `scripts/fetch.sh`, then `python3 scripts/gamediff.py --copy` (needs Dota 2 installed) in ~/Dev/projects/dota2-midway-of-madness (research files run-flow/souvenir-ratings/team-synergy are hand-written; re-research after big patches).

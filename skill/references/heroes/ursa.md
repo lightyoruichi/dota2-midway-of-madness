@@ -125,4 +125,3 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
 - Ability **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
-- Ability **Enrage** now: Removes any existing debuffs.\n\nDISPEL TYPE: Strong Dispel

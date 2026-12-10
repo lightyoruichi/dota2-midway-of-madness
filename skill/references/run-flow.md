@@ -166,7 +166,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
     - Gutbuster (33,000 HP, CC-immune): 1.25s jump stun.
     - The Time Out of Space (20,000 HP, CC-immune): zone with 50% move slow and 60% attack slow.
 - **Mini-bosses inside rooms** [DM]:
-  - Silk Spinner (Broodmother, R7, 4,200 HP): miss chance; Kidnap drag, broken by moving past 425 range or a stun.
+  - Silk Spinner (Broodmother, R7, 3,850 HP since Dec 10; was 4,200): miss chance; Kidnap drag, broken by moving past 425 range or a stun.
   - Festering Jester (Undying, R11, 18,000 HP): Decay steals 15 Strength; Tombstone (12 hits to break) spawns zombies.
   - Mane Attraction (Primal Beast, R11, 15,000 HP): Onslaught knockback; Uproar (+20 armor, +50% MR).
 - **Elites** (Joker+ mostly): random modifier, and they drop a reward chest on death [DM].

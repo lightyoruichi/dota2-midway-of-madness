@@ -58,7 +58,7 @@ def text(key, vals):
         if name is not None:
             desc = tokl.get((t + "_Description").lower(), "")
             desc = re.sub(r"%(\w+)%", lambda m: vals.get(m.group(1), m.group(0)).split(" ")[-1], desc)
-            desc = re.sub(r"<[^>]+>", " ", desc.replace("%%", "%")).replace("  ", " ").strip()
+            desc = re.sub(r"<[^>]+>", " ", desc.replace("%%", "%").replace("\\n", " ")).replace("  ", " ").strip()
             return name, desc
     return key, ""
 
@@ -265,6 +265,12 @@ for i, v in {**{k: v for k, v in ab_over.items() if k.startswith("item_")}, **it
         if ch:
             nchg += 1
             md.append(f"- **{base_iv[i].get('name_en') or i}**: " + "; ".join(ch[:10]))
+    if isinstance(v, dict) and i in base_iv and base_iv[i].get("description_en"):
+        nm, d = text(i, flat(v.get("AbilityValues")))
+        t = textchg(base_iv[i]["description_en"], d) if d else None
+        if t:
+            nchg += 1
+            md.append(f"- **{nm}** text now: {t}")
 if not nchg:
     md.append("- none")
 md.append("")
@@ -277,6 +283,23 @@ for b in json.loads((B / "run_data.json").read_text())["bosses"]:
     new = {"hp": u.get("StatusHealth"), "armor": u.get("ArmorPhysical"), "magic_resist": u.get("MagicalResistance"), "move_speed": u.get("MovementSpeed")}
     ch = [f"{k} {st.get(k)} → {n}" for k, n in new.items() if n is not None and st.get(k) is not None and str(st.get(k)) != str(n).split(".")[0]]
     md.append(f"- **{b['name_en']}**: " + ("; ".join(ch) if ch else "no base change"))
+bab = {}
+for f in ("npc_abilities_pugna_boss", "npc_abilities_morphling_boss", "npc_abilities_axe_automaton", "npc_abilities_cogliacci_boss", "npc_abilities_event_rounds", "npc_abilities_custom"):
+    if (G / "npc" / f"{f}.txt").exists():
+        bab.update({k: v for k, v in K(f).items() if isinstance(v, dict)})
+md.append("### Boss ability value changes")
+nb = 0
+for b in json.loads((B / "run_data.json").read_text())["bosses"]:
+    for a in b.get("abilities", []):
+        new = flat((bab.get(a["id"]) or {}).get("AbilityValues"))
+        for stt in a.get("stats") or []:
+            o = re.sub(r"\s*/\s*", " ", str(stt.get("value"))).replace("%", "").strip()
+            n = new.get(stt.get("key"))
+            if n is not None and o.replace(".0", "") != n.strip().replace(".0", ""):
+                nb += 1
+                md.append(f"- **{b['name_en']}** {a['name_en']}: {stt['key']} {o} → {n}")
+if not nb:
+    md.append("- none")
 md.append("")
 
 # difficulty rules (in-game text)
@@ -359,3 +382,14 @@ for hn in new_heroes:
         index += f"| [{name}](heroes/{hslug}.md) | {attr} | {ROLE.get(hn, 'new Dec 10')} | unlockable (Dec 10) | — |\n"
 (OUT.parent / "heroes.md").write_text(index.replace("# Heroes (29)", f"# Heroes ({len(herolist)})"))
 print("ok", OUT, len("\n".join(md)))
+
+# Dec 10 blocks for the generated boss/item references
+def section(title):
+    m = re.search(r"^## " + re.escape(title) + r".*?(?=^## |\Z)", "\n".join(md), re.S | re.M)
+    return m.group(0).strip() if m else ""
+for fn, secs in (("bosses.md", ["Boss stat changes", "Cogliacci (true form data)", "Difficulties (in-game text)"]),
+                 ("items.md", ["Item value changes", "New shop items / antiques"])):
+    f = OUT.parent / fn
+    if f.exists():
+        body = f.read_text().split(MARK)[0].rstrip("\n")
+        f.write_text(body + "\n" + MARK + "\nOverrides everything above.\n\n" + "\n\n".join(section(t).replace("## ", "### ", 1) for t in secs) + "\n")
