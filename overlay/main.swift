@@ -16,6 +16,23 @@ let skillDir = FileManager.default.homeDirectoryForCurrentUser
 let dotaCfg = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("Library/Application Support/Steam/steamapps/common/dota 2 beta/game/dota/cfg")
 
+/// Ratings + run reviews land in the project's gitignored data/ folder.
+let ratingsDir = skillDir.deletingLastPathComponent().appendingPathComponent("data/ratings")
+
+func appendFile(_ url: URL, _ text: String) {
+    try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    if let h = try? FileHandle(forWritingTo: url) { h.seekToEndOfFile(); h.write(Data(text.utf8)); try? h.close() }
+    else { try? text.write(to: url, atomically: true, encoding: .utf8) }
+}
+
+/// Dota internal hero name (npc_dota_hero_x) → our hero file.
+let gsiAlias = ["shredder": "timbersaw", "windrunner": "windranger", "bex": "bex-and-bogg"]
+func heroFor(gsi: String, in list: [Hero]) -> Hero? {
+    let raw = gsi.replacingOccurrences(of: "npc_dota_hero_", with: "")
+    let slug = gsiAlias[raw] ?? raw.replacingOccurrences(of: "_", with: "-")
+    return list.first { $0.slug == slug }
+}
+
 func read(_ rel: String) -> String { (try? String(contentsOf: skillDir.appendingPathComponent(rel), encoding: .utf8)) ?? "" }
 
 /// SKILL.md + every reference file (not per-hero files): ~95k tokens, cached for 1h.
@@ -125,6 +142,13 @@ enum GSI {
             if done || err != nil || b.count > 4 << 20 { c.cancel(); return }
             receive(c, b)
         }
+    }
+
+    /// Hero internal name from fresh live data, or nil (also the "live" signal).
+    static func heroName() -> String? {
+        lock.lock(); defer { lock.unlock() }
+        guard Date().timeIntervalSince(at) < 20 else { return nil }
+        return (latest?["hero"] as? [String: Any])?["name"] as? String
     }
 
     /// Fresh (<20 s) live data as one line, or nil.
@@ -259,6 +283,8 @@ final class App: NSObject, NSApplicationDelegate {
     let diffPop = NSPopUpButton()
     let team = NSTextField()
     let note = NSTextField()
+    let liveLabel = NSTextField(labelWithString: "○ no live data")
+    var rateRow = NSStackView()
     var item: NSStatusItem!
     var heroList: [Hero] = []
     var history: [[String: Any]] = []
@@ -283,6 +309,7 @@ final class App: NSObject, NSApplicationDelegate {
         }
         if keychainGet() == nil { askForKey() }
         warm()
+        Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in App.shared.tick() }
     }
 
     func buildPanel() {
@@ -323,8 +350,18 @@ final class App: NSObject, NSApplicationDelegate {
         output.autoresizingMask = [.width]
         status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
 
+        let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
+        reviewB.controlSize = .small; reviewB.font = .systemFont(ofSize: 11)
+        liveLabel.font = .systemFont(ofSize: 10); liveLabel.textColor = .secondaryLabelColor
+        let rateL = NSTextField(labelWithString: "Rate:"); rateL.font = .systemFont(ofSize: 10)
+        let stars = (1...5).map { n -> NSButton in
+            let b = NSButton(title: "\(n)", target: self, action: #selector(rate(_:))); b.tag = n
+            b.controlSize = .mini; b.font = .systemFont(ofSize: 10); return b
+        }
+        rateRow = NSStackView(views: [rateL] + stars); rateRow.spacing = 2; rateRow.isHidden = true
         let row1 = NSStackView(views: [heroPop, diffPop, ask, fresh]); row1.spacing = 4
-        let stack = NSStackView(views: [row1, team, note, scroll, status])
+        let row2 = NSStackView(views: [liveLabel, reviewB]); row2.spacing = 6
+        let stack = NSStackView(views: [row1, row2, team, note, scroll, rateRow, status])
         stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 4
         stack.edgeInsets = NSEdgeInsets(top: 6, left: 6, bottom: 6, right: 6)
         for v in [team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -12).isActive = true }
@@ -346,6 +383,7 @@ final class App: NSObject, NSApplicationDelegate {
         }
         add("Ask now (⌥Space)", #selector(askFull))
         add("New run (clear memory)", #selector(newRun))
+        add("Review this run", #selector(review))
         add("Show / hide panel", #selector(toggle))
         m.addItem(.separator())
         for (id, name) in models.sorted(by: { $0.key < $1.key }) { add(name, #selector(pickModel(_:)), id == model, id) }
@@ -435,36 +473,76 @@ final class App: NSObject, NSApplicationDelegate {
         try? p.run(); speech = p
     }
 
+    /// Last answered ask, kept for the 1-5 rating.
+    var last: (ctx: String, answer: String, img: Data)?
+
     func ask(_ mode: Mode) {
         guard !busy else { return }
-        guard let key = keychainGet() else { askForKey(); return }
         save()
-        busy = true
-        show()
-        speech?.terminate()
         if history.count >= maxHistory { history = [] }
-        status.stringValue = "📸 capturing…"
-        let (hero, model) = (self.hero, self.model)
         let ctx = """
         Hero: \(hero?.name ?? "identify from screenshot"). Teammates: \(team.stringValue.isEmpty ? "unknown" : team.stringValue). Difficulty: \(diffPop.titleOfSelectedItem ?? "?").
         \(note.stringValue.isEmpty ? "" : "Note: \(note.stringValue)\n")\(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")
         Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
         \(mode.ask) If the screen shows no decision, give the one most useful tip right now.
         """
+        var shot = Data()
+        send(remember: true, user: {
+            await MainActor.run { App.shared.panel.alphaValue = 0 }   // keep our panel out of the shot
+            defer { Task { @MainActor in App.shared.panel.alphaValue = 0.88 } }
+            shot = try screenshot()
+            return ["role": "user", "content": [
+                ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": shot.base64EncodedString()]],
+                ["type": "text", "text": ctx]]]
+        }, done: { answer in self.last = (ctx, answer, shot); self.rateRow.isHidden = false })
+    }
+
+    @objc func review() {
+        guard !busy else { return }
+        guard !history.isEmpty else { output.string = "Nothing to review yet: ask during a run first."; show(); return }
+        let meta = "\(hero?.name ?? "?") · \(team.stringValue) · \(diffPop.titleOfSelectedItem ?? "?")"
+        let text = """
+        Run over. \(note.stringValue.isEmpty ? "" : "Result/notes: \(note.stringValue). ")Review this run from our conversation.
+        Give 3 short lessons for next time with this hero and team: what to buy, pick or play differently, and what worked. Max 6 lines.
+        """
+        send(remember: false, user: { ["role": "user", "content": text] }, done: { answer in
+            let f = ratingsDir.deletingLastPathComponent().appendingPathComponent("run-reviews.md")
+            let entry = "\n## \(ISO8601DateFormatter().string(from: Date())) · \(meta)\n\(answer)\n"
+            appendFile(f, entry)
+            self.status.stringValue = "review saved to data/run-reviews.md"
+        })
+    }
+
+    @objc func rate(_ b: NSButton) {
+        guard let l = last else { return }
+        let id = "\(Int(Date().timeIntervalSince1970))"
+        try? FileManager.default.createDirectory(at: ratingsDir, withIntermediateDirectories: true)
+        try? l.img.write(to: ratingsDir.appendingPathComponent("\(id).jpg"))
+        let row: [String: Any] = ["id": id, "rating": b.tag, "hero": hero?.name ?? "auto", "team": team.stringValue,
+                                  "difficulty": diffPop.titleOfSelectedItem ?? "", "model": model, "ask": l.ctx, "answer": l.answer]
+        if let j = try? JSONSerialization.data(withJSONObject: row) { appendFile(ratingsDir.appendingPathComponent("ratings.jsonl"), String(decoding: j, as: UTF8.self) + "\n") }
+        status.stringValue = "rated \(b.tag)/5 · saved"
+        rateRow.isHidden = true
+    }
+
+    /// Streams one turn into the panel. remember: append to run memory.
+    func send(remember: Bool, user makeUser: @escaping () async throws -> [String: Any], done: @escaping (String) -> Void) {
+        guard let key = keychainGet() else { askForKey(); return }
+        busy = true
+        show()
+        speech?.terminate()
+        rateRow.isHidden = true
+        status.stringValue = "📸 / 🤔 working…"
+        let (hero, model) = (self.hero, self.model)
         let started = Date()
         Task.detached {
             var acc = StreamAcc()
             var err: String?
             do {
-                await MainActor.run { App.shared.panel.alphaValue = 0 }   // keep our panel out of the shot
-                let img = try screenshot()
-                let user: [String: Any] = ["role": "user", "content": [
-                    ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": img.base64EncodedString()]],
-                    ["type": "text", "text": ctx],
-                ]]
+                let user = try await makeUser()
                 let msgs = await MainActor.run { () -> [[String: Any]] in
                     let a = App.shared!
-                    a.panel.alphaValue = 0.88; a.output.string = ""; a.status.stringValue = "🤔 thinking…"
+                    a.output.string = ""; a.status.stringValue = "🤔 thinking…"
                     return a.history + [user]
                 }
                 let body = buildBody(model: model, hero: hero, messages: msgs, stream: true, maxTokens: 4000)
@@ -478,7 +556,7 @@ final class App: NSObject, NSApplicationDelegate {
                     if !t.isEmpty { await MainActor.run { App.shared.output.string += t } }
                 }
                 if acc.stop == "refusal" { err = "Claude declined this one. Try again or add a note." }
-                else { await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": acc.blocks]] } }
+                else if remember { await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": acc.blocks]] } }
             } catch { err = "⚠️ \(error.localizedDescription)" }
             let u = acc.usage
             let stats = String(format: "%.1fs", Date().timeIntervalSince(started))
@@ -486,12 +564,23 @@ final class App: NSObject, NSApplicationDelegate {
             await MainActor.run {
                 let a = App.shared!
                 a.panel.alphaValue = 0.88
-                if let err { a.output.string = err } else { a.say(acc.text) }
                 a.status.stringValue = stats + " · run \(a.history.count / 2)/\(maxHistory / 2)"
+                if let err { a.output.string = err } else { a.say(acc.text); done(acc.text) }
                 a.busy = false
                 if a.autoHide { a.hideTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { _ in a.panel.orderOut(nil) } }
             }
         }
+    }
+
+    /// Every 2 s: live-data light, and pick the hero from live data when it changes.
+    func tick() {
+        let name = GSI.heroName()
+        liveLabel.stringValue = name == nil ? "○ no live data" : "● live"
+        liveLabel.textColor = name == nil ? .secondaryLabelColor : .systemGreen
+        guard !busy, let name, let h = heroFor(gsi: name, in: heroList), h.name != heroPop.titleOfSelectedItem else { return }
+        heroPop.selectItem(withTitle: h.name)
+        heroChanged()
+        status.stringValue = "hero set from game: \(h.name)"
     }
 }
 
@@ -524,6 +613,12 @@ if CommandLine.arguments.contains("--selftest") {
     let s = summarize(gsi)!
     precondition(s.contains("hero sniper L12") && s.contains("gold 1340") && s.contains("blades_of_attack") && s.contains("stash:sange")
            && !s.contains("empty") && s.contains("clock 8:23"), s)
+
+    for (g, want) in [("npc_dota_hero_shredder", "timbersaw"), ("npc_dota_hero_windrunner", "windranger"), ("npc_dota_hero_bex", "bex-and-bogg"),
+                      ("npc_dota_hero_legion_commander", "legion-commander"), ("npc_dota_hero_keeper_of_the_light", "keeper-of-the-light")] {
+        precondition(heroFor(gsi: g, in: hs)?.slug == want, "gsi hero map: \(g)")
+    }
+    precondition(heroFor(gsi: "npc_dota_hero_pudge", in: hs) == nil)
 
     let body = buildBody(model: "claude-opus-5-5", hero: hs[0], messages: [], stream: true, maxTokens: 1)
     precondition(JSONSerialization.isValidJSONObject(body))

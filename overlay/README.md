@@ -13,13 +13,19 @@ It only reads your screen. It never clicks or buys anything for you.
 
 ## Run
 ```bash
+overlay/make-cert.sh   # once: stable signature, so Screen Recording stays allowed after rebuilds
 overlay/build.sh && open overlay/build/Midway.app
 ```
 1. Paste your Anthropic API key the first time it asks (console.anthropic.com → API Keys). It's saved in your macOS Keychain.
 2. Press ⌥Space once and allow **Screen Recording** for Midway in System Settings → Privacy & Security. Then quit and reopen the app.
 3. In Dota: Settings → Video → **Borderless Window**.
 4. Live data (optional): in Steam, right-click Dota 2 → Properties → Launch Options and add `-gamestateintegration`. The app writes its config file into Dota's `cfg/gamestate_integration/` folder on first launch. It's unconfirmed whether custom games send this data; without it, the app reads everything from the screenshot.
-5. Each run: set hero, teammates and difficulty, then press **New run**. The app remembers your last 10 asks in a run, so it knows what you already bought.
+5. The **● live** light turns green when Dota is sending data. While it's green, the hero is picked for you.
+6. Each run: set hero, teammates and difficulty, then press **New run**. The app remembers your last 10 asks in a run, so it knows what you already bought.
+
+## After each answer / run
+- **Rate 1–5** under an answer. The screenshot, your ask and the answer are saved to `data/ratings/` (gitignored). Low ratings get reviewed and turned into fixes to the skill.
+- **Review run**: put the result in the Note field ("lost at Cogliacci R14"), then press it. You get 3 lessons for next time, appended to `data/run-reviews.md`.
 
 ## 🎪 menu
 - Model: Opus 5.5 (smarter) or Sonnet 5.5 (faster, cheaper)

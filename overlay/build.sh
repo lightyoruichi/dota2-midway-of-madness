@@ -18,7 +18,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
   <key>LSMinimumSystemVersion</key><string>13.0</string>
 </dict></plist>
 EOF
-# ad-hoc signature so the Screen Recording permission sticks between launches
-codesign --force --sign - "$APP"
+# stable identity (make-cert.sh) keeps Screen Recording permission across rebuilds; ad-hoc otherwise
+if security find-certificate -c "Midway Local Signing" >/dev/null 2>&1; then ID="Midway Local Signing"; else ID=-; fi
+codesign --force --sign "$ID" "$APP"
 "$APP/Contents/MacOS/Midway" --selftest
 echo "built $APP"
