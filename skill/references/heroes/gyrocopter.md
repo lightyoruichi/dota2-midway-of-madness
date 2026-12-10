@@ -138,3 +138,21 @@ Late · Glass Cannon · +10% Outgoing Damage, +10% Incoming Damage. Take it behi
 Positioning & Boss Survival
 Fire into groups from behind your frontline to use Flak Cannon’s extra targets. With Wingman’s Badge, aim Call Down where several enemies will remain together.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Napalm Array**: attack_damage_pct 50 → 40
+- Souvenir **Wingman's Badge**: max_rocket_fx_per_tick ∅ → 3; max_spawned_wingmen ∅ → 4; wingman_count 1 → 2
+- Augment gyrocopter_rocket_barrage_radius: radius 45 85 125 165 → 75 100 125 150
+- Augment gyrocopter_rocket_barrage_rockets_per_second: rockets_per_second 3 4 5 6 → 4 5 6 7
+- Augment gyrocopter_homing_missile_damage_amplification: damage_amp_duration 1 2 3 4 → 1.5 2 2.5 3
+- Augment gyrocopter_homing_missile_damage: hit_damage 110 205 300 395 → 100 150 200 250
+- Augment gyrocopter_call_down_total_strikes: damage 150 200 250 300 → 200 275 350 425
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_napalm_array_damage: attack_damage_pct 0 0 25 50 → 0 0 20 40; napalm_volleys 0 0 1 2 → 0 0 0 1; trail_duration 0 0 1.5 3 → 0 0 1 2
+- Souvenir augment relic_wingmans_badge_count: wingman_count 0 0 2 3 → 0 0 1 2

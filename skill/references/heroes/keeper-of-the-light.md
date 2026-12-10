@@ -110,4 +110,20 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 ## Site build guide (midwaymadness.org)
 **Tip:** Aim Illuminate down the approach before the pack reaches your team. Between waves, give Chakra Magic to the ally whose next cast you need, especially when Prayer Beads can reach a second hero.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- Souvenir **Celestial Saddle**: move_speed_duration ∅ → 4; move_speed_pct ∅ → 20
+- Souvenir **Sanctified Shroud**: barrier_pct ∅ → 75; duration_pct 200 → 150; evasion_pct 100 → ∅
+- Souvenir **Wizard's Staff**: aura_radius 1200 → ∅; base_damage ∅ → 10; empower_duration ∅ → 6; empower_pct ∅ → 50; health_restoration_pct 15 → ∅; int_damage_pct ∅ → 15; radius ∅ → 250; tick_interval ∅ → 0.2
+- Augment keeper_of_the_light_illuminate_total_damage: total_damage 80 120 160 200 → 160 240 320 400
+- Augment keeper_of_the_light_illuminate_range: range 150 225 300 375 → 200 300 400 500
+- Augment keeper_of_the_light_chakra_magic_mana_restore: mana_restore 40 60 80 100 → 100 150 200 250
+- Augment keeper_of_the_light_spirit_form_duration: duration 8 12 16 20 → 4 6 8 10
+- Augment keeper_of_the_light_will_o_wisp_wisp_damage: wisp_damage 80 120 160 200 → 100 150 200 250
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Ability **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350
+- Ability **keeper_of_the_light_spirit_form**: AbilityCooldown 85 80 75 → 60 50 40; duration 40.0 45.0 50.0 → 30 35 40

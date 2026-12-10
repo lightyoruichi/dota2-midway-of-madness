@@ -112,4 +112,28 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 ## Site build guide (midwaymadness.org)
 **Tip:** Drop Arena of Blood across the route to the backline. Once it is up, use Spear of Mars to pin a priority target to a wall while allies attack from outside the scrum.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
+- Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- Souvenir **Total Rebuke**: bonus_knockback_distance 0 → ∅; bonus_radius ∅ → 0
+- Souvenir **Colosseum**: bonus_duration ∅ → 0
+- Augment mars_spear_dc_damage: damage 50 75 100 125 → 100 150 200 250
+- Augment mars_spear_dc_stun_duration: stun_duration 0.2 0.3 0.4 0.5 → 0.4 0.6 0.8 1.0
+- Augment mars_gods_rebuke_dc_crit_mult: crit_mult 20 30 40 50 → 40 60 80 100
+- Augment mars_bulwark_dc_physical_damage_reduction: physical_damage_reduction 4 6 8 10 → 2 3 4 5; physical_damage_reduction_side 2 3 4 5 → 1 2 3 4
+- Augment mars_bulwark_dc_redirect_speed_penatly: redirect_speed_penatly -4 -8 -12 -16 → -3 -6 -9 -12
+- Augment mars_dauntless_dc_regen_pct: regen_pct_per_boss 10 20 30 40 → 5 10 15 20; regen_pct_per_captain 5 10 15 20 → 2.5 5 7.5 10; regen_pct_per_unit 1 2 3 4 → 0.5 1 1.5 2
+- Augment mars_arena_of_blood_dc_spear_damage: spear_damage 40 60 80 100 → 80 120 160 200
+- Augment mars_arena_of_blood_dc_health_regen: health_regen 20 30 40 50 → 40 60 80 100
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
+- Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_boomstick_explosion_damage_pct: explosion_damage_pct 25 50 75 100 → 0 0 75 100
+- Souvenir augment relic_legion_standard_scepter_bonus_damage: scepter_bonus_damage 25 50 75 100 → 0 0 75 100
+- Souvenir augment relic_colosseum_ring_count: ring_count 1 1 2 2 → 0 0 0 1
+- New item **Crusader's Sabatons** (cost ?; = Phase Boots + Vanguard): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.   Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.   Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.

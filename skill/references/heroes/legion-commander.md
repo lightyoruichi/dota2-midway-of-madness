@@ -133,3 +133,26 @@ Late · Grow · +25% Max HP, -25 Movement Speed. Take it if surviving contact ma
 Positioning & Boss Survival
 Hold the front edge of the group within reach of allies who need Press the Attack. Stonehall Gauntlet rewards staying in attack range with extra Moment of Courage triggers.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
+- Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
+- Souvenir **Pyrebrand**: max_health_regen_pct ∅ → 1
+- Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Augment legion_commander_press_the_attack_duration: duration 1.0 1.5 1.5 2.0 → 0 1.0 1.5 2
+- Augment legion_commander_overwhelming_odds_dc_shard_barrier_per_unit_shard_barrier_per_captain: shard_barrier_per_captain 40 60 80 100 → 30 50 70 90; shard_barrier_per_unit 9 12 15 18 → 6 9 12 15
+- Augment legion_commander_overwhelming_odds_dc_shield_duration: shield_duration 1 2 3 4 → 0 1 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
+- Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
+- Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- New item **Overwhelming Odds Tome** (cost 800): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.
+- New item **Bronze Legion Gauntlets** (cost ?; = Armlet of Mordiggian + Bracer): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.   Toggle: Unholy Strength Grants 25 Strength, 35 damage and 4 armor while active, draining 45 health per second.
+- New item **Moment of Courage Tome** (cost 800): Passive: Standing Guard While phased, enemies attacking you count double towards a Moment of Courage attack.
+- New item **Crusader's Sabatons** (cost ?; = Phase Boots + Vanguard): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.   Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.   Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.

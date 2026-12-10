@@ -1,3 +1,5 @@
+> Grades are pre-Dec 10. Before quoting one, check `game-update.md` / the hero file's "Dec 10 patch changes" block for that souvenir and its augments.
+
 # Souvenir & augment ratings (Patch 7.42a, data as of 2026-12-09)
 
 How to read this file:
@@ -96,7 +98,7 @@ How to read this file:
 - **Troll Warlord**: Berserker's Kit (19%) > Hypnotic Salts (16%) ≈ Trick Hatchets (13%).
 - **Venomancer**: Spiteblood Gland (26%, level-1 Plague) > Miasma Fang (23%). Serpent Locket (13%, DCP #1) helps attack allies.
 - **Void Spirit**: Dimensional Blade (26%) ≈ Aether Echoes (24%, level-1 ult).
-- **Chapter 2 heroes** (not out yet; picks from tier-list.md, analysis): Arc Warden: Attunement Core (no Double penalties). Dazzle: Dezun Charm / Gravedigger's Cloak. Invoker: Tarak's Triune Orb. KotL: Prayer Beads. Mars: Colosseum / Legion Standard. Oracle: Fatespinner's Threads (reflects 200% of reduced damage) / False Prophet's Manuscripts (stacking +20% damage amp per save). Ursa: Bear Scout's Sash / Dirty Claws. Windranger: Bladed Fletchettes (team Windrun aura) / Behemoth's Sinew. Spirit Breaker: Heavy Dice.
+- **Chapter 2 heroes** (now unlockable since Dec 10; picks from tier-list.md, analysis): Arc Warden: Attunement Core (no Double penalties). Dazzle: Dezun Charm / Gravedigger's Cloak. Invoker: Tarak's Triune Orb. KotL: Prayer Beads. Mars: Colosseum / Legion Standard. Oracle: Fatespinner's Threads (reflects 200% of reduced damage) / False Prophet's Manuscripts (stacking +20% damage amp per save). Ursa: Bear Scout's Sash / Dirty Claws. Windranger: Bladed Fletchettes (team Windrun aura) / Behemoth's Sinew. Spirit Breaker: Heavy Dice.
 
 ## Traps & warnings
 - **Gorgon's Gem on STR heroes**: it converts base STR to INT and deletes effective HP scaling.

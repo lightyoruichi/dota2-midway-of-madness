@@ -114,4 +114,26 @@ Mjollnir, Daedalus, Hurricane Pike, Octarine Core, Monkey King Bar, Satanic, Bla
 ## Site build guide (midwaymadness.org)
 **Tip:** With Scattering Prism, vary your distance to control which enemies enter the firing radius. To concentrate on a Captain, move so fewer small creeps are in range.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Sunbreeze Twine**: creep_tree_amp_pct 25 → 10; damage_amp_per_hero 12 → 20
+- Souvenir **Behemoth's Sinew**: creep_kills_per_damage 1 → ∅; damage_per_marked_kill 5 → 8; mark_duration 4 → 3; one_tooltip 1 → ∅
+- Souvenir **Bladed Fletchettes**: ally_radius 400 → ∅; attack_damage_pct 60 → 70; global_aura ∅ → 1
+- Souvenir **Scattering Prism**: attacks_per_second 9 10 11 → 10 11 12; whirlwind_duration_multiplier 0.5 → 0.75; whirlwind_pct_tooltip ∅ → 75
+- Augment windrunner_tailwind_dc_duration: duration 0.25 0.5 0.75 1 → 0.5 0.75 1 1.25
+- Augment windrunner_tailwind_dc_movespeed_bonus_max_movespeed: max_movespeed 25 50 75 100 → 40 60 80 100
+- Augment windrunner_shackleshot_dc_stun_duration: stun_duration 0.5 0.75 1.0 1.25 → 0.8 1.2 1.6 2.0
+- Augment windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange: arrow_width 10 15 20 25 → 10 20 30 40
+- Augment windrunner_windrun_dc_movespeed_bonus_pct: movespeed_bonus_pct 5 10 15 20 → 10 15 20 25
+- Augment windrunner_windrun_dc_AbilityDuration: AbilityDuration 0.4 0.6 0.8 1.0 → 0.75 1.0 1.25 1.5
+- Augment windrunner_focusfire_dc_AbilityDuration: AbilityDuration 2 4 6 8 → 2 3 4 5
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_sunbreeze_twine_buff_duration: buff_duration 0 0 3 4 → 0 0 2 3
+- Souvenir augment relic_behemoths_sinew_damage_per_marked_kill: damage_per_marked_kill 0 0 4 5 → 2 4 6 8
+- Souvenir augment relic_bladed_fletchettes_attack_damage_pct: attack_damage_pct 0 0 30 40 → 15 25 35 45

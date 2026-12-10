@@ -134,4 +134,35 @@ Guardian Greaves, Octarine Core, Bloodstone, Refresher Orb, Shiva's Guard, Crell
 ## Site build guide (midwaymadness.org)
 **Tip:** Line Chaos Meteor up with the pack's direction of travel. With Sol Apex Mirror, check your own position before Sun Strike: the landing point can trade places with the enemies you hit.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Sadron's Fourfold Splinter**: ice_wall_damage_pct ∅ → 50; ice_wall_slow_pct ∅ → 50; icicle_damage_pct 80 → 100
+- Souvenir **Buluphont's Aureal Halo**: confusion_attack_range_bonus ∅ → 150; confusion_attack_range_min ∅ → 600; confusion_attack_speed ∅ → 100; confusion_damage_pct ∅ → 25; confusion_duration_pct ∅ → 150; confusion_fake_self_attack_lifetime ∅ → 0.8; confusion_force_attack_buffer ∅ → 200; confusion_movement_speed_pct ∅ → 35
+- Souvenir **Gaster's Focusing Lens**: attack_damage_pct 75 → 100; sun_strike_burn_duration ∅ → 3; sun_strike_damage_pct ∅ → 20
+- Souvenir **Sol Apex Mirror**: charge_cooldown ∅ → 0.1; charge_think_interval ∅ → 0.5; ice_wall_damage_pct 50 → ∅; ice_wall_duration 3 → ∅; ice_wall_slow_pct 50 → ∅; meteor_burn_duration ∅ → 3; meteor_burn_pct ∅ → 100; meteor_damage_pct ∅ → 75; sun_strike_bonus_radius ∅ → 200; sun_strike_charges ∅ → 2; sun_strike_delay ∅ → 0.5
+- Augment invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_cold_snap_dc_freeze_damage_duration: freeze_damage 7 14 21 28 → 8 16 24 32
+- Augment invoker_ghost_walk_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_ghost_walk_self_slow_health_regen: health_regen 2 4 6 8 → 4 6 8 10
+- Augment invoker_tornado_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_tornado_dc_base_damage_travel_distance: base_damage 20 40 60 80 → 100 150 200 250
+- Augment invoker_emp_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_emp_dc_mana_restore_damage: damage 25 50 75 100 → 100 150 200 250; mana_restore_per_captain 15 25 35 45 → 20 30 40 50; mana_restore_per_unit 2 4 6 8 → 2 3 4 5
+- Augment invoker_emp_dc_area_of_effect: area_of_effect 45 85 125 165 → 100 125 150 175
+- Augment invoker_alacrity_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_alacrity_bonus_attack_speed_duration: bonus_attack_speed 15 25 35 45 → 16 24 32 40
+- Augment invoker_chaos_meteor_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_chaos_meteor_burn_dps_travel_distance: burn_dps 7 14 21 28 → 8 16 32 40
+- Augment invoker_sun_strike_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_forge_spirit_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_forge_spirit_spirit_damage_spirit_hp: spirit_damage 9 17 25 33 → 16 24 32 40; spirit_hp 90 170 250 330 → 200 300 400 500
+- Augment invoker_ice_wall_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_ice_wall_damage_per_second_duration: damage_per_second 9 17 25 33 → 16 24 32 40; duration 0.45 0.85 1.25 1.65 → 2.5 3.0 3.5 4
+- Augment invoker_deafening_blast_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_deafening_blast_damage_knockback_duration: damage 35 70 105 140 → 100 150 200 250; knockback_duration 0.2 0.35 0.5 0.65 → 0.4 0.6 0.8 1.0
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Ability **invoker_ghost_walk**: AbilityCooldown 30 → 25

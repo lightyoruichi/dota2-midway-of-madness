@@ -11,12 +11,13 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 ## Workflow
 1. **Identify**: hero, **the 3 teammates' heroes**, difficulty (1 Clown, 2 Joker, 3 Jester, 4 Harlequin, 5 Puppet King, 6+ Insanity), round (R1–R15), gold, lives, souvenirs, items + augments, what's on offer (Crumpy draft / shop / NPC reward / Sideshow). Read screenshots carefully. Ask only for what blocks the answer (usually the offer). If teammates aren't given and the call is team-sensitive (survival vs damage souvenir, team items, role), ask once: "Who are your 3 teammates?" Otherwise answer and note the assumption.
 2. **Team check** (every answer where teammates are known): map the 4 to roles (frontline / wave clear / boss DPS / sustain) using the Team section below. Decide YOUR job in this team, then pick for that job. Check `known-bugs.md` for the hero and any crash pairing.
-3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`) and that hero's section in `references/winning-builds.md`.
+3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`; its **"Dec 10 patch changes"** block at the end overrides the values above it) and that hero's section in `references/winning-builds.md`. Dawnbreaker and Bex & Bogg have game-file-only hero files: no win data, so say the advice is analysis.
 4. Load others only when needed:
 
 | Question | File |
 |---|---|
-| Shared souvenir A vs B | `souvenir-ratings.md` (grades) → `souvenirs.md` (full text) |
+| Shared souvenir A vs B | `souvenir-ratings.md` (grades) → `souvenirs.md` (full text) → **always check the souvenir in `game-update.md`** (Dec 10 values) |
+| Hero tier / what to play | `tier-list.md` (pre-patch) + `team-stats.md` |
 | Best exclusive / traps | `souvenir-ratings.md` |
 | Items, antique recipes, component prices / builds-into | `items.md` (components table at the end) |
 | Socket tools, eldritch, tarot, encounter augments | `augments.md` + `run-flow.md` §3 |
@@ -27,7 +28,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 | Bug / "is this working?" / crash | `known-bugs.md` |
 | Bosses | `bosses.md` |
 | Cogs, unlocks, difficulty rules | `mode-guide.md`, `strange-exchange.md` |
-| **Dawnbreaker, Bex & Bogg**, anything changed Dec 10, current souvenir/augment values, new antiques, Cogliacci true form | `game-update.md` |
+| Anything changed Dec 10: patch notes, all souvenir/augment/ability value changes, new antiques + recipes (incl. Hoodwink/LC/Techies tomes), boss stats, difficulty rules, Cogliacci true form | `game-update.md` |
 
 5. **Answer shape** (only the lines that apply):
 ```
@@ -50,7 +51,7 @@ Full plan on request: core souvenirs → item/antique order → augment priority
 7. Own analysis: say so.
 - What the user sees beats the data: an offer outside the hero's pool or a vendor at an unexpected round is real (NPC rewards, Limited Offers); answer for it, mention the mismatch in one line at most.
 - Hero-file site guide vs `winning-builds.md` disagree: go with winning-builds, note the alternative in one line.
-`run-flow.md` overrides `mode-guide.md` on conflicts (e.g. Smitty retargets augments, Crumpy sells souvenir augments; rarities are Common/Uncommon/Rare/Legendary, Ancient+ only via upgrade).
+SKILL.md Core numbers and `game-update.md` override every other file (run-flow, mode-guide, bosses, tier-list are pre-Dec 10). `run-flow.md` overrides `mode-guide.md` on conflicts (e.g. Smitty retargets augments, Crumpy sells souvenir augments; rarities are Common/Uncommon/Rare/Legendary, Ancient+ only via upgrade).
 
 ## Core numbers (no lookup needed)
 - 15 rounds: R1-3 rooms, R4 boss, R5 Sideshow, R6-8, R9 boss, R10 Sideshow, R11-12, R13 holdout 120s, R14 Cogliacci, R15 Encore. No shrine/shop R14→R15.
@@ -61,8 +62,9 @@ Full plan on request: core souvenirs → item/antique order → augment priority
 - Jester+: Eldritch augments; take only if the penalty doesn't hit what the hero uses.
 - Augment Amplifier goes on your most-socketed item; Adjacent Amplifier between your two best augments.
 - NPC rewards: Fortuna's gold is the best pick; never pass an Augment Upgrader; skip Asmodeal's trade, Kino, Splashy. R13 Midway Massacre pays ~5,000 into the last shop: save rerolls for it, spend everything before R14.
-- **Dec 10 patch**: ability augments buffed (flat-damage augments 90-225 → 100-250), souvenir augments nerfed; duration-extending and infinite-scaling souvenirs now capped per stage/use. Value ability augments over souvenir augments. Bosses' magic resist scales with difficulty: physical/armor-shred boss killers gain value at D4+. Shifty returns items in 2 rounds. Dota+ hero XP per stage.
-- Difficulties: Harlequin (4) and Puppet King (5) added; beating Puppet King unlocks Insanity (endless, +1 each Cogliacci win; party uses the lowest member's level). Cogliacci true form (transformation) from Harlequin: 150k HP, 65 armor, status resist 20-70% by difficulty. Unicycle now physical; Spotlight does 2x to illusions/summons; Wheel kills summons outright; he no longer randomly moves to mid or wheels from the bottom.
+- **Dec 10 patch**: ability augments buffed (flat-damage augments 90-225 → 100-250; some duration/level augments now 0 at Common), souvenir augments mostly nerfed (a few buffed, e.g. Dragon Wings cast range, Lightning Hands: check `game-update.md`); duration-extending and infinite-scaling souvenirs now capped per stage/use. Value ability augments over souvenir augments. Bosses' magic resist scales with difficulty: physical/armor-shred boss killers gain value at D4+. Shifty returns items in 2 rounds. Dota+ hero XP per stage.
+- "Puppet King" = difficulty 5 **and** Cogliacci's title; ask if unclear.
+- Difficulties (each modifier carries up): 2 Joker no cooldown refresh between stages, shrines don't full-heal · 3 Jester Eldritch augments/souvenirs · 4 Harlequin (new) Cogliacci stronger (true form), bosses gain Eldritch modifiers at 50% HP · 5 Puppet King (new) Eldritch enemies 2x with harder modifiers · Insanity (after beating 5): endless, +1 each win, party uses the lowest member's level. Cogs +10% per level above Clown (max 100%). Cogliacci true form from Harlequin: 150k HP, 65 armor, status resist 20-70% by difficulty. Unicycle now physical; Spotlight does 2x to illusions/summons; Wheel kills summons outright; he no longer randomly moves to mid or wheels from the bottom.
 - Cogliacci: coffins from ~70% HP, wheels from ~40%. Hooks come from the side opposite the spotlight; hide in the side nooks for wheels; Blink Dagger is standard. Break the rescue box together.
 
 ## Rules of thumb
@@ -84,6 +86,7 @@ Winning-team shape (216 wins): 79% had a frontline (63% exactly one); 67% had su
 - **Comp shape**: escort 1–2 single-target boss killers (magic damage best) while 2–3 heroes clear and tank. 2 melee + 2 ranged is a safe default.
 - **Pubs**: assume teammates won't group. Don't build around auras/songs/Duel setups that need positioning unless it's a premade. Leave Captain kills for a Training Scope Sniper.
 - Legion Commander + Sniper show up in most winning comps.
+- **New heroes (analysis, no data)**: Dawnbreaker = frontline + sustain (Luminosity heals allies, Solar Guardian; melee strength). Bex & Bogg = control + wave clear (Cosmic Horrors, Shriek, Eldritch Grasp), semi-frontline only inside The Howling Mass (barrier 600–1800); not a boss carry.
 
 ## Data
 midwaymadness.org feeds + run reports, midwaywiki datamine, dotacounterpick stats (all pre-Dec 10), plus `game-update.md` from the installed game files (Dec 10). Patch 7.42a. Refresh: `scripts/fetch.sh`, then `python3 scripts/gamediff.py --copy` (needs Dota 2 installed) in ~/Dev/projects/dota2-midway-of-madness (research files run-flow/souvenir-ratings/team-synergy are hand-written; re-research after big patches).

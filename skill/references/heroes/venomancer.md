@@ -103,4 +103,11 @@ Boots of Bearing, Guardian Greaves, Caduceus, Shiva's Guard, Octarine Core, Bloo
 ## Site build guide (midwaymadness.org)
 **Tip:** Put wards along the path slowed enemies must follow. Once you have Nesting Urn, place the next ward near the old ones to combine them and refresh their duration.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50

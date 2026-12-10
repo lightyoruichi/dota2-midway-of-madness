@@ -1,4 +1,4 @@
-# Heroes (29)
+# Heroes (31)
 
 One file per hero in heroes/. Starters are free; others 100 Cogs.
 
@@ -33,3 +33,5 @@ One file per hero in heroes/. Starters are free; others 100 Cogs.
 | [Venomancer](heroes/venomancer.md) | universal | Damage Over Time · Wards | 100 Cogs | spells > resources > survival |
 | [Void Spirit](heroes/void-spirit.md) | universal | Mobile Burst · Barrier | 100 Cogs | spells > survival > power |
 | [Windranger](heroes/windranger.md) | universal | Ranged Carry · Mobility | Chapter 2 · 100 Cogs | attack > spells > survival |
+| [Dawnbreaker](heroes/dawnbreaker.md) | str | Melee frontline + sustain (analysis) | unlockable (Dec 10) | — |
+| [Bex & Bogg](heroes/bex-and-bogg.md) | int | Ranged control + wave clear (analysis) | unlockable (Dec 10) | — |

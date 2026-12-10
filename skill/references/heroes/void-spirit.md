@@ -106,4 +106,15 @@ Guardian Greaves, Daedalus, Mjollnir, Butterfly, Parasma, Satanic, Moon Shard, C
 ## Site build guide (midwaymadness.org)
 **Tip:** With Dimensional Blade, aim Astral Step to finish beside the pack instead of beyond melee reach. Turn your next attack through the group to spread the mark.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- Augment void_spirit_resonant_pulse_dc_damage: damage 90 135 180 225 → 100 150 200 250
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50

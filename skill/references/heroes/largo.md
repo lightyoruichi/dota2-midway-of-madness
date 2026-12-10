@@ -139,3 +139,22 @@ Late · Zappy's Magic Resistance · +15% Magic Resistance. Choose this when inco
 Positioning & Boss Survival
 Keep the frontline inside your support reach. Place Frogstomp on a pack, then return to an ally who needs Island Elixir. Swan Song Score favors enemies grouped around a dying target.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Bottomless Gullet**: max_model_scale_pct 200 → 150
+- Augment largo_encore_buff_amplification: buff_amplification 6 9 12 15 → 4 7 10 13
+- Augment largo_catchy_lick_damage: damage 90 135 180 225 → 100 150 200 250
+- Augment largo_frogstomp_radius: radius 50 75 100 125 → 25 50 75 100
+- Augment largo_frogstomp_total_ticks: total_ticks 1 2 3 4 → 0 1 2 3
+- Augment largo_croak_of_genius_mana_cost_reduction: mana_cost_reduction 5 6 7 8 → 4 5 6 7
+- Augment largo_croak_of_genius_damage_portion_pct: damage_portion_pct 5 6 7 8 → 4 5 6 7
+- Augment largo_fight_song: burst_damage 12 18 24 30 → 12 20 28 36
+- Augment largo_healing_song: heal_burst 15 20 25 30 → 12 20 28 36
+- Augment largo_double_time: movespeed_bonus_burst 6 8 10 12 → 5 7 9 11
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
+- Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15

@@ -135,3 +135,17 @@ Late · Zappy's Magic Resistance · +15% Magic Resistance. Choose this when inco
 Positioning & Boss Survival
 Set up behind the frontline. With Arctic Coat, steer Freezing Field from that position. With Frosty Locket, protect a distant ally with Crystal Nova.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Miniature Igloo**: heal_pct 30 → 50
+- Augment crystal_maiden_crystal_nova_damage: nova_damage 90 135 185 225 → 100 150 200 250
+- Augment crystal_maiden_brilliance_aura_mana_regen: base_mana_regen 0.5 0.75 1.0 1.25 → 1.0 1.25 1.5 1.75; mana_amount 50 75 100 125 → 100 150 200 250
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_frosty_locket_damage: nova_damage_pct 0 0 20 30 → 0 0 25 50
+- Souvenir augment relic_miniature_igloo_duration_heal: heal_pct 0 0 15 30 → 0 0 25 50

@@ -334,45 +334,46 @@ Skill augments:
 - event_npc_tonko_aoe_bonus: aoe_bonus 60 → 65; cooldown_penalty_pct 11 → 8
 
 ## New shop items / antiques
-- **Souvenirs** (item_dark_carnival_souvenir_activator, cost 0): Activates your souvenirs that can be activated.
-- **Augment** (item_dark_carnival_enchantment_paper, cost 0): Use: Socket Drag this augment to an item which has a free socket to active its effect.
-- **Augment Cleanser** (item_dark_carnival_socket_tool_cleanse, cost 1000): Use: Cleanse Click to select an Eldritch augment to cleanse. A normal augment loses its Eldritch power. A full Eldritch augment is destroyed.
-- **Scurry Tome** (item_dc_scurry_tome, cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
-- **Mistwoods Striders** (item_dc_mistwoods_striders, cost ?): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.\n\n Passive: Endless Scurry Scurry effect becomes passive for the wearer.\n\n Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
-- **Divine Regalia** (item_dc_divine_regalia, cost 5000): Passive: Exalted Increases outgoing damage by 20%. Dying destroys the item and renders the item slot inert.
-- **Disgraced Regalia** (item_dc_divine_regalia_broken, cost 0): Passive: Fallen You have died and thus get nothing.
-- **Stygian Desolator** (item_dc_stygian_desolator, cost 5700): Greater Corruption Your attacks reduce the target's armor by 12 for 7 seconds.
-- **Press the Attack Tome** (item_dc_press_the_attack_tome, cost 1000): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.
-- **Pyrebrand** (item_dc_pyrebrand, cost ?): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.\n\n Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.\n\n Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.
-- **Overwhelming Odds Tome** (item_dc_overwhelming_odds_tome, cost 800): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.
-- **Bronze Legion Gauntlets** (item_dc_bronze_legion_gauntlets, cost ?): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.\n\n Toggle: Unholy Strength Grants 25 Strength, 35 damage and 4 armor while active, draining 45 health per second.
-- **Moment of Courage Tome** (item_dc_moment_of_courage_tome, cost 800): Passive: Standing Guard While phased, enemies attacking you count double towards a Moment of Courage attack.
-- **Crusader's Sabatons** (item_dc_crusaders_sabatons, cost ?): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.\n\n Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.\n\n Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.
-- **Conjurer's Catalyst** (item_dc_conjurers_catalyst, cost 3100): Passive: Spellover Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius for 25 damage
-- **Acorn Shot Tome** (item_dc_acorn_shot_tome, cost 1000): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.
-- **Bandit's Arbalest** (item_dc_bandits_arbalest, cost ?): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.\n\n Passive: Chain Lightning 25% chance on attack to release a bolt of electricity that leaps between 4 targets within 650 range, dealing 110 magical damage to each.
-- **Sharpshooter Tome** (item_dc_sharpshooter_tome, cost 400): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.
-- **Tomo'kan Ballista** (item_dc_tomokan_ballista, cost ?): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.\n\n Passive: Split Shot 30% chance on attack to fire at up to 2 additional enemies within 120 degrees of the target, each dealing 75% damage.
-- **Bushwhack Tome** (item_dc_bushwhack_tome, cost 800): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.\n\n Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
-- **Ironwood Tree** (item_dc_ironwood_tree, cost ?): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.\n\n Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
-- **Sticky Bomb Tome** (item_dc_sticky_bomb_tome, cost 750): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 1 more Sticky Bombs that seek new victims within 900 units.
-- **Cluster Bomb** (item_dc_cluster_bomb, cost ?): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 2 more Sticky Bombs that seek new victims within 900 units.
-- **Reactive Tazer Tome** (item_dc_reactive_tazer_tome, cost 700): Active: Tesla Coil Places a Tesla Coil that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, and applying a Basic Dispel. Lasts twice as long as Reactive Tazer's duration.
-- **Stasis Trap** (item_dc_tesla_coil, cost ?): Active: Stasis Trap Places a Stasis Trap that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, applying a Basic Dispel, and rooting it for 1.0s. Lasts twice as long as Reactive Tazer's duration.
-- **Explosive Spring** (item_dc_explosive_spring, cost ?): Passive: Secondary Launch Blast Off! winds up 75% faster, and finishes with 2 smaller hops that each travel 350 units and explode for 50% of Blast Off!'s damage.
-- **Proximity Mine Tome** (item_dc_proximity_mine_tome, cost 850): Passive: Lay Mine Lays a Proximity Mine every 700 units moved.
-- **Demolitionist's Boots** (item_dc_demolitionists_boots, cost ?): Active: Replenish Restores 400 mana to all allies within 1200 units.\n\n Passive: Lay Mine Lays a Proximity Mine every 600 units moved.\n\n Passive: Basilius Aura Grants 3 mana regeneration to allies within 1200 units.
-- **Ofrenda** (item_dc_ofrenda, cost 6800): Active: Bloodpact Increases Ofrenda's Spell Lifesteal to 60%. Lasts 5 seconds.\n\n Passive: Spell Weakness Aura Enemy units take 10% increased damage from spells.  Radius: 1200
-- **Apex** (item_dc_apex, cost 7800): Active: Switch Attributes Activate to switch the active attribute between Strength , Agility , and Intelligence . Apex provides +15 of the selected attribute and +10 of the other two attributes. The starting attribute matches the item it was built with.\n\n Strength : +175 Health and +3 Health Regeneration.\n Agility : +6 Armor and +20 Attack Speed.\n Intelligence : +10% Max Mana and +3 Mana Regeneration.\n\n Passive: Apex Grants +75 to your primary attribute. Universal heroes instead gain +40 to all attributes.
-- **Arcanist's Armor** (item_dc_arcanists_armor, cost 8250): Active: Mega Shield Grants nearby allied units a barrier that absorbs 425 pure damage and reflects 25% of damage taken back to the attacker. Lasts 8.0 seconds. Radius: 1200\n\n Passive: Shield Grants nearby allies +5 armor and +10% magic resistance. Radius: 1200\n\n Passive: Consecrated When you take damage, consumes all stacks to grant a barrier that absorbs 120 damage per stack for 5 seconds. Stacks restore one at a time every 4 seconds after you last took damage, up to 3. Each restored stack grants 15% movement speed for 5 seconds.
-- **Vindicator's Axe** (item_dc_vindicators_axe, cost 6250): Active: Berserk Gives 100 attack speed, 6% / 12% movement speed (ranged/melee), and 15% / 30% slow resistance (ranged/melee), but silences you. Lasts 6.0 seconds.\n\n Passive: Vengeance Provides 30 damage if equipped hero is Silenced and 20 armor if equipped hero is Stunned.\n\n Passive: Lifesteal Heals the attacker for a percentage of physical damage dealt.
-- **Ogre Seal Totem** (item_dc_ogre_seal_totem, cost 1250): Active: Flop Hop toward the target point, then hop twice more. Each landing after the first deals 250 physical damage and stuns for 1.0 second in a 275 radius, and destroys trees.
-- **Imp Claw** (item_dc_imp_claw, cost 2300): Passive: Critical Strike Empowers your next attack, causing it to be a critical strike dealing 185% damage.
-- **Grove Bow** (item_dc_grove_bow, cost 2000): Passive: Magic Bow Attacks reduce the target's magic resistance by 20% for 6 seconds.
-- **Shattered Scepter** (item_dc_aghanim_scepter, cost 4200): The power of Aghanim has been stripped from this scepter. It no longer upgrades abilities.
-- **Mango Tree** (item_dc_mango_tree, cost 0): Use: Plant a Mango Tree Targets the ground to plant a mango tree that provides unlimited mango power. The tree generates Enchanted Mangoes every 60 seconds, and provides unobstructed vision in the area.
-- **Repair Kit** (item_dc_repair_kit, cost 0): Use: Building Repair Targets a building, restoring 40% of its health over 30 seconds. Also grants +10 armor during this period.
-- **Vermillion Robe** (item_dc_vermillion_robe, cost 9425): Active: True Flame For 7 seconds, grant nearby allied heroes and buildings a 100% chance to block damage equal to 70 plus 2.0% of your max health from each incoming attack. The robe also erupts in flame, dealing 200 plus 10% of your max health as magical damage to nearby enemies. Radius: 1200\n\n Passive: Burn Scorches nearby enemies for 75 magical damage per second. Illusions deal 35 magical damage per second. Radius: 650\n\n Passive: Damage Block Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged.\n\n Passive: Buckler Aura Grants 2 armor to allied player units. Radius: 1200
+Not in any pre-patch data. Shop pool unknown (compiled data): treat as possible, confirm in game.
+- **Souvenirs** (cost 0): Activates your souvenirs that can be activated.
+- **Augment** (cost 0): Use: Socket Drag this augment to an item which has a free socket to active its effect.
+- **Augment Cleanser** (cost 1000): Use: Cleanse Click to select an Eldritch augment to cleanse. A normal augment loses its Eldritch power. A full Eldritch augment is destroyed.
+- **Scurry Tome** (cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
+- **Mistwoods Striders** (cost ?; = Arcane Boots + Drum of Endurance): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.   Passive: Endless Scurry Scurry effect becomes passive for the wearer.   Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
+- **Divine Regalia** (cost 5000; = Sacred Relic + Diadem): Passive: Exalted Increases outgoing damage by 20%. Dying destroys the item and renders the item slot inert.
+- **Disgraced Regalia** (cost 0): Passive: Fallen You have died and thus get nothing.
+- **Stygian Desolator** (cost 5700; = Desolator + Demon Edge): Greater Corruption Your attacks reduce the target's armor by 12 for 7 seconds.
+- **Press the Attack Tome** (cost 1000): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.
+- **Pyrebrand** (cost ?; = Radiance): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.   Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.   Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.
+- **Overwhelming Odds Tome** (cost 800): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.
+- **Bronze Legion Gauntlets** (cost ?; = Armlet of Mordiggian + Bracer): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.   Toggle: Unholy Strength Grants 25 Strength, 35 damage and 4 armor while active, draining 45 health per second.
+- **Moment of Courage Tome** (cost 800): Passive: Standing Guard While phased, enemies attacking you count double towards a Moment of Courage attack.
+- **Crusader's Sabatons** (cost ?; = Phase Boots + Vanguard): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.   Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.   Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.
+- **Conjurer's Catalyst** (cost 3100; = Kaya + Chasm Stone): Passive: Spellover Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius for 25 damage
+- **Acorn Shot Tome** (cost 1000): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.
+- **Bandit's Arbalest** (cost ?; = Maelstrom + Blitz Knuckles): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.   Passive: Chain Lightning 25% chance on attack to release a bolt of electricity that leaps between 4 targets within 650 range, dealing 110 magical damage to each.
+- **Sharpshooter Tome** (cost 400): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.
+- **Tomo'kan Ballista** (cost ?; = Specialist's Array + Falcon Blade): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.   Passive: Split Shot 30% chance on attack to fire at up to 2 additional enemies within 120 degrees of the target, each dealing 75% damage.
+- **Bushwhack Tome** (cost 800): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.   Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- **Ironwood Tree** (cost ?; = Kaya + Chasm Stone): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.   Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- **Sticky Bomb Tome** (cost 750): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 1 more Sticky Bombs that seek new victims within 900 units.
+- **Cluster Bomb** (cost ?; = Aether Lens + Chasm Stone): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 2 more Sticky Bombs that seek new victims within 900 units.
+- **Reactive Tazer Tome** (cost 700): Active: Tesla Coil Places a Tesla Coil that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, and applying a Basic Dispel. Lasts twice as long as Reactive Tazer's duration.
+- **Stasis Trap** (cost ?; = Rod of Atos + Null Talisman): Active: Stasis Trap Places a Stasis Trap that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, applying a Basic Dispel, and rooting it for 1.0s. Lasts twice as long as Reactive Tazer's duration.
+- **Explosive Spring** (cost ?; = Voodoo Mask + Kaya): Passive: Secondary Launch Blast Off! winds up 75% faster, and finishes with 2 smaller hops that each travel 350 units and explode for 50% of Blast Off!'s damage.
+- **Proximity Mine Tome** (cost 850): Passive: Lay Mine Lays a Proximity Mine every 700 units moved.
+- **Demolitionist's Boots** (cost ?; = Arcane Boots + Octarine Core): Active: Replenish Restores 400 mana to all allies within 1200 units.   Passive: Lay Mine Lays a Proximity Mine every 600 units moved.   Passive: Basilius Aura Grants 3 mana regeneration to allies within 1200 units.
+- **Ofrenda** (cost 6800; = Bloodstone + Chasm Stone + Revenant's Tome): Active: Bloodpact Increases Ofrenda's Spell Lifesteal to 60%. Lasts 5 seconds.   Passive: Spell Weakness Aura Enemy units take 10% increased damage from spells.  Radius: 1200
+- **Apex** (cost 7800; = Vambrace + Reaver): Active: Switch Attributes Activate to switch the active attribute between Strength , Agility , and Intelligence . Apex provides +15 of the selected attribute and +10 of the other two attributes. The starting attribute matches the item it was built with.   Strength : +175 Health and +3 Health Regeneration.  Agility : +6 Armor and +20 Attack Speed.  Intelligence : +10% Max Mana and +3 Mana Regeneration.   Passive: Apex Grants +75 to your primary attribute. Universal heroes instead gain +40 to all attributes.
+- **Arcanist's Armor** (cost 8250; = Consecrated Wraps + Pipe of Insight + Buckler): Active: Mega Shield Grants nearby allied units a barrier that absorbs 425 pure damage and reflects 25% of damage taken back to the attacker. Lasts 8.0 seconds. Radius: 1200   Passive: Shield Grants nearby allies +5 armor and +10% magic resistance. Radius: 1200   Passive: Consecrated When you take damage, consumes all stacks to grant a barrier that absorbs 120 damage per stack for 5 seconds. Stacks restore one at a time every 4 seconds after you last took damage, up to 3. Each restored stack grants 15% movement speed for 5 seconds.
+- **Vindicator's Axe** (cost 6250; = Mask of Madness + Demon Edge + Yasha): Active: Berserk Gives 100 attack speed, 6% / 12% movement speed (ranged/melee), and 15% / 30% slow resistance (ranged/melee), but silences you. Lasts 6.0 seconds.   Passive: Vengeance Provides 30 damage if equipped hero is Silenced and 20 armor if equipped hero is Stunned.   Passive: Lifesteal Heals the attacker for a percentage of physical damage dealt.
+- **Ogre Seal Totem** (cost 1250): Active: Flop Hop toward the target point, then hop twice more. Each landing after the first deals 250 physical damage and stuns for 1.0 second in a 275 radius, and destroys trees.
+- **Imp Claw** (cost 2300; = Claymore + Blades of Attack): Passive: Critical Strike Empowers your next attack, causing it to be a critical strike dealing 185% damage.
+- **Grove Bow** (cost 2000; = Blitz Knuckles + Band of Elvenskin + Sage's Mask): Passive: Magic Bow Attacks reduce the target's magic resistance by 20% for 6 seconds.
+- **Shattered Scepter** (cost 4200): The power of Aghanim has been stripped from this scepter. It no longer upgrades abilities.
+- **Mango Tree** (cost 0): Use: Plant a Mango Tree Targets the ground to plant a mango tree that provides unlimited mango power. The tree generates Enchanted Mangoes every 60 seconds, and provides unobstructed vision in the area.
+- **Repair Kit** (cost 0): Use: Building Repair Targets a building, restoring 40% of its health over 30 seconds. Also grants +10 armor during this period.
+- **Vermillion Robe** (cost 9425; = Radiance + Crimson Guard): Active: True Flame For 7 seconds, grant nearby allied heroes and buildings a 100% chance to block damage equal to 70 plus 2.0% of your max health from each incoming attack. The robe also erupts in flame, dealing 200 plus 10% of your max health as magical damage to nearby enemies. Radius: 1200   Passive: Burn Scorches nearby enemies for 75 magical damage per second. Illusions deal 35 magical damage per second. Radius: 650   Passive: Damage Block Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged.   Passive: Buckler Aura Grants 2 armor to allied player units. Radius: 1200
 
 ## Ability value changes, existing heroes
 - **sniper_shrapnel**: AbilityChargeRestoreTime 25 → 25 23 21 19
@@ -383,6 +384,30 @@ Skill augments:
 - **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
 - **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350
 - **keeper_of_the_light_spirit_form**: AbilityCooldown 85 80 75 → 60 50 40; duration 40.0 45.0 50.0 → 30 35 40
+
+## Item value changes
+- none
+
+## Boss stat changes (base, before difficulty scaling)
+- **Mechanical Messiah · Save Your Soul**: no base change
+- **Maelrawn's Fabrication · Anchor Management**: no base change
+- **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside**: no base change
+- **Construct of Ethreain · Rimes with Death**: no base change
+- **Rogue Replica · Clockwork Cleaver**: no base change
+- **Elemental Mimictron · Liquid Metal**: no base change
+- **The Puppet King**: no base change
+- **Silk Spinner · Silk And Destroy**: hp 4200 → 3850; move_speed 350 → 330
+- **Festering Jester · Grave Mistake**: no base change
+- **Mane Attraction · Pride and Predators**: no base change
+
+## Difficulties (in-game text)
+- 1 Clown: Welcome to the Midway of Madness!
+- 2 Joker: Cooldowns no longer refresh after stages and Shrines don't heal to full.
+- 3 Jester: Eldritch augments and souvenirs start appearing.
+- 4 Harlequin: Cogliacci is even stronger. Bosses get Eldritch modifiers when reaching 50% health.
+- 5 Puppet King: Eldritch enemies spawn twice as much and have harder modifiers.
+- 6+ Insanity: Every victory raises the difficulty for the next run endlessly. Insanity difficulty uses the lowest difficulty out of the members of your party.
+Each difficulty's modifier carries over to the next ones. +X% per Difficulty level above Clown (max 100%)X+X for beating a Difficulty for the first timeX+X% per additional party member
 
 ## Cogliacci (true form data)
 HP 150000 · armor 65 · magic resist 35 · MS 275

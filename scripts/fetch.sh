@@ -23,3 +23,5 @@ done
 python3 scripts/build.py
 python3 scripts/builds.py --fetch
 python3 scripts/team.py
+# game-file patch layer (must run after build.py; it appends to hero files). --copy needs Dota 2 installed.
+[ -d data/game ] && python3 scripts/gamediff.py --copy || true

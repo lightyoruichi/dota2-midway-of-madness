@@ -24,7 +24,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 | 12 | Stage 3-2 | combat | 3,500 | 6,500 | ≤10,000 | 105s | 3,450 |
 | 13 | Stage 3-3 "Midway Massacre" | holdout | 4,000 | 7,500 | ≤10,000 | 120s | 3,750 |
 | 14 | Grand Finale: Cogliacci, The Puppet King | final boss | 0 | 0 | – | – | 4,000 |
-| 15 | Encore: Cogliacci transformed | final boss | 0 | 0 | – | – | – |
+| 15 | Encore: Cogliacci transformed (game files: transformation from Harlequin/D4; below D4 unconfirmed) | final boss | 0 | 0 | – | – | – |
 [DM]
 
 - Each combat round randomly picks 1 encounter from a pool of 3 or 4, themed Clown, Frog or Cosmic [DM]. Act 3 has no automaton boss: R13 is the holdout and the run ends with Cogliacci (conflict: ER calls it "3 arenas + Cogliacci").
@@ -76,7 +76,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - When you hold every component, the recipe sits in the bottom Craftables bar permanently and never takes a random slot. Exceptions: Relics, Dagon and Necronomicon still have to roll (×8 weight once you hold all parts) [DM].
 - You can only build antiques (relics) in your hero's pool. Buy one component to steer the shop; DCP says you usually see the item within about 3 shops.
 - Tomes cost 500, +500 per purchase [TS].
-- **Reroll cost = 75 + 15n + 5n²** (n = rerolls already done) [DM][TS]. Sequence: 75, 95, 125, 165, 215, 275, 345, 425, 515, 615. Cumulative: 3 rerolls = 295, 5 = 675, 10 = 2,850. The counter resets each round [DM]. Reddit reported reaching nearly 2k per reroll (about 18 rerolls).
+- **Dec 10: base reroll is 75, +75 after each boss (150 after R4, 225 after R9).** Whether the within-round escalation below still stacks on the new base is unconfirmed; assume it does. Pre-patch: **Reroll cost = 75 + 15n + 5n²** (n = rerolls already done) [DM][TS]. Sequence: 75, 95, 125, 165, 215, 275, 345, 425, 515, 615. Cumulative: 3 rerolls = 295, 5 = 675, 10 = 2,850. The counter resets each round [DM]. Reddit reported reaching nearly 2k per reroll (about 18 rerolls).
 - Shopkeeper's Favor (flex souvenir): first 2 rerolls each round are free and don't raise the price. Its augments add +1/+2.
 - Extra life: 500 + 100 per difficulty level, max 800 (Clown 500, Joker 600, Jester 700, Harlequin 800, Puppet King 800) [DM].
 
@@ -93,7 +93,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - DCP stats: taking Tune costs about 2–3% win rate ("too random, too late").
 
 ### Other guests [DM]
-- **Shifty**: leave an item with him and he returns it 3 rounds later with every empty socket filled. DCP: skip it, same win-rate cost as Smitty.
+- **Shifty**: leave an item with him and he returns it 2 rounds later (3 before Dec 10) with every empty socket filled. DCP: skip it, same win-rate cost as Smitty.
 - **Ditto**: 1,600 gold, duplicates a random augment on the chosen item. Reddit tip: get one high-rarity augment onto an item first, so the duplicate is guaranteed to copy it (works when it's the only augment).
 - **Recycleseus**: 500 gold, destroys an item and extracts all its augments.
 - **Doozy** (R12–13): +1 Item Charge augment for 2,000, or Augment Amplifier for 1,000. DCP recommends the Amplifier.
@@ -134,7 +134,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - If you have no lives left on respawn, the life is **auto-bought from your gold**. This still happens if the team finishes the arena after you die [TS][DCP]. A team wipe in a boss round is revived if anyone can afford a life [SK].
 - Life cost: 500/600/700/800/800 by difficulty. Cheaper Lives perk: -15% (3 points) [SC].
 - Potions: drop from crates. Potent Potions perk +5/+10% [DCP]. No shop price is datamined (gap).
-- Reroll math: 3 rerolls (295) is less than half a life on Joker. 10 rerolls (2,850) is about a 6-socket core item.
+- Reroll math (pre-patch base; add 75 per reroll after R4, 150 after R9): 3 rerolls (295) is less than half a life on Joker. 10 rerolls (2,850) is about a 6-socket core item.
 - Reroll vs save (sources disagree on timing):
   - DCP (stat-based): spend gold before the first boss on harder difficulties (+12% Cogliacci reach). Save **rerolls** for the last two shops, because teams that reroll a lot in Act 1 win 5–6% less. Skip Limited Offers in Act 1 unless it's Aghanim's Shard after R1. Keep gold for Act 3 Limited Offers.
   - TS: 2–3 early rerolls are fine, 10 costs you an item. Bank gold for R7, when the cap jumps to 10,000. Don't spend everything on rerolls in Act 2.
@@ -192,7 +192,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
     - Elemental Mimictron (Morphling, 30k HP): Agility form stuns, Strength form waves.
   - R14–15: Cogliacci (150k HP, 65 armor):
     - Stand in the Spotlight (it deals up to 41% HP/s outside).
-    - Pure-damage wheels and dash.
+    - Wheels and dash (unicycle is physical since Dec 10, not pure; wheels kill summons outright).
     - Clown Boxes trap heroes and steal items: kill the clown carrying yours.
     - Break the revival box (30k HP, +2k per tier) to revive an ally.
     - Wall of Replica doesn't work on him [SC].

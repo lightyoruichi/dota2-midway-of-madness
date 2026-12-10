@@ -107,4 +107,15 @@ Mjollnir, Hurricane Pike, Daedalus, Wind Waker, Swift Blink, Yasha and Kaya, Par
 ## Site build guide (midwaymadness.org)
 **Tip:** Shoot across the pack instead of straight at an isolated creep. Deadeye Flintlocks rewards a line of enemies behind the initial target while Gunslinger keeps firing.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Veilwalker's Shroud**: max_bonus_duration_pct ∅ → 200
+- Augment muerta_dead_shot_damage: damage 90 135 180 225 → 100 150 200 250
+- Augment muerta_spectral_blast_damage_knockback_distance: damage 90 135 180 225 → 100 150 200 250
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50

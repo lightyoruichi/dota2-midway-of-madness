@@ -118,4 +118,20 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 ## Site build guide (midwaymadness.org)
 **Tip:** Put False Promise on the ally taking the burst, then heal during its delay. With Flameweaver's Spark, account for the extra Purifying Flames each time you cast another ability.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- Souvenir **Wheel of Fortune**: crit_multiplier 350 → 400
+- Souvenir **Fatespinner's Threads**: radius 600 → 700; reflect_damage_pct 200 → 300
+- Souvenir **Flameweaver's Spark**: efficacy_pct 100 → 75
+- Augment oracle_fates_edict_dc_damage_reduction_pct: damage_reduction_pct 6 9 12 15 → 1 2 3 4
+- Augment oracle_purifying_flames_dc_damage: damage 90 135 180 225 → 100 150 200 250
+- Augment oracle_purifying_flames_dc_heal_per_second: heal_per_second 5 10 15 20 → 12 16 20 24; total_heal_tooltip 50 100 150 200 → 120 160 200 240
+- Augment oracle_false_promise_dc_duration: duration 1.0 2.0 3.0 4.0 → 1.0 1.5 2.0 2.5
+- Augment oracle_false_promise_dc_heal_amp_pct: heal_amp_pct 15 30 45 60 → 20 30 40 50
+- Augment oracle_rain_of_destiny_dc_damage_duration_radius: duration 1 2 3 4 → 0.5 1 1.5 2.0
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wheel_of_fortune_crit_multiplier: crit_multiplier 0 0 100 150 → 0 75 125 175
+- Souvenir augment relic_fatespinners_threads_reflect_damage_pct: reflect_damage_pct 0 0 35 50 → 0 50 75 100
+- Souvenir augment relic_pyromancers_flint_efficacy_pct: efficacy_pct 0 0 40 60 → 0 15 25 35

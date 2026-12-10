@@ -140,3 +140,29 @@ Late · Glass Cannon · +10% Outgoing Damage, +10% Incoming Damage. Take it behi
 Positioning & Boss Survival
 Take a flank with a clear line to the Captain. Bounce Acorn Shot through the pack, then line up a Sharpshooter finish if you hold Squirrel Scope.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
+- Souvenir **Conifer Caltrops**: acorn_bounce_pct 30 → 25; tree_distance 300 → 400
+- Souvenir **Squirrel Scope**: max_spell_amp_per_round 3 → 5
+- Augment hoodwink_acorn_shot_base_damage_pct: acorn_shot_damage 45 75 105 145 → 60 90 120 150
+- Augment hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 100 150 200 250
+- Augment hoodwink_scurry_duration: duration 2 2.5 3 3.5 → 1.5 2.0 2.5 3.0
+- Augment hoodwink_decoy_sharpshooter_damage_pct_detonate_radius: sharpshooter_damage_pct 15 25 30 35 → 20 25 30 35
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_conifer_caltrops_distance: acorn_bounce_pct 0 0 15 20 → 0 0 13 25; tree_distance 0 0 16 20 → 0 0 10 20
+- New item **Scurry Tome** (cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
+- New item **Mistwoods Striders** (cost ?; = Arcane Boots + Drum of Endurance): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.   Passive: Endless Scurry Scurry effect becomes passive for the wearer.   Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
+- New item **Acorn Shot Tome** (cost 1000): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.
+- New item **Bandit's Arbalest** (cost ?; = Maelstrom + Blitz Knuckles): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.   Passive: Chain Lightning 25% chance on attack to release a bolt of electricity that leaps between 4 targets within 650 range, dealing 110 magical damage to each.
+- New item **Sharpshooter Tome** (cost 400): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.
+- New item **Tomo'kan Ballista** (cost ?; = Specialist's Array + Falcon Blade): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.   Passive: Split Shot 30% chance on attack to fire at up to 2 additional enemies within 120 degrees of the target, each dealing 75% damage.
+- New item **Bushwhack Tome** (cost 800): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.   Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- New item **Ironwood Tree** (cost ?; = Kaya + Chasm Stone): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.   Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.

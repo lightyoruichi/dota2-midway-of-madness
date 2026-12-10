@@ -83,9 +83,16 @@ if notes:
     md += [f"### {v}" if k.endswith("Header") else f"- {v}" for k, v in notes]
     md.append("")
 
+from collections import defaultdict
+per = defaultdict(list)  # hero short_name -> change lines for heroes/<slug>.md
+
 # heroes
 herolist = [h.replace("npc_dota_hero_", "") for h in K("herolist")]
 base_heroes = {h["short_name"]: h for h in json.loads((B / "heroes.json").read_text())}
+pool_of = defaultdict(set)  # souvenir id -> hero short_names
+for hn, h in base_heroes.items():
+    for r in h["pools"].get("souvenirs", []) + h["pools"].get("flex_souvenirs", []):
+        pool_of[r].add(hn)
 new_heroes = [h for h in herolist if h not in base_heroes]
 md += ["## Roster", f"{len(herolist)} heroes. New: {', '.join(new_heroes) or 'none'}.", ""]
 
@@ -126,7 +133,10 @@ for r, v in relics.items():
                      flat(v.get("AbilityValues")))
         if ch:
             nchg += 1
-            md.append(f"- **{base_rel[r]['name_en']}**: " + "; ".join(ch))
+            line = f"**{base_rel[r]['name_en']}**: " + "; ".join(ch)
+            md.append("- " + line)
+            for hn in pool_of[r]:
+                per[hn].append("Souvenir " + line)
 if not nchg:
     md.append("- none")
 md.append("")
@@ -148,7 +158,11 @@ for a, v in allaff.items():
         ch = [c for c in changes({k.split(".")[-1]: x for k, x in old.items()}, {k.split(".")[-1]: x for k, x in common.items()}) if "∅" not in c]
         if ch:
             nchg += 1
-            md.append(f"- {a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(ch))
+            line = f"{a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(ch)
+            md.append("- " + line)
+            rel = next((r for r in pool_of if a.startswith(r.replace("item_dark_carnival_relic_", "item_dark_carnival_affix_relic_") + "_")), None)
+            for hn in (pool_of[rel] if rel else [hn for hn in base_heroes if f"affix_{hn}_" in a]):
+                per[hn].append(("Souvenir augment " if rel else "Augment ") + line)
 if not nchg:
     md.append("- none")
 md.append("")
@@ -156,12 +170,22 @@ md.append("")
 # antiques / shop items
 items = {k: v for k, v in K("npc_items_custom").items() if isinstance(v, dict) and not k.startswith("item_recipe")}
 base_items = {i["id"] for i in json.loads((B / "items.json").read_text())}
-md.append("## New shop items / antiques")
+base_iv = {i["id"]: i for i in json.loads((B / "items.json").read_text())}
+allitems = {k: v for k, v in K("npc_items_custom").items() if isinstance(v, dict)}
+recipe = {v.get("ItemResult"): (v.get("ItemRequirements") or {}).get("01", "") for v in allitems.values() if v.get("ItemResult")}
+iname = lambda i: text(i, {})[0] if text(i, {})[0] != i else (base_iv.get(i, {}).get("name_en") or i.replace("item_dc_", "").replace("item_", ""))
+abname = {hn: [a["name_en"] for a in h["abilities"] if a.get("name_en") and not a.get("is_talent")] for hn, h in base_heroes.items()}
+md += ["## New shop items / antiques", "Not in any pre-patch data. Shop pool unknown (compiled data): treat as possible, confirm in game."]
 for i in items:
     if i not in base_items and "affix" not in i and text(i, {})[1]:
         vals = flat(items[i].get("AbilityValues"))
         name, desc = text(i, vals)
-        md.append(f"- **{name}** ({i}, cost {items[i].get('ItemCost', '?')}): {desc}")
+        rec = " + ".join(iname(c) for c in recipe.get(i, "").split(";") if c)
+        line = f"**{name}** (cost {items[i].get('ItemCost', '?')}{'; = ' + rec if rec else ''}): {desc.replace(chr(92) + 'n', ' ')}"
+        md.append("- " + line)
+        for hn, names in abname.items():
+            if any(n in desc for n in names if len(n) > 4):
+                per[hn].append("New item " + line)
 md.append("")
 
 # existing heroes' Midway ability values
@@ -178,12 +202,48 @@ for aid, a in ab_over.items():
         if ch:
             nchg += 1
             md.append(f"- **{aid}**: " + "; ".join(ch[:12]))
+            for hn in base_heroes:
+                if aid.startswith(hn + "_"):
+                    per[hn].append(f"Ability **{aid}**: " + "; ".join(ch[:12]))
 if not nchg:
     md.append("- none (or baseline lacks values)")
 md.append("")
 
-# Cogliacci
+# item value changes (Midway overrides of normal items + Midway-only items)
+md.append("## Item value changes")
+nchg = 0
+for i, v in {**{k: v for k, v in ab_over.items() if k.startswith("item_")}, **items}.items():
+    if isinstance(v, dict) and i in base_iv and base_iv[i].get("values"):
+        old = {k: str(x.get("value") if isinstance(x, dict) else x).strip() for k, x in base_iv[i]["values"].items()}
+        ch = [c for c in changes(old, flat(v.get("AbilityValues"))) if "∅" not in c]
+        if v.get("ItemCost") and base_iv[i].get("cost") and str(base_iv[i]["cost"]) != v["ItemCost"]:
+            ch.insert(0, f"cost {base_iv[i]['cost']} → {v['ItemCost']}")
+        if ch:
+            nchg += 1
+            md.append(f"- **{base_iv[i].get('name_en') or i}**: " + "; ".join(ch[:10]))
+if not nchg:
+    md.append("- none")
+md.append("")
+
+# bosses
 units = K("npc_units_custom")
+md.append("## Boss stat changes (base, before difficulty scaling)")
+for b in json.loads((B / "run_data.json").read_text())["bosses"]:
+    u, st = units.get(b["unit_id"], {}), b.get("stats") or {}
+    new = {"hp": u.get("StatusHealth"), "armor": u.get("ArmorPhysical"), "magic_resist": u.get("MagicalResistance"), "move_speed": u.get("MovementSpeed")}
+    ch = [f"{k} {st.get(k)} → {n}" for k, n in new.items() if n is not None and st.get(k) is not None and str(st.get(k)) != str(n).split(".")[0]]
+    md.append(f"- **{b['name_en']}**: " + ("; ".join(ch) if ch else "no base change"))
+md.append("")
+
+# difficulty rules (in-game text)
+md.append("## Difficulties (in-game text)")
+for n in range(5):
+    md.append(f"- {n + 1} {tok.get(f'DOTA_DarkCarnivalGameMode_AscensionName_{n}')}: {tok.get(f'DOTA_DarkCarnivalGameMode_AscensionModifier_{n}')}")
+md.append(f"- 6+ Insanity: {tok.get('DOTA_DarkCarnivalGameMode_AscensionModifier_Infinite')} {tok.get('DOTA_DarkCarnivalGameMode_Ascension_Infinite_PartyDifficulty_Tooltip')}")
+md.append("Each difficulty's modifier carries over to the next ones. " + re.sub(r"<[^>]+>|\{[^}]+\}", "X", tok.get("DOTA_DarkCarnivalBlessings_CurrencyPostgame_Tooltip_Footer", "")))
+md.append("")
+
+# Cogliacci
 c = units.get("npc_dota_boss_cogliacci", {})
 md += ["## Cogliacci (true form data)",
        f"HP {c.get('StatusHealth')} · armor {c.get('ArmorPhysical')} · magic resist {c.get('MagicalResistance')} · MS {c.get('MovementSpeed')}"]
@@ -196,4 +256,62 @@ summons = [u for u in units if "cogliacci" in u and u != "npc_dota_boss_cogliacc
 md.append(f"Summons/props: {', '.join(summons)}")
 
 OUT.write_text("\n".join(md) + "\n")
+
+# per-hero blocks + files for new heroes
+HD = OUT.parent / "heroes"
+MARK = "\n## Dec 10 patch changes (game files)"
+slug = lambda hn: base_heroes[hn]["name_en"].lower().replace(" ", "-") if hn in base_heroes else hn
+for hn in base_heroes:
+    f = HD / f"{slug(hn)}.md"
+    if f.exists():
+        body = f.read_text().split(MARK)[0].rstrip("\n")
+        lines = per[hn] or ["No value changes found for this hero's abilities, souvenirs or augments."]
+        f.write_text(body + "\n" + MARK + "\nOverrides values above. Win data in winning-builds.md is pre-patch.\n" + "\n".join("- " + l for l in lines) + "\n")
+
+DOTA_PAK = DOTA / "dota/pak01_dir.vpk"
+NAMES = {"bex": "Bex & Bogg"}
+index = (OUT.parent / "heroes.md").read_text()
+for hn in new_heroes:
+    name = NAMES.get(hn, hn.replace("_", " ").title())
+    hslug = name.lower().replace(" & ", "-and-").replace(" ", "-")
+    hd = (G / f"npc_dota_hero_{hn}.txt")
+    if DOTA_PAK.exists():
+        import vpk
+        e = vpk.index(str(DOTA_PAK)); hd.write_bytes(vpk.get(str(DOTA_PAK), e, f"scripts/npc/heroes/npc_dota_hero_{hn}.txt"))
+    base = top(kv.load(hd)) if hd.exists() else {}
+    hero = base.get(f"npc_dota_hero_{hn}", base)
+    abil = {k: v for k, v in hero.get("AbilityDefinitions", {}).items() if isinstance(v, dict)} if isinstance(hero, dict) else {}
+    st = {k: hero.get(k) for k in ("AttributePrimary", "AttributeBaseStrength", "AttributeStrengthGain", "AttributeBaseAgility", "AttributeAgilityGain",
+                                   "AttributeBaseIntelligence", "AttributeIntelligenceGain", "ArmorPhysical", "AttackCapabilities", "AttackRange", "MovementSpeed")} if isinstance(hero, dict) else {}
+    out = [f"# {name} (new Dec 10 2026)", "", "No fan-site guide or win data yet. Pool/item lists unknown (compiled data). Advice = analysis from game files.", "",
+           "## Base stats", " · ".join(f"{k.replace('Attribute', '')} {v}" for k, v in st.items() if v), "", "## Abilities (Midway values override base)"]
+    for aid in dict.fromkeys(list(abil) + [k for k in ab_over if isinstance(ab_over[k], dict) and k.startswith(hn + "_")]):
+        vals = {**flat(abil.get(aid, {}).get("AbilityValues")), **flat(ab_over.get(aid, {}).get("AbilityValues") if isinstance(ab_over.get(aid), dict) else {})}
+        for k in ("AbilityCooldown", "AbilityManaCost"):
+            if k not in vals and abil.get(aid, {}).get(k):
+                vals[k] = abil[aid][k]
+        nm, desc = text(aid, vals)
+        if (nm == aid and not vals) or aid.startswith("special_bonus"):
+            continue
+        out.append(f"- **{nm}** ({aid}){' [Midway-changed]' if aid in ab_over else ''}: {desc}")
+        if vals:
+            out.append("  - " + "; ".join(f"{k} {v}" for k, v in vals.items() if not k.startswith(("special_bonus", "is_", "Ability")) or k in ("AbilityCooldown", "AbilityManaCost")))
+    names = [text(a, {})[0] for a in list(abil) + [k for k in ab_over if k.startswith(hn + "_")]] + [name.split(" ")[0]]
+    names = [n for n in names if not n.startswith(hn)]
+    out += ["", "## Souvenirs (exclusive)"]
+    for r in new_r:
+        nm, desc = text(r, flat(relics[r].get("AbilityValues")))
+        if any(n and n in desc for n in names):
+            aug = [a for a in allaff if a.startswith(r.replace("relic_", "affix_relic_") + "_")]
+            out.append(f"- **{nm}**: {desc}" + (f" Augments: {', '.join(a.split(r.split('relic_')[1] + '_')[-1] for a in aug)}" if aug else ""))
+    out += ["", "## Skill augments (Common/Uncommon/Rare/Legendary)"]
+    for fid, fv in affixes.items():
+        if f"affix_{hn}_" in fid:
+            out.append(f"- {fid.split(f'affix_{hn}_')[1]}: " + "; ".join(f"{k.split('.')[-1]} {v}" for k, v in flat(fv.get("AbilityValues")).items()))
+    (HD / f"{hslug}.md").write_text("\n".join(out) + "\n")
+    if f"heroes/{hslug}.md" not in index:
+        ROLE = {"dawnbreaker": "Melee frontline + sustain (analysis)", "bex": "Ranged control + wave clear (analysis)"}
+        attr = {"DOTA_ATTRIBUTE_STRENGTH": "str", "DOTA_ATTRIBUTE_AGILITY": "agi", "DOTA_ATTRIBUTE_INTELLECT": "int", "DOTA_ATTRIBUTE_ALL": "universal"}.get(st.get("AttributePrimary"), "?")
+        index += f"| [{name}](heroes/{hslug}.md) | {attr} | {ROLE.get(hn, 'new Dec 10')} | unlockable (Dec 10) | — |\n"
+(OUT.parent / "heroes.md").write_text(index.replace("# Heroes (29)", f"# Heroes ({len(herolist)})"))
 print("ok", OUT, len("\n".join(md)))

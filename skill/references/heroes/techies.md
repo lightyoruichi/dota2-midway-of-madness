@@ -113,4 +113,20 @@ Crella's Crozier, Shiva's Guard, Arcane Blink, Consecrated Wraps, Aghanim's Scep
 ## Site build guide (midwaymadness.org)
 **Tip:** Mine the approach while the room is quiet. Throw Sticky Bomb into a tightly packed wave so the two weaker bombs from Cluster Charge still have targets nearby.
 
-
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Medic Spring**: bonus_cast_range ∅ → 400
+- Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- Augment techies_sticky_bomb_damage: damage 90 135 180 225 → 100 150 200 250
+- Augment techies_reactive_tazer_damage: damage 90 135 180 225 → 100 150 200 250
+- Augment techies_suicide_damage: damage 120 180 240 300 → 175 250 325 400
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_medic_spring_heal: heal_pct 0 0 20 30 → 0 0 25 50
+- New item **Sticky Bomb Tome** (cost 750): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 1 more Sticky Bombs that seek new victims within 900 units.
+- New item **Cluster Bomb** (cost ?; = Aether Lens + Chasm Stone): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 2 more Sticky Bombs that seek new victims within 900 units.
+- New item **Reactive Tazer Tome** (cost 700): Active: Tesla Coil Places a Tesla Coil that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, and applying a Basic Dispel. Lasts twice as long as Reactive Tazer's duration.
+- New item **Stasis Trap** (cost ?; = Rod of Atos + Null Talisman): Active: Stasis Trap Places a Stasis Trap that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, applying a Basic Dispel, and rooting it for 1.0s. Lasts twice as long as Reactive Tazer's duration.
+- New item **Explosive Spring** (cost ?; = Voodoo Mask + Kaya): Passive: Secondary Launch Blast Off! winds up 75% faster, and finishes with 2 smaller hops that each travel 350 units and explode for 50% of Blast Off!'s damage.

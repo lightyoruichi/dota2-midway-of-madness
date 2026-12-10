@@ -129,3 +129,18 @@ Late · Zappy's Spell Amplification · +8% Spell Amplification. Choose this when
 Positioning & Boss Survival
 Cast from the second line. With Splintered Bolt, face the high-health group before using Laguna Blade so the extra bolts can find targets ahead of you.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Dragon Wings**: light_strike_array_pct ∅ → 50; strike_interval_distance ∅ → 250
+- Augment lina_dragon_slave_damage: dragon_slave_damage 60 90 120 150 → 100 150 200 250
+- Augment lina_light_strike_array_damage: light_strike_array_damage 50 75 100 125 → 100 150 200 250
+- Augment lina_flame_cloak_flame_cloak_duration: flame_cloak_duration 1 2 3 4 → 0 1 2 3
+- Augment lina_flame_cloak_spell_amp_magic_resistance: spell_amp 6 8 10 12 → 3 5 7 9
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_dancing_dragon_cast_range: bonus_cast_range 0 0 50 100 → 0 0 250 500
+- Ability **lina_laguna_blade**: damage 500 650 800 → 450 600 750

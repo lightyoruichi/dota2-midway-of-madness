@@ -129,3 +129,19 @@ Late · Shrink · +65 Movement Speed, -15% Max HP. Take it to reposition only wh
 Positioning & Boss Survival
 Fire from the rear with a retreat lane open. With Training Scope, put the Captain in front of other enemies before finishing it with Assassinate.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
+
+## Dec 10 patch changes (game files)
+Overrides values above. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Training Scope**: max_stacks_per_round ∅ → 5
+- Augment sniper_shrapnel_damage: shrapnel_damage 16 24 32 40 → 20 35 50 65
+- Augment sniper_assassinate_damage: damage 150 225 300 375 → 175 250 325 400
+- Augment sniper_concussive_grenade_damage_knockback_distance: damage 50 100 150 200 → 100 150 200 250; knockback_distance 50 100 150 200 → 100 150 200 250
+- Augment sniper_concussive_grenade_radius_slow_debuff_duration: debuff_duration 0.5 1.0 1.5 2.0 → 1.25 1.5 1.75 2.0; radius 25 50 75 100 → 50 75 100 125; slow 5 10 15 20 → 10 15 20 25
+- Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Ability **sniper_shrapnel**: AbilityChargeRestoreTime 25 → 25 23 21 19
