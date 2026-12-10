@@ -148,6 +148,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
+- Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
 - Augment kunkka_torrent_torrent_damage: torrent_damage 90 135 180 225 → 100 150 200 250
 - Augment kunkka_tidebringer_damage_bonus_cleave_damage: damage_bonus 35 55 75 95 → 40 70 100 130
 - Augment kunkka_x_marks_the_spot_return_damage: return_damage 75 125 175 225 → 100 150 200 250

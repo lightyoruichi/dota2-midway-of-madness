@@ -149,6 +149,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Conifer Caltrops**: acorn_bounce_pct 30 → 25; tree_distance 300 → 400
 - Souvenir **Squirrel Scope**: max_spell_amp_per_round 3 → 5
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
 - Augment hoodwink_acorn_shot_base_damage_pct: acorn_shot_damage 45 75 105 145 → 60 90 120 150
 - Augment hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 100 150 200 250
 - Augment hoodwink_scurry_duration: duration 2 2.5 3 3.5 → 1.5 2.0 2.5 3.0

@@ -122,6 +122,14 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Total Rebuke**: bonus_knockback_distance 0 → ∅; bonus_radius ∅ → 0
 - Souvenir **Colosseum**: bonus_duration ∅ → 0
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
+- Souvenir **Boomstick** now: Captains struck after Spear of Mars has skewered its maximum number of Captains each explode individually. An enemy can only be hit by one explosion per Spear.
+- Souvenir **Total Rebuke** now: Mars blinks to the target location of God's Rebuke and strikes with God's Rebuke both in front of him and behind him.
+- Souvenir **Legion Standard** now: The formation cycles between a line at his sides, a square around him, and a V behind him each time Bulwark is activated. The formation is also cycled when Mars casts Spear of Mars or God's Rebuke while Bulwark is active. Once per second, each soldier attacks every enemy in front of it with Mars's attack plus 75 damage, knocking them back 325 units and slowing them by 30% for 1.0s. Each enemy is hit by only one soldier per attack. Soldier attacks can't crit, cleave, lifesteal, or trigger on-hit effects.
+- Augment REMOVED mars_arena_of_blood_dc_duration (no longer drops)
+- Augment REMOVED mars_spear_dc_max_impale_captains (no longer drops)
 - Augment mars_spear_dc_damage: damage 50 75 100 125 → 100 150 200 250
 - Augment mars_spear_dc_stun_duration: stun_duration 0.2 0.3 0.4 0.5 → 0.4 0.6 0.8 1.0
 - Augment mars_gods_rebuke_dc_crit_mult: crit_mult 20 30 40 50 → 40 60 80 100

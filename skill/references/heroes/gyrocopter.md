@@ -146,6 +146,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Napalm Array**: attack_damage_pct 50 → 40
 - Souvenir **Wingman's Badge**: max_rocket_fx_per_tick ∅ → 3; max_spawned_wingmen ∅ → 4; wingman_count 1 → 2
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Augment gyrocopter_rocket_barrage_radius: radius 45 85 125 165 → 75 100 125 150
 - Augment gyrocopter_rocket_barrage_rockets_per_second: rockets_per_second 3 4 5 6 → 4 5 6 7
 - Augment gyrocopter_homing_missile_damage_amplification: damage_amp_duration 1 2 3 4 → 1.5 2 2.5 3

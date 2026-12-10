@@ -110,6 +110,11 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
+- Souvenir **Rampage Paws** now: When Enrage is cast, Ursa releases an Earthshock at his position, and again every 1.0s while it is active.
 - Augment ursa_earthshock_shock_radius_hop_distance: hop_distance 40 60 80 100 → 50 75 100 125; shock_radius 40 60 80 100 → 50 75 100 125
 - Augment ursa_earthshock_AbilityDamage: AbilityDamage 90 135 180 225 → 100 150 200 250
 - Augment ursa_fury_swipes_dc_damage_per_stack: damage_per_stack 3 4 5 6 → 8 10 12 14
@@ -120,3 +125,4 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
 - Ability **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
+- Ability **Enrage** now: Removes any existing debuffs.\n\nDISPEL TYPE: Strong Dispel

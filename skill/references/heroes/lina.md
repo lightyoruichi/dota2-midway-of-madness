@@ -135,6 +135,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Dragon Wings**: light_strike_array_pct ∅ → 50; strike_interval_distance ∅ → 250
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Dragon Wings** now: Every 250 units Dragon Slave travels, it calls down a Light Strike Array with 50% radius and damage.
 - Augment lina_dragon_slave_damage: dragon_slave_damage 60 90 120 150 → 100 150 200 250
 - Augment lina_light_strike_array_damage: light_strike_array_damage 50 75 100 125 → 100 150 200 250
 - Augment lina_flame_cloak_flame_cloak_duration: flame_cloak_duration 1 2 3 4 → 0 1 2 3

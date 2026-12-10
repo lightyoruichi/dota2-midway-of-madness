@@ -142,6 +142,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
 - Augment shredder_timber_chain_radius_damage: damage 60 90 120 150 → 80 120 160 200
 - Augment shredder_chakram_damage: damage_per_second 50 60 70 80 → 40 60 80 100; pass_damage 80 100 120 140 → 80 120 160 200
 - Augment shredder_flamethrower_damage_per_second_width_length: damage_per_second 40 50 60 70 → 24 36 48 60

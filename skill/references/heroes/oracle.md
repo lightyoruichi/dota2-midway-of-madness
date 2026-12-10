@@ -125,6 +125,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Wheel of Fortune**: crit_multiplier 350 → 400
 - Souvenir **Fatespinner's Threads**: radius 600 → 700; reflect_damage_pct 200 → 300
 - Souvenir **Flameweaver's Spark**: efficacy_pct 100 → 75
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
+- Souvenir **False Prophet's Manuscripts** now: False Promise can be learned at level 1.
 - Augment oracle_fates_edict_dc_damage_reduction_pct: damage_reduction_pct 6 9 12 15 → 1 2 3 4
 - Augment oracle_purifying_flames_dc_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment oracle_purifying_flames_dc_heal_per_second: heal_per_second 5 10 15 20 → 12 16 20 24; total_heal_tooltip 50 100 150 200 → 120 160 200 240

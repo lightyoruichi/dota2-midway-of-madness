@@ -136,6 +136,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Training Scope**: max_stacks_per_round ∅ → 5
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Training Scope** now: Up to 5 Captain kills count per stage.
 - Augment sniper_shrapnel_damage: shrapnel_damage 16 24 32 40 → 20 35 50 65
 - Augment sniper_assassinate_damage: damage 150 225 300 375 → 175 250 325 400
 - Augment sniper_concussive_grenade_damage_knockback_distance: damage 50 100 150 200 → 100 150 200 250; knockback_distance 50 100 150 200 → 100 150 200 250

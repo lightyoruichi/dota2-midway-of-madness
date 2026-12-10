@@ -124,6 +124,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Behemoth's Sinew**: creep_kills_per_damage 1 → ∅; damage_per_marked_kill 5 → 8; mark_duration 4 → 3; one_tooltip 1 → ∅
 - Souvenir **Bladed Fletchettes**: ally_radius 400 → ∅; attack_damage_pct 60 → 70; global_aura ∅ → 1
 - Souvenir **Scattering Prism**: attacks_per_second 9 10 11 → 10 11 12; whirlwind_duration_multiplier 0.5 → 0.75; whirlwind_pct_tooltip ∅ → 75
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Behemoth's Sinew** now: Permanently increase Powershot's damage by 8 if an Elite, Captain, or Boss dies within 3s of being hit by Powershot.
+- Souvenir **Bladed Fletchettes** now: Windrun is now a global aura that affects all allied heroes.
 - Augment windrunner_tailwind_dc_duration: duration 0.25 0.5 0.75 1 → 0.5 0.75 1 1.25
 - Augment windrunner_tailwind_dc_movespeed_bonus_max_movespeed: max_movespeed 25 50 75 100 → 40 60 80 100
 - Augment windrunner_shackleshot_dc_stun_duration: stun_duration 0.5 0.75 1.0 1.25 → 0.8 1.2 1.6 2.0

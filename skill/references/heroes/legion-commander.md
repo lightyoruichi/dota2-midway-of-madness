@@ -143,6 +143,12 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Pyrebrand**: max_health_regen_pct ∅ → 1
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
+- Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
+- Souvenir **Pyrebrand** now: Press the Attack grants 1% max health regeneration, and burns enemies within 600 range for magical damage per second equal to 100% of the buffed unit's total health regeneration.
 - Augment legion_commander_press_the_attack_duration: duration 1.0 1.5 1.5 2.0 → 0 1.0 1.5 2
 - Augment legion_commander_overwhelming_odds_dc_shard_barrier_per_unit_shard_barrier_per_captain: shard_barrier_per_captain 40 60 80 100 → 30 50 70 90; shard_barrier_per_unit 9 12 15 18 → 6 9 12 15
 - Augment legion_commander_overwhelming_odds_dc_shield_duration: shield_duration 1 2 3 4 → 0 1 2 3

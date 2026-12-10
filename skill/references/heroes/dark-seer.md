@@ -145,6 +145,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Pocket Mirror**: incoming_damage_multiplier ∅ → 2
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Pocket Mirror** now: These illusions take 2x as much damage as Wall of Replica illusions.
 - Augment dark_seer_vacuum_dc_radius: radius 50 75 100 150 → 75 100 125 150
 - Augment dark_seer_vacuum_dc_damage: damage 100 150 200 250 → 125 175 225 275
 - Augment dark_seer_ion_shell_damage_per_second: damage_per_second 20 30 40 50 → 24 36 48 60

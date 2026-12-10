@@ -123,6 +123,11 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Hypnotic Salts**: max_bonus_duration_pct ∅ → 200
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
+- Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
+- Souvenir **Hypnotic Salts** now: Bonus duration is capped at 200% of the base duration.
 - Augment troll_warlord_whirling_axes_damage: axe_damage 90 135 180 225 → 100 150 200 250; damage 90 135 180 225 → 100 150 200 250
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5

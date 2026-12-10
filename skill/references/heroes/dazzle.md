@@ -121,6 +121,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Augment dazzle_poison_touch_damage: damage 6 9 12 15 → 16 24 32 40
 - Augment dazzle_shadow_wave_damage: damage 30 45 60 75 → 60 90 120 150
 - Augment dazzle_innate_weave_armor_change: armor_change 0.4 0.6 0.8 1.0 → 0.2 0.3 0.4 0.5
@@ -128,3 +131,4 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Ability **Weave** now: Weave has 50% effect on enemies that cannot be disabled.

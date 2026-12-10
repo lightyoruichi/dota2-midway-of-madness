@@ -113,6 +113,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Veilwalker's Shroud**: max_bonus_duration_pct ∅ → 200
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Veilwalker's Shroud** now: Bonus duration is capped at 200% of the base duration.
 - Augment muerta_dead_shot_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment muerta_spectral_blast_damage_knockback_distance: damage 90 135 180 225 → 100 150 200 250
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3

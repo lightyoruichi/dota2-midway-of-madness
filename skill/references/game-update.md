@@ -155,6 +155,41 @@ Skill augments:
 - **Scattering Prism**: attacks_per_second 9 10 11 → 10 11 12; whirlwind_duration_multiplier 0.5 → 0.75; whirlwind_pct_tooltip ∅ → 75
 - **Total Rebuke**: bonus_knockback_distance 0 → ∅; bonus_radius ∅ → 0
 - **Colosseum**: bonus_duration ∅ → 0
+### Behavior/text changes (new or changed sentences)
+- **Chaotic Sacrifice**: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- **Admiral's Cutlass**: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- **Zaru'Kina Cape**: Your movement speed is uncapped.
+- **Phoenix Ash**: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- **Snowball from Cobalt**: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
+- **Yurnero's Katana**: You are invulnerable for 0.3s after it ends.
+- **Pyrebrand**: Press the Attack grants 1% max health regeneration, and burns enemies within 600 range for magical damage per second equal to 100% of the buffed unit's total health regeneration.
+- **Pocket Mirror**: These illusions take 2x as much damage as Wall of Replica illusions.
+- **Dragon Wings**: Every 250 units Dragon Slave travels, it calls down a Light Strike Array with 50% radius and damage.
+- **Veilwalker's Shroud**: Bonus duration is capped at 200% of the base duration.
+- **Medic Spring**: Blast Off! gains 400 cast range. Use Launch to end the windup early.
+- **Training Scope**: Up to 5 Captain kills count per stage.
+- **Hypnotic Salts**: Bonus duration is capped at 200% of the base duration.
+- **Bloody Banner**: Bonus duration is capped at 200% of the base duration.
+- **Rizzrak's Saw**: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
+- **Xin's Flame**: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
+- **Flux Capacitor**: Increases Flux knockback radius by 75.
+- **Double Bubble**: Magnetic Field Attack Speed Bonus stacks with itself, and each Magnetic Field also grants stacking +40 Attack Damage and +40 Attack Range. Melee units receive 25% of the Attack Range Bonus.
+- **Blastfire Wraith**: Every 3 attacks launches a Spark Wraith that deals 100% damage at the nearest enemy to your target.
+- **Frenzied Whistle**: After reaching its target, Charge of Darkness automatically recasts on a random valid enemy at least 2000 distance away (or the furthest valid enemy if none are that far) as long as Spirit Breaker has enough mana.
+- **Rampage Paws**: When Enrage is cast, Ursa releases an Earthshock at his position, and again every 1.0s while it is active.
+- **Sadron's Fourfold Splinter**: Cold Snap causes icicles to fly out of its target, dealing 100% of the freeze damage to enemies they pass through and applying 50% of Ice Wall's damage and slow. If the target dies, Cold Snap bounces to the nearest enemy within 500 units.
+- **Buluphont's Aureal Halo**: Instead of being disarmed, enemies become confused for 150% of the disarm duration. Confused enemies become ranged, gain 100 attack speed and 25% bonus damage, and attack their nearest ally, or themselves if there is no ally.
+- **Gaster's Focusing Lens**: Alacrity lasts 3s longer and causes attacks to become fireballs. Fireballs hit their target and continue traveling for 700 units, dealing 100% of the original attack damage to every enemy and burning them for 20% of Sun Strike's damage per second for 3 seconds.
+- **Sol Apex Mirror**: Sun Strike gains 2 charges, 200 radius, and lands after 0.5 seconds. Upon landing, all units within each Sun Strike are teleported to the other. All enemies hit take 75% of Chaos Meteor's damage and burn for 3 seconds.
+- **False Prophet's Manuscripts**: False Promise can be learned at level 1.
+- **Celestial Saddle**: Allies hit by Illuminate gain 20% movement speed for 4s.
+- **Sanctified Shroud**: Blinding Light gives allies in its area of effect a barrier that blocks all damage equal to 75% of Blinding Light's damage. The barrier lasts 150% of Blinding Light's debuff duration.
+- **Wizard's Staff**: While in Spirit Form, Keeper of the Light has phased movement and deals 10 + 15% of his Intelligence as magical damage per second to enemies within 250 units. Casting a spell increases the damage and radius by 50% for 6s. Stacks independently.
+- **Behemoth's Sinew**: Permanently increase Powershot's damage by 8 if an Elite, Captain, or Boss dies within 3s of being hit by Powershot.
+- **Bladed Fletchettes**: Windrun is now a global aura that affects all allied heroes.
+- **Boomstick**: Captains struck after Spear of Mars has skewered its maximum number of Captains each explode individually. An enemy can only be hit by one explosion per Spear.
+- **Total Rebuke**: Mars blinks to the target location of God's Rebuke and strikes with God's Rebuke both in front of him and behind him.
+- **Legion Standard**: The formation cycles between a line at his sides, a square around him, and a V behind him each time Bulwark is activated. The formation is also cycled when Mars casts Spear of Mars or God's Rebuke while Bulwark is active. Once per second, each soldier attacks every enemy in front of it with Mars's attack plus 75 damage, knocking them back 325 units and slowing them by 30% for 1.0s. Each enemy is hit by only one soldier per attack. Soldier attacks can't crit, cleave, lifesteal, or trigger on-hit effects.
 
 ## Augments: 830 in these files
 ### New (excluding new heroes)
@@ -172,6 +207,11 @@ Skill augments:
 - relic_fertile_wraps_spawn_chance: item_dark_carnival_relic_fertile_wraps.spawn_chance 0 0 10 20
 - relic_curse_whistle_lifesteal_pct: item_dark_carnival_relic_curse_whistle.lifesteal_pct 0 0 5 10
 - relic_engorgers_orb_aoe_per_kill: item_dark_carnival_relic_engorgers_orb.aoe_per_kill 0 0 1 2
+### Removed
+- keeper_of_the_light_blinding_light_miss_rate (no longer drops)
+- mars_arena_of_blood_dc_duration (no longer drops)
+- mars_spear_dc_max_impale_captains (no longer drops)
+- relic_wizards_staff_health_restoration_pct (no longer drops)
 ### Value changes
 - hoodwink_acorn_shot_base_damage_pct: acorn_shot_damage 45 75 105 145 → 60 90 120 150
 - hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 100 150 200 250
@@ -384,6 +424,9 @@ Not in any pre-patch data. Shop pool unknown (compiled data): treat as possible,
 - **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
 - **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350
 - **keeper_of_the_light_spirit_form**: AbilityCooldown 85 80 75 → 60 50 40; duration 40.0 45.0 50.0 → 30 35 40
+### Ability text changes (new or changed sentences)
+- **Weave** (dazzle_innate_weave): Weave has 50% effect on enemies that cannot be disabled.
+- **Enrage** (ursa_enrage): Removes any existing debuffs.\n\nDISPEL TYPE: Strong Dispel
 
 ## Item value changes
 - none

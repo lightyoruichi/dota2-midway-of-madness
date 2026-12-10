@@ -105,6 +105,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Moonlit Fletching**: damage_per_kill_pct 2 → 3
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
 - Augment mirana_starfall_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment mirana_arrow_arrow_bonus_damage: arrow_bonus_damage 90 135 180 225 → 100 150 200 250
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3

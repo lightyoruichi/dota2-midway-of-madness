@@ -7,7 +7,7 @@ against the pre-update datamine (data/baseline, midwaywiki JSON) -> skill/refere
 
 ponytail: text KV only. Souvenir pools / difficulty / encounters live in compiled .vdata_c and are not decoded.
 """
-import json, re, shutil, sys
+import difflib, json, re, shutil, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import kv
@@ -61,6 +61,19 @@ def text(key, vals):
             desc = re.sub(r"<[^>]+>", " ", desc.replace("%%", "%")).replace("  ", " ").strip()
             return name, desc
     return key, ""
+
+
+def norm(t):
+    return re.sub(r"[^a-z ]", " ", re.sub(r"<[^>]+>|%\w+%|[\d.]+", "", (t or "").lower())).split()
+
+
+def textchg(old, new):
+    """New sentences only (behavior changes), or None if text is ~unchanged."""
+    if difflib.SequenceMatcher(None, norm(old), norm(new)).ratio() >= 0.93:
+        return None
+    os_ = {" ".join(norm(x)) for x in re.split(r"(?<=[.!])\s+", re.sub(r"<[^>]+>", " ", old or ""))}
+    added = [x.strip() for x in re.split(r"(?<=[.!])\s+", new) if x.strip() and " ".join(norm(x)) not in os_]
+    return " ".join(added) or new
 
 
 def changes(old, new):
@@ -139,6 +152,15 @@ for r, v in relics.items():
                 per[hn].append("Souvenir " + line)
 if not nchg:
     md.append("- none")
+md.append("### Behavior/text changes (new or changed sentences)")
+for r, v in relics.items():
+    if r in base_rel:
+        nm, d = text(r, flat(v.get("AbilityValues")))
+        t = textchg(base_rel[r].get("description_en"), d)
+        if t:
+            md.append(f"- **{nm}**: {t}")
+            for hn in pool_of[r]:
+                per[hn].append(f"Souvenir **{nm}** now: {t}")
 md.append("")
 
 # augments (hero skill + general)
@@ -148,6 +170,16 @@ allaff = {k: v for k, v in allaff.items() if isinstance(v, dict) and k.startswit
 new_a = [a for a in allaff if a not in base_aff and not any(h + "_" in a for h in new_heroes)]
 md += [f"## Augments: {len(allaff)} in these files", "### New (excluding new heroes)"]
 md += [f"- {a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(f"{k} {v}" for k, v in flat(allaff[a].get('AbilityValues')).items()) for a in new_a] or ["- none"]
+md.append("### Removed")
+gone_a = [a for a in base_aff if a not in allaff]
+for a in gone_a:
+    line = f"{a.replace('item_dark_carnival_affix_', '')} (no longer drops)"
+    md.append("- " + line)
+    for hn in base_heroes:
+        if f"affix_{hn}_" in a:
+            per[hn].append("Augment REMOVED " + line)
+if not gone_a:
+    md.append("- none")
 md.append("### Value changes")
 nchg = 0
 for a, v in allaff.items():
@@ -207,6 +239,18 @@ for aid, a in ab_over.items():
                     per[hn].append(f"Ability **{aid}**: " + "; ".join(ch[:12]))
 if not nchg:
     md.append("- none (or baseline lacks values)")
+md.append("### Ability text changes (new or changed sentences)")
+for aid, a in ab_over.items():
+    if isinstance(a, dict) and not aid.startswith("item_"):
+        old = base_ab.get(aid) or base_ab.get(aid[:-3] if aid.endswith("_dc") else aid)
+        if old and old.get("description_en"):
+            nm, d = text(aid, flat(a.get("AbilityValues")))
+            t = textchg(old["description_en"], d) if d else None
+            if t:
+                md.append(f"- **{nm}** ({aid}): {t}")
+                for hn in base_heroes:
+                    if aid.startswith(hn + "_"):
+                        per[hn].append(f"Ability **{nm}** now: {t}")
 md.append("")
 
 # item value changes (Midway overrides of normal items + Midway-only items)

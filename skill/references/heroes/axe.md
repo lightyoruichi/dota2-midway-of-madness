@@ -145,6 +145,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Bloody Banner**: max_bonus_duration_pct ∅ → 200
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Bloody Banner** now: Bonus duration is capped at 200% of the base duration.
+- Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
 - Augment axe_counter_helix_dc_damage: damage 40 60 80 100 → 40 70 100 130
 - Augment axe_counter_helix_dc_radius: radius 50 75 125 150 → 50 75 100 125
 - Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60

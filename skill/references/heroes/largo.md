@@ -145,6 +145,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Bottomless Gullet**: max_model_scale_pct 200 → 150
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Augment largo_encore_buff_amplification: buff_amplification 6 9 12 15 → 4 7 10 13
 - Augment largo_catchy_lick_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment largo_frogstomp_radius: radius 50 75 100 125 → 25 50 75 100

@@ -142,6 +142,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Miniature Igloo**: heal_pct 30 → 50
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Augment crystal_maiden_crystal_nova_damage: nova_damage 90 135 185 225 → 100 150 200 250
 - Augment crystal_maiden_brilliance_aura_mana_regen: base_mana_regen 0.5 0.75 1.0 1.25 → 1.0 1.25 1.5 1.75; mana_amount 50 75 100 125 → 100 150 200 250
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5

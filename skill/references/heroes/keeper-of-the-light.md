@@ -118,6 +118,13 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Celestial Saddle**: move_speed_duration ∅ → 4; move_speed_pct ∅ → 20
 - Souvenir **Sanctified Shroud**: barrier_pct ∅ → 75; duration_pct 200 → 150; evasion_pct 100 → ∅
 - Souvenir **Wizard's Staff**: aura_radius 1200 → ∅; base_damage ∅ → 10; empower_duration ∅ → 6; empower_pct ∅ → 50; health_restoration_pct 15 → ∅; int_damage_pct ∅ → 15; radius ∅ → 250; tick_interval ∅ → 0.2
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
+- Souvenir **Celestial Saddle** now: Allies hit by Illuminate gain 20% movement speed for 4s.
+- Souvenir **Sanctified Shroud** now: Blinding Light gives allies in its area of effect a barrier that blocks all damage equal to 75% of Blinding Light's damage. The barrier lasts 150% of Blinding Light's debuff duration.
+- Souvenir **Wizard's Staff** now: While in Spirit Form, Keeper of the Light has phased movement and deals 10 + 15% of his Intelligence as magical damage per second to enemies within 250 units. Casting a spell increases the damage and radius by 50% for 6s. Stacks independently.
+- Augment REMOVED keeper_of_the_light_blinding_light_miss_rate (no longer drops)
 - Augment keeper_of_the_light_illuminate_total_damage: total_damage 80 120 160 200 → 160 240 320 400
 - Augment keeper_of_the_light_illuminate_range: range 150 225 300 375 → 200 300 400 500
 - Augment keeper_of_the_light_chakra_magic_mana_restore: mana_restore 40 60 80 100 → 100 150 200 250

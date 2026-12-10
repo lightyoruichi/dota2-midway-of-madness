@@ -119,6 +119,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
 - Souvenir **Medic Spring**: bonus_cast_range ∅ → 400
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Medic Spring** now: Blast Off! gains 400 cast range. Use Launch to end the windup early.
+- Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
 - Augment techies_sticky_bomb_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment techies_reactive_tazer_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment techies_suicide_damage: damage 120 180 240 300 → 175 250 325 400

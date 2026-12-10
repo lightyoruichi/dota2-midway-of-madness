@@ -116,6 +116,12 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Double Bubble**: bonus_attack_range ∅ → 40; bonus_damage ∅ → 40; melee_attack_range_pct ∅ → 25
 - Souvenir **Blastfire Wraith**: spark_damage_pct ∅ → 100
 - Souvenir **Attunement Core**: additional_duration 6 → 3
+- Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
+- Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
+- Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
+- Souvenir **Flux Capacitor** now: Increases Flux knockback radius by 75.
+- Souvenir **Double Bubble** now: Magnetic Field Attack Speed Bonus stacks with itself, and each Magnetic Field also grants stacking +40 Attack Damage and +40 Attack Range. Melee units receive 25% of the Attack Range Bonus.
+- Souvenir **Blastfire Wraith** now: Every 3 attacks launches a Spark Wraith that deals 100% damage at the nearest enemy to your target.
 - Augment arc_warden_summon_runes_dc_num_runes: num_runes 0 1 2 3 → 0 0 1 2
 - Augment arc_warden_flux_dc_duration: duration 1 2 3 4 → 1.5 3 4.5 6
 - Augment arc_warden_flux_dc_damage_per_second: damage_per_second 10 20 30 40 → 20 30 40 50

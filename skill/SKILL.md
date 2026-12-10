@@ -84,7 +84,7 @@ Winning-team shape (216 wins): 79% had a frontline (63% exactly one); 67% had su
 - **Crash pairing**: Venomancer (Spiteblood Gland / Noxious Plague) on huge packs, especially with Largo, can crash the match. Flag it.
 - **Team aura item**: if nobody has it, someone (usually frontline/flex) builds Vladmir's Offering → Ristul's Devotion. Ranged carries still buy their own lifesteal.
 - **Comp shape**: escort 1–2 single-target boss killers (magic damage best) while 2–3 heroes clear and tank. 2 melee + 2 ranged is a safe default.
-- **Pubs**: assume teammates won't group. Don't build around auras/songs/Duel setups that need positioning unless it's a premade. Leave Captain kills for a Training Scope Sniper.
+- **Pubs**: assume teammates won't group. Don't build around auras/songs/Duel setups that need positioning unless it's a premade. Leave Captain kills for a Training Scope Sniper (capped at 5 per stage since Dec 10).
 - Legion Commander + Sniper show up in most winning comps.
 - **New heroes (analysis, no data)**: Dawnbreaker = frontline + sustain (Luminosity heals allies, Solar Guardian; melee strength). Bex & Bogg = control + wave clear (Cosmic Horrors, Shriek, Eldritch Grasp), semi-frontline only inside The Howling Mass (barrier 600–1800); not a boss carry.
 
