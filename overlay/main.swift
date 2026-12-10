@@ -338,18 +338,17 @@ final class App: NSObject, NSApplicationDelegate {
 
         heroPop.addItem(withTitle: "Hero: auto")
         heroPop.addItems(withTitles: heroList.map(\.name))
-        heroPop.selectItem(withTitle: d.string(forKey: "hero") ?? "Hero: auto")
+        diffPop.addItem(withTitle: "Difficulty: auto")
         diffPop.addItems(withTitles: difficulties)
-        diffPop.selectItem(withTitle: d.string(forKey: "difficulty") ?? "3 Jester")
-        team.placeholderString = "Teammates: LC, Largo, Sniper"
-        team.stringValue = d.string(forKey: "team") ?? ""
+        team.placeholderString = "Teammates: auto (read from screen)"
         note.placeholderString = "Note (optional): saving for Daedalus"
         heroPop.target = self; heroPop.action = #selector(heroChanged)
         diffPop.target = self; diffPop.action = #selector(save)
         team.target = self; team.action = #selector(save)
-        let ask = NSButton(title: "Ask", target: self, action: #selector(askFull))
+        let big = NSButton(title: "Ask about my screen   ⌥Space", target: self, action: #selector(askFull))
+        big.controlSize = .large; big.font = .boldSystemFont(ofSize: 14); big.bezelColor = .systemGreen
         let fresh = NSButton(title: "New run", target: self, action: #selector(newRun))
-        for c in [heroPop, diffPop, ask, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
+        for c in [heroPop, diffPop, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
         for f in [team, note] { f.controlSize = .small; f.font = .systemFont(ofSize: 11) }
 
         let scroll = NSTextView.scrollableTextView()   // sized text view; a bare NSTextView() has zero width
@@ -359,7 +358,7 @@ final class App: NSObject, NSApplicationDelegate {
         output.drawsBackground = false
         output.font = .systemFont(ofSize: 12)
         output.textColor = .white
-        output.string = "Set hero, teammates and difficulty once per run (New run resets memory).\n⌥Space at a shop / Crumpy / NPC screen."
+        output.string = "In game, press ⌥Space (or the green button). It reads your screen and tells you what to do.\nHero, team and difficulty are read from the screen; set them only to override."
         status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
 
         let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
@@ -371,12 +370,12 @@ final class App: NSObject, NSApplicationDelegate {
             b.controlSize = .mini; b.font = .systemFont(ofSize: 10); return b
         }
         rateRow = NSStackView(views: [rateL] + stars); rateRow.spacing = 2; rateRow.isHidden = true
-        let row1 = NSStackView(views: [heroPop, diffPop, ask, fresh]); row1.spacing = 4
+        let row1 = NSStackView(views: [heroPop, diffPop, fresh]); row1.spacing = 4
         let row2 = NSStackView(views: [liveLabel, reviewB]); row2.spacing = 6
-        let stack = NSStackView(views: [row1, row2, team, note, scroll, rateRow, status])
+        let stack = NSStackView(views: [big, row1, row2, team, note, scroll, rateRow, status])
         stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 4
         stack.edgeInsets = NSEdgeInsets(top: 6, left: 6, bottom: 6, right: 6)
-        for v in [team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -12).isActive = true }
+        for v in [big, team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -12).isActive = true }
         scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 130).isActive = true
         panel.contentView = stack
         if d.string(forKey: "NSWindow Frame MidwayPanel") == nil, let s = NSScreen.main?.visibleFrame {
@@ -489,13 +488,15 @@ final class App: NSObject, NSApplicationDelegate {
 
     /// Last answered ask, kept for the 1-5 rating.
     var last: (ctx: String, answer: String, img: Data)?
+    var lastAsk = Date.distantPast
 
     func ask(_ mode: Mode) {
         guard !busy else { return }
         save()
-        if history.count >= maxHistory { history = [] }
+        if history.count >= maxHistory || Date().timeIntervalSince(lastAsk) > 1800 { history = [] }   // ponytail: 30 min idle = new run
+        lastAsk = Date()
         let ctx = """
-        Hero: \(hero?.name ?? "identify from screenshot"). Teammates: \(team.stringValue.isEmpty ? "unknown" : team.stringValue). Difficulty: \(diffPop.titleOfSelectedItem ?? "?").
+        Hero: \(hero?.name ?? "read from screenshot (bottom portrait)"). Teammates: \(team.stringValue.isEmpty ? "read from the portraits in the top bar" : team.stringValue). Difficulty: \(difficulties.contains(diffPop.titleOfSelectedItem ?? "") ? diffPop.titleOfSelectedItem! : "read from screenshot (top-left)").
         \(note.stringValue.isEmpty ? "" : "Note: \(note.stringValue)\n")\(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")
         Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
         \(mode.ask) If the screen shows no decision, give the one most useful tip right now.
