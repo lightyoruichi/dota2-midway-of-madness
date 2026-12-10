@@ -148,11 +148,18 @@ enum GSI {
         }
     }
 
-    /// Hero internal name from fresh live data, or nil (also the "live" signal).
+    static var loggedMap = ""
+    /// Hero internal name, only while Dota is sending fresh data from a Midway (dark_carnival) game; else nil.
     static func heroName() -> String? {
         lock.lock(); defer { lock.unlock() }
-        guard Date().timeIntervalSince(at) < 20 else { return nil }
-        return (latest?["hero"] as? [String: Any])?["name"] as? String
+        guard let j = latest, Date().timeIntervalSince(at) < 20, isMidway(j) else { return nil }
+        return (j["hero"] as? [String: Any])?["name"] as? String ?? "?"
+    }
+    /// Is the GSI payload from Midway? Checks the map block (name / customgamename) for the addon name.
+    static func isMidway(_ j: [String: Any]) -> Bool {
+        let m = String(describing: j["map"] ?? "").lowercased().components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
+        if m != loggedMap { loggedMap = m; log("gsi map: \(m.prefix(300))") }   // learn real field values from a live game
+        return m.contains("dark_carnival") || m.contains("midway")
     }
 
     /// Fresh (<20 s) live data as one line, or nil.
@@ -287,7 +294,7 @@ final class App: NSObject, NSApplicationDelegate {
     let diffPop = NSPopUpButton()
     let team = NSTextField()
     let note = NSTextField()
-    let liveLabel = NSTextField(labelWithString: "○ no live data")
+    let liveLabel = NSTextField(labelWithString: "● not in Midway")
     var rateRow = NSStackView()
     var item: NSStatusItem!
     var heroList: [Hero] = []
@@ -357,7 +364,7 @@ final class App: NSObject, NSApplicationDelegate {
 
         let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
         reviewB.controlSize = .small; reviewB.font = .systemFont(ofSize: 11)
-        liveLabel.font = .systemFont(ofSize: 10); liveLabel.textColor = .secondaryLabelColor
+        liveLabel.font = .systemFont(ofSize: 10); liveLabel.textColor = .systemRed
         let rateL = NSTextField(labelWithString: "Rate:"); rateL.font = .systemFont(ofSize: 10)
         let stars = (1...5).map { n -> NSButton in
             let b = NSButton(title: "\(n)", target: self, action: #selector(rate(_:))); b.tag = n
@@ -583,8 +590,8 @@ final class App: NSObject, NSApplicationDelegate {
     /// Every 2 s: live-data light, and pick the hero from live data when it changes.
     func tick() {
         let name = GSI.heroName()
-        liveLabel.stringValue = name == nil ? "○ no live data" : "● live"
-        liveLabel.textColor = name == nil ? .secondaryLabelColor : .systemGreen
+        liveLabel.stringValue = name == nil ? "● not in Midway" : "● Midway live"
+        liveLabel.textColor = name == nil ? .systemRed : .systemGreen
         guard !busy, let name, let h = heroFor(gsi: name, in: heroList), h.name != heroPop.titleOfSelectedItem else { return }
         heroPop.selectItem(withTitle: h.name)
         heroChanged()
@@ -627,6 +634,8 @@ if CommandLine.arguments.contains("--selftest") {
         precondition(heroFor(gsi: g, in: hs)?.slug == want, "gsi hero map: \(g)")
     }
     precondition(heroFor(gsi: "npc_dota_hero_pudge", in: hs) == nil)
+    precondition(GSI.isMidway(["map": ["name": "start", "customgamename": "/Steam/steamapps/common/dota 2 beta/game/dota_addons/dark_carnival"]]))
+    precondition(!GSI.isMidway(["map": ["name": "dota", "customgamename": ""]]) && !GSI.isMidway([:]))
 
     let body = buildBody(model: "claude-opus-5-5", hero: hs[0], messages: [], stream: true, maxTokens: 1)
     precondition(JSONSerialization.isValidJSONObject(body))
