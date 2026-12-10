@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 data/game/
 data/baseline/
+overlay/build/
