@@ -1,36 +1,28 @@
-// Midway overlay: press ⌥Space in Dota → screenshot → Claude (with the dota2-midway skill) → advice panel.
-// Build: overlay/build.sh   Self-check: Midway.app/Contents/MacOS/Midway --selftest
+// Midway overlay: hotkey in Dota → screenshot (+ live GSI data) → Claude with the dota2-midway skill → streamed advice panel.
+// ⌥Space full answer · ⌥1 buy · ⌥2 souvenir pick · ⌥3 reroll or save.   Build: overlay/build.sh   Check: Midway --selftest
 import AppKit
 import Carbon
+import Network
 import Security
 
 // MARK: - Config
 
-let model = "claude-opus-5-5"
-let skillDir: URL = {
-    let link = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude/skills/dota2-midway")
-    return link.resolvingSymlinksInPath()
-}()
-// ponytail: fixed core set (~30k tokens, cached). Big lookup files (souvenirs/items/game-update) stay out; hero file carries its own patch block.
-let coreFiles = ["SKILL.md", "references/heroes.md", "references/run-flow.md", "references/souvenir-ratings.md",
-                 "references/team-synergy.md", "references/team-stats.md", "references/known-bugs.md",
-                 "references/augments.md", "references/strange-exchange.md"]
+let models = ["claude-opus-5-5": "Opus 5.5 (smarter)", "claude-sonnet-5-5": "Sonnet 5.5 (faster, cheaper)"]
 let difficulties = ["1 Clown", "2 Joker", "3 Jester", "4 Harlequin", "5 Puppet King", "6+ Insanity"]
+let gsiPort: UInt16 = 3070
+let maxHistory = 20   // ponytail: 10 asks per run memory, then auto-reset; add summarise-and-carry if runs feel amnesic
+let skillDir = FileManager.default.homeDirectoryForCurrentUser
+    .appendingPathComponent(".claude/skills/dota2-midway").resolvingSymlinksInPath()
+let dotaCfg = FileManager.default.homeDirectoryForCurrentUser
+    .appendingPathComponent("Library/Application Support/Steam/steamapps/common/dota 2 beta/game/dota/cfg")
 
 func read(_ rel: String) -> String { (try? String(contentsOf: skillDir.appendingPathComponent(rel), encoding: .utf8)) ?? "" }
 
-/// Lines from a heading until the next heading of the same or higher level.
-func section(_ text: String, startsWith prefix: String) -> String {
-    let lines = text.components(separatedBy: "\n")
-    guard let i = lines.firstIndex(where: { $0.hasPrefix(prefix) }) else { return "" }
-    let level = prefix.prefix(while: { $0 == "#" }).count
-    var out = [lines[i]]
-    for l in lines[(i + 1)...] {
-        let h = l.prefix(while: { $0 == "#" }).count
-        if h > 0 && h <= level && l.dropFirst(h).hasPrefix(" ") { break }
-        out.append(l)
-    }
-    return out.joined(separator: "\n")
+/// SKILL.md + every reference file (not per-hero files): ~95k tokens, cached for 1h.
+func coreSystem() -> String {
+    let refs = ((try? FileManager.default.contentsOfDirectory(atPath: skillDir.appendingPathComponent("references").path)) ?? [])
+        .filter { $0.hasSuffix(".md") }.sorted().map { "references/\($0)" }
+    return (["SKILL.md"] + refs).map { "<file path=\"\($0)\">\n\(read($0))\n</file>" }.joined(separator: "\n\n")
 }
 
 struct Hero { let name: String; let slug: String }
@@ -42,23 +34,20 @@ func heroes() -> [Hero] {
     }.sorted { $0.name < $1.name }
 }
 
-func coreSystem() -> String {
-    coreFiles.map { "<file path=\"\($0)\">\n\(read($0))\n</file>" }.joined(separator: "\n\n")
+func heroBlock(_ h: Hero?) -> String {
+    guard let h else { return "Hero: not set. Identify the hero from the screenshot or live data and use heroes.md." }
+    return "<file path=\"references/heroes/\(h.slug).md\">\n\(read("references/heroes/\(h.slug).md"))\n</file>"
 }
 
-func heroBlock(_ h: Hero?) -> String {
-    guard let h else { return "Hero: not set. Identify the hero from the screenshot (hero portrait / abilities) and use heroes.md." }
-    let wb = section(read("references/winning-builds.md"), startsWith: "## \(h.name) ")
-    let ts = section(read("references/team-stats.md"), startsWith: "### \(h.name)")
-    return """
-    <file path="references/heroes/\(h.slug).md">
-    \(read("references/heroes/\(h.slug).md"))
-    </file>
-    <winning-builds hero="\(h.name)">
-    \(wb.isEmpty ? "No win data for this hero." : wb)
-    </winning-builds>
-    \(ts.isEmpty ? "" : "<team-shifts>\n\(ts)\n</team-shifts>")
-    """
+enum Mode: Int { case full = 1, buy, souvenir, reroll
+    var ask: String {
+        switch self {
+        case .full: return "Answer in the skill's shape (ROLE / PICK / NEXT BUY / SOCKET / REROLL-SAVE / SKIP), only lines that apply, max 8 lines."
+        case .buy: return "Only: what to buy next with my gold, and what to save for. Max 3 lines."
+        case .souvenir: return "Only: which souvenir/augment/offer on screen to pick and why, plus the runner-up. Max 3 lines."
+        case .reroll: return "Only: reroll or save gold? One line answer, one line reason."
+        }
+    }
 }
 
 // MARK: - Keychain
@@ -79,9 +68,99 @@ func keychainSet(_ v: String) {
     SecItemAdd(add as CFDictionary, nil)
 }
 
+// MARK: - Dota Game State Integration (localhost only)
+
+enum GSI {
+    static let lock = NSLock()
+    static var latest: [String: Any]?
+    static var at = Date.distantPast
+    static var listener: NWListener?
+
+    static func installConfig() -> String {
+        guard FileManager.default.fileExists(atPath: dotaCfg.path) else { return "Dota cfg folder not found" }
+        let dir = dotaCfg.appendingPathComponent("gamestate_integration")
+        let file = dir.appendingPathComponent("gamestate_integration_midway.cfg")
+        let cfg = """
+        "Midway Overlay"
+        {
+            "uri"       "http://127.0.0.1:\(gsiPort)/"
+            "timeout"   "5.0"
+            "buffer"    "0.5"
+            "throttle"  "1.0"
+            "heartbeat" "10.0"
+            "data" { "provider" "1" "map" "1" "player" "1" "hero" "1" "abilities" "1" "items" "1" }
+        }
+        """
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        do { try cfg.write(to: file, atomically: true, encoding: .utf8); return "GSI config installed" }
+        catch { return "GSI install failed: \(error.localizedDescription)" }
+    }
+
+    static func start() {
+        let p = NWParameters.tcp
+        p.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: gsiPort)!)
+        guard let l = try? NWListener(using: p) else { return }
+        l.newConnectionHandler = { c in c.start(queue: .global()); receive(c, Data()) }
+        l.start(queue: .global())
+        listener = l
+    }
+
+    static func receive(_ c: NWConnection, _ buf: Data) {
+        c.receive(minimumIncompleteLength: 1, maximumLength: 1 << 20) { d, _, done, err in
+            var b = buf; if let d { b.append(d) }
+            if let r = b.range(of: Data("\r\n\r\n".utf8)) {
+                let head = String(decoding: b[..<r.lowerBound], as: UTF8.self).lowercased()
+                let len = head.components(separatedBy: "\r\n").first { $0.hasPrefix("content-length:") }
+                    .flatMap { Int($0.dropFirst(15).trimmingCharacters(in: .whitespaces)) } ?? 0
+                let body = b[r.upperBound...]
+                if body.count >= len {
+                    if let j = try? JSONSerialization.jsonObject(with: body.prefix(len)) as? [String: Any] {
+                        lock.lock(); latest = j; at = Date(); lock.unlock()
+                    }
+                    c.send(content: Data("HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".utf8),
+                           completion: .contentProcessed { _ in c.cancel() })
+                    return
+                }
+            }
+            if done || err != nil || b.count > 4 << 20 { c.cancel(); return }
+            receive(c, b)
+        }
+    }
+
+    /// Fresh (<20 s) live data as one line, or nil.
+    static func summary() -> String? {
+        lock.lock(); defer { lock.unlock() }
+        guard let j = latest, Date().timeIntervalSince(at) < 20 else { return nil }
+        return summarize(j)
+    }
+}
+
+func summarize(_ j: [String: Any]) -> String? {
+    var parts: [String] = []
+    let hero = j["hero"] as? [String: Any] ?? [:]
+    if let n = hero["name"] as? String { parts.append("hero \(n.replacingOccurrences(of: "npc_dota_hero_", with: "")) L\(hero["level"] ?? "?")") }
+    if let p = j["player"] as? [String: Any], let g = p["gold"] { parts.append("gold \(g)") }
+    if let items = j["items"] as? [String: Any] {
+        let names = items.keys.sorted().compactMap { k -> String? in
+            guard let n = (items[k] as? [String: Any])?["name"] as? String, n != "empty" else { return nil }
+            return (k.hasPrefix("stash") ? "stash:" : "") + n.replacingOccurrences(of: "item_", with: "")
+        }
+        if !names.isEmpty { parts.append("items " + names.joined(separator: ", ")) }
+    }
+    if let a = j["abilities"] as? [String: Any] {
+        let ab = a.keys.sorted().compactMap { k -> String? in
+            guard let d = a[k] as? [String: Any], let n = d["name"] as? String else { return nil }
+            return "\(n) \(d["level"] ?? 0)"
+        }
+        if !ab.isEmpty { parts.append("abilities " + ab.joined(separator: ", ")) }
+    }
+    if let m = j["map"] as? [String: Any], let t = m["clock_time"] as? Int { parts.append("clock \(t / 60):\(String(format: "%02d", abs(t % 60)))") }
+    return parts.isEmpty ? nil : parts.joined(separator: " · ")
+}
+
 // MARK: - Screenshot
 
-/// Main display → JPEG, long edge ≤1568 px (larger gets downscaled by the API anyway and costs more).
+/// Main display → JPEG, long edge ≤1568 px.
 func screenshot() throws -> Data {
     let path = NSTemporaryDirectory() + "midway-shot.jpg"
     try? FileManager.default.removeItem(atPath: path)
@@ -99,33 +178,24 @@ func screenshot() throws -> Data {
 
 // MARK: - Claude API (raw HTTPS: no official Swift SDK)
 
-func buildBody(image: Data, hero: Hero?, team: String, difficulty: String, note: String) -> [String: Any] {
-    let ask = """
-    This is a screenshot of my Dota 2 Midway of Madness screen right now.
-    Hero: \(hero?.name ?? "identify from screenshot"). Teammates: \(team.isEmpty ? "unknown" : team). Difficulty: \(difficulty).
-    \(note.isEmpty ? "" : "Note: \(note)")
-    Read gold, round, lives, items, souvenirs and whatever is on offer (shop / Crumpy / NPC / Sideshow) from the screenshot.
-    Answer using the skill's answer shape (ROLE / PICK / NEXT BUY / SOCKET / REROLL-SAVE / SKIP), only lines that apply, max 8 lines, no preamble.
-    If the screenshot doesn't show a decision (mid-fight, loading), give the one most useful tip for this hero right now.
-    """
-    return [
+func buildBody(model: String, hero: Hero?, messages: [[String: Any]], stream: Bool, maxTokens: Int) -> [String: Any] {
+    var b: [String: Any] = [
         "model": model,
-        "max_tokens": 4000,
-        "output_config": ["effort": "low"],   // fast; Opus 5.5 can't disable thinking, effort is the knob
-        "fallbacks": "default",                // server-side refusal fallback
+        "max_tokens": maxTokens,
+        "output_config": ["effort": "low"],   // thinking stays adaptive (can't be disabled); low effort = fast
+        "fallbacks": "default",
         "system": [
-            ["type": "text", "text": "You are the dota2-midway build advisor. The user is mid-game; be terse. Skill files follow.\n\n" + coreSystem(),
-             "cache_control": ["type": "ephemeral"]],
-            ["type": "text", "text": heroBlock(hero), "cache_control": ["type": "ephemeral"]],
+            ["type": "text", "text": "You are the dota2-midway build advisor. The user is mid-game: be terse, no preamble. This conversation is one run; remember earlier buys and picks. Skill files follow.\n\n" + coreSystem(),
+             "cache_control": ["type": "ephemeral", "ttl": "1h"]],
+            ["type": "text", "text": heroBlock(hero), "cache_control": ["type": "ephemeral", "ttl": "1h"]],
         ],
-        "messages": [["role": "user", "content": [
-            ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": image.base64EncodedString()]],
-            ["type": "text", "text": ask],
-        ]]],
+        "messages": messages,
     ]
+    if stream { b["stream"] = true; b["cache_control"] = ["type": "ephemeral"] }   // auto breakpoint walks with the run
+    return b
 }
 
-func callClaude(key: String, body: [String: Any]) async throws -> (String, String) {
+func request(key: String, body: [String: Any]) throws -> URLRequest {
     var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!, timeoutInterval: 120)
     req.httpMethod = "POST"
     req.setValue(key, forHTTPHeaderField: "x-api-key")
@@ -133,18 +203,49 @@ func callClaude(key: String, body: [String: Any]) async throws -> (String, Strin
     req.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
     req.setValue("application/json", forHTTPHeaderField: "content-type")
     req.httpBody = try JSONSerialization.data(withJSONObject: body)
-    let (data, resp) = try await URLSession.shared.data(for: req)
-    let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
-    if let http = resp as? HTTPURLResponse, http.statusCode != 200 {
-        let msg = (j["error"] as? [String: Any])?["message"] as? String ?? String(data: data, encoding: .utf8) ?? "?"
-        throw NSError(domain: "Midway", code: http.statusCode, userInfo: [NSLocalizedDescriptionKey: "API \(http.statusCode): \(msg)"])
+    return req
+}
+
+func apiError(_ code: Int, _ data: Data) -> NSError {
+    let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+    let msg = (j?["error"] as? [String: Any])?["message"] as? String ?? String(decoding: data, as: UTF8.self)
+    return NSError(domain: "Midway", code: code, userInfo: [NSLocalizedDescriptionKey: "API \(code): \(msg)"])
+}
+
+/// Rebuilds the assistant message from SSE events, keeping thinking blocks + signatures intact for replay.
+struct StreamAcc {
+    var blocks: [[String: Any]] = []
+    var usage: [String: Any] = [:]
+    var stop: String?
+    var text: String { blocks.filter { $0["type"] as? String == "text" }.compactMap { $0["text"] as? String }.joined() }
+
+    /// Feed one SSE line; returns visible text added.
+    mutating func feed(_ line: String) throws -> String {
+        guard line.hasPrefix("data:"), let d = line.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
+              let e = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return "" }
+        switch e["type"] as? String {
+        case "message_start":
+            usage = ((e["message"] as? [String: Any])?["usage"] as? [String: Any]) ?? [:]
+        case "content_block_start":
+            if let b = e["content_block"] as? [String: Any] { blocks.append(b) }
+        case "content_block_delta":
+            guard let i = e["index"] as? Int, i < blocks.count, let dl = e["delta"] as? [String: Any] else { return "" }
+            switch dl["type"] as? String {
+            case "text_delta": let t = dl["text"] as? String ?? ""; blocks[i]["text"] = (blocks[i]["text"] as? String ?? "") + t; return t
+            case "thinking_delta": blocks[i]["thinking"] = (blocks[i]["thinking"] as? String ?? "") + (dl["thinking"] as? String ?? "")
+            case "signature_delta": blocks[i]["signature"] = dl["signature"]
+            default: break
+            }
+        case "message_delta":
+            stop = (e["delta"] as? [String: Any])?["stop_reason"] as? String ?? stop
+            for (k, v) in (e["usage"] as? [String: Any]) ?? [:] { usage[k] = v }
+        case "error":
+            let m = (e["error"] as? [String: Any])?["message"] as? String ?? "stream error"
+            throw NSError(domain: "Midway", code: 2, userInfo: [NSLocalizedDescriptionKey: m])
+        default: break
+        }
+        return ""
     }
-    if j["stop_reason"] as? String == "refusal" { return ("Claude declined this one. Try again or add a note.", "") }
-    let text = (j["content"] as? [[String: Any]] ?? []).filter { $0["type"] as? String == "text" }
-        .compactMap { $0["text"] as? String }.joined(separator: "\n")
-    let u = j["usage"] as? [String: Any] ?? [:]
-    let stats = "in \(u["input_tokens"] ?? 0) · cached \(u["cache_read_input_tokens"] ?? 0) · out \(u["output_tokens"] ?? 0)"
-    return (text.isEmpty ? "(empty answer)" : text, stats)
 }
 
 // MARK: - UI
@@ -153,34 +254,48 @@ final class App: NSObject, NSApplicationDelegate {
     static var shared: App!
     var panel: NSPanel!
     let output = NSTextView()
-    let status = NSTextField(labelWithString: "⌥Space to ask")
+    let status = NSTextField(labelWithString: "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll")
     let heroPop = NSPopUpButton()
     let diffPop = NSPopUpButton()
     let team = NSTextField()
     let note = NSTextField()
     var item: NSStatusItem!
     var heroList: [Hero] = []
+    var history: [[String: Any]] = []
     var busy = false
+    var hideTimer: Timer?
+    var speech: Process?
     let d = UserDefaults.standard
+
+    var model: String { d.string(forKey: "model") ?? "claude-opus-5-5" }
+    var speak: Bool { d.object(forKey: "speak") as? Bool ?? true }
+    var autoHide: Bool { d.object(forKey: "autoHide") as? Bool ?? true }
+    var hero: Hero? { heroList.first { $0.name == heroPop.titleOfSelectedItem } }
 
     func applicationDidFinishLaunching(_ n: Notification) {
         heroList = heroes()
         buildPanel()
         buildMenu()
-        registerHotkey()
+        registerHotkeys()
+        GSI.start()
+        if !FileManager.default.fileExists(atPath: dotaCfg.appendingPathComponent("gamestate_integration/gamestate_integration_midway.cfg").path) {
+            status.stringValue = GSI.installConfig()
+        }
         if keychainGet() == nil { askForKey() }
+        warm()
     }
 
     func buildPanel() {
-        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 440, height: 330),
+        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 380, height: 300),
                         styleMask: [.titled, .closable, .resizable, .utilityWindow, .nonactivatingPanel, .hudWindow],
                         backing: .buffered, defer: false)
         panel.title = "Midway"
-        panel.level = .screenSaver                       // above borderless-window games
+        panel.level = .screenSaver
+        panel.alphaValue = 0.88
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false
-        panel.becomesKeyOnlyIfNeeded = true              // typing in fields works; Ask never steals focus from Dota
+        panel.becomesKeyOnlyIfNeeded = true
         panel.setFrameAutosaveName("MidwayPanel")
 
         heroPop.addItem(withTitle: "Hero: auto")
@@ -190,29 +305,33 @@ final class App: NSObject, NSApplicationDelegate {
         diffPop.selectItem(withTitle: d.string(forKey: "difficulty") ?? "3 Jester")
         team.placeholderString = "Teammates: LC, Largo, Sniper"
         team.stringValue = d.string(forKey: "team") ?? ""
-        note.placeholderString = "Note (optional): e.g. saving for Daedalus"
-        let ask = NSButton(title: "Ask ⌥Space", target: self, action: #selector(askAction))
-        for c in [heroPop, diffPop] as [NSControl] { c.target = self; c.action = #selector(save) }
+        note.placeholderString = "Note (optional): saving for Daedalus"
+        heroPop.target = self; heroPop.action = #selector(heroChanged)
+        diffPop.target = self; diffPop.action = #selector(save)
         team.target = self; team.action = #selector(save)
+        let ask = NSButton(title: "Ask", target: self, action: #selector(askFull))
+        let fresh = NSButton(title: "New run", target: self, action: #selector(newRun))
+        for c in [heroPop, diffPop, ask, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
+        for f in [team, note] { f.controlSize = .small; f.font = .systemFont(ofSize: 11) }
 
         output.isEditable = false
         output.drawsBackground = false
-        output.font = .systemFont(ofSize: 13)
+        output.font = .systemFont(ofSize: 12)
         output.textColor = .white
-        output.string = "Set your hero, teammates and difficulty once per run.\nIn a shop / Crumpy / NPC screen, press ⌥Space."
+        output.string = "Set hero, teammates and difficulty once per run (New run resets memory).\n⌥Space at a shop / Crumpy / NPC screen."
         let scroll = NSScrollView(); scroll.documentView = output; scroll.hasVerticalScroller = true; scroll.drawsBackground = false
         output.autoresizingMask = [.width]
-        status.font = .systemFont(ofSize: 10); status.textColor = .secondaryLabelColor
+        status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
 
-        let row1 = NSStackView(views: [heroPop, diffPop, ask])
+        let row1 = NSStackView(views: [heroPop, diffPop, ask, fresh]); row1.spacing = 4
         let stack = NSStackView(views: [row1, team, note, scroll, status])
-        stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 6
-        stack.edgeInsets = NSEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
-        for v in [team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true }
-        scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 150).isActive = true
+        stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 4
+        stack.edgeInsets = NSEdgeInsets(top: 6, left: 6, bottom: 6, right: 6)
+        for v in [team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -12).isActive = true }
+        scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 130).isActive = true
         panel.contentView = stack
         if d.string(forKey: "NSWindow Frame MidwayPanel") == nil, let s = NSScreen.main?.visibleFrame {
-            panel.setFrameTopLeftPoint(NSPoint(x: s.maxX - 460, y: s.maxY - 20))
+            panel.setFrameTopLeftPoint(NSPoint(x: s.maxX - 400, y: s.maxY - 20))
         }
         panel.orderFrontRegardless()
     }
@@ -221,32 +340,62 @@ final class App: NSObject, NSApplicationDelegate {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.title = "🎪"
         let m = NSMenu()
-        m.addItem(withTitle: "Ask now (⌥Space)", action: #selector(askAction), keyEquivalent: "")
-        m.addItem(withTitle: "Show / hide panel", action: #selector(toggle), keyEquivalent: "")
-        m.addItem(withTitle: "Set API key…", action: #selector(askForKey), keyEquivalent: "")
+        func add(_ t: String, _ a: Selector, _ on: Bool? = nil, _ obj: Any? = nil) {
+            let i = m.addItem(withTitle: t, action: a, keyEquivalent: ""); i.target = self; i.representedObject = obj
+            if let on { i.state = on ? .on : .off }
+        }
+        add("Ask now (⌥Space)", #selector(askFull))
+        add("New run (clear memory)", #selector(newRun))
+        add("Show / hide panel", #selector(toggle))
+        m.addItem(.separator())
+        for (id, name) in models.sorted(by: { $0.key < $1.key }) { add(name, #selector(pickModel(_:)), id == model, id) }
+        m.addItem(.separator())
+        add("Read answers aloud", #selector(toggleSpeak(_:)), speak)
+        add("Auto-hide panel after 25 s", #selector(toggleHide(_:)), autoHide)
+        m.addItem(.separator())
+        add("Reinstall Dota GSI config", #selector(installGSI))
+        add("Set API key…", #selector(askForKey))
         m.addItem(.separator())
         m.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        for i in m.items { i.target = i.action == #selector(NSApplication.terminate(_:)) ? NSApp : self }
         item.menu = m
     }
 
-    func registerHotkey() {
-        var ref: EventHotKeyRef?
-        RegisterEventHotKey(UInt32(kVK_Space), UInt32(optionKey), EventHotKeyID(signature: 0x4D49_4457, id: 1),
-                            GetApplicationEventTarget(), 0, &ref)
+    func registerHotkeys() {
+        for (id, key) in [(1, kVK_Space), (2, kVK_ANSI_1), (3, kVK_ANSI_2), (4, kVK_ANSI_3)] {
+            var ref: EventHotKeyRef?
+            RegisterEventHotKey(UInt32(key), UInt32(optionKey), EventHotKeyID(signature: 0x4D49_4457, id: UInt32(id)),
+                                GetApplicationEventTarget(), 0, &ref)
+        }
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
-            DispatchQueue.main.async { App.shared.askAction() }; return noErr
+        InstallEventHandler(GetApplicationEventTarget(), { _, ev, _ in
+            var hk = EventHotKeyID()
+            GetEventParameter(ev, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil,
+                              MemoryLayout<EventHotKeyID>.size, nil, &hk)
+            let mode = Mode(rawValue: Int(hk.id)) ?? .full
+            DispatchQueue.main.async { App.shared.ask(mode) }
+            return noErr
         }, 1, &spec, nil, nil)
     }
+
+    // MARK: actions
 
     @objc func save() {
         d.set(heroPop.titleOfSelectedItem, forKey: "hero")
         d.set(diffPop.titleOfSelectedItem, forKey: "difficulty")
         d.set(team.stringValue, forKey: "team")
     }
-
-    @objc func toggle() { panel.isVisible ? panel.orderOut(nil) : panel.orderFrontRegardless() }
+    @objc func heroChanged() { save(); newRun(); warm() }   // hero block is part of the cached prefix
+    @objc func newRun() { history = []; output.string = "New run. Memory cleared."; status.stringValue = "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll" }
+    @objc func toggle() { panel.isVisible ? panel.orderOut(nil) : show() }
+    @objc func askFull() { ask(.full) }
+    @objc func installGSI() { status.stringValue = GSI.installConfig() + " · restart Dota" }
+    @objc func pickModel(_ s: NSMenuItem) {
+        d.set(s.representedObject as? String, forKey: "model")
+        s.menu?.items.forEach { if $0.action == #selector(pickModel(_:)) { $0.state = $0 === s ? .on : .off } }
+        newRun(); warm()   // caches and thinking blocks are model-scoped
+    }
+    @objc func toggleSpeak(_ s: NSMenuItem) { d.set(!speak, forKey: "speak"); s.state = speak ? .on : .off; if !speak { speech?.terminate() } }
+    @objc func toggleHide(_ s: NSMenuItem) { d.set(!autoHide, forKey: "autoHide"); s.state = autoHide ? .on : .off }
 
     @objc func askForKey() {
         let a = NSAlert()
@@ -256,36 +405,91 @@ final class App: NSObject, NSApplicationDelegate {
         a.accessoryView = f
         a.addButton(withTitle: "Save"); a.addButton(withTitle: "Cancel")
         NSApp.activate(ignoringOtherApps: true)
-        if a.runModal() == .alertFirstButtonReturn, !f.stringValue.isEmpty { keychainSet(f.stringValue.trimmingCharacters(in: .whitespaces)) }
+        if a.runModal() == .alertFirstButtonReturn, !f.stringValue.isEmpty {
+            keychainSet(f.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)); warm()
+        }
     }
 
-    @objc func askAction() {
+    func show() { hideTimer?.invalidate(); panel.orderFrontRegardless() }
+
+    /// max_tokens 0 request: writes the 1h system cache so the first real ask is fast.
+    func warm() {
+        guard let key = keychainGet() else { return }
+        let body = buildBody(model: model, hero: hero, messages: [["role": "user", "content": "ready"]], stream: false, maxTokens: 0)
+        status.stringValue = "warming cache…"
+        Task.detached {
+            var msg = "ready · ⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll"
+            do {
+                let (data, resp) = try await URLSession.shared.data(for: request(key: key, body: body))
+                if let h = resp as? HTTPURLResponse, h.statusCode != 200 { msg = "⚠️ " + apiError(h.statusCode, data).localizedDescription }
+            } catch { msg = "⚠️ \(error.localizedDescription)" }
+            await MainActor.run { if !App.shared.busy { App.shared.status.stringValue = msg } }
+        }
+    }
+
+    func say(_ text: String) {
+        speech?.terminate()
+        guard speak else { return }
+        let clean = text.replacingOccurrences(of: #"[*#`_>|]"#, with: "", options: .regularExpression)
+        let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/say"); p.arguments = ["-r", "210", clean]
+        try? p.run(); speech = p
+    }
+
+    func ask(_ mode: Mode) {
         guard !busy else { return }
         guard let key = keychainGet() else { askForKey(); return }
         save()
         busy = true
-        panel.orderFrontRegardless()
+        show()
+        speech?.terminate()
+        if history.count >= maxHistory { history = [] }
         status.stringValue = "📸 capturing…"
-        let hero = heroList.first { $0.name == heroPop.titleOfSelectedItem }
-        let (t, df, nt) = (team.stringValue, diffPop.titleOfSelectedItem ?? "", note.stringValue)
+        let (hero, model) = (self.hero, self.model)
+        let ctx = """
+        Hero: \(hero?.name ?? "identify from screenshot"). Teammates: \(team.stringValue.isEmpty ? "unknown" : team.stringValue). Difficulty: \(diffPop.titleOfSelectedItem ?? "?").
+        \(note.stringValue.isEmpty ? "" : "Note: \(note.stringValue)\n")\(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")
+        Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
+        \(mode.ask) If the screen shows no decision, give the one most useful tip right now.
+        """
         let started = Date()
         Task.detached {
-            let result: (String, String)
+            var acc = StreamAcc()
+            var err: String?
             do {
-                // hide our own panel from the shot
-                await MainActor.run { App.shared.panel.alphaValue = 0 }
+                await MainActor.run { App.shared.panel.alphaValue = 0 }   // keep our panel out of the shot
                 let img = try screenshot()
-                await MainActor.run { App.shared.panel.alphaValue = 1; App.shared.status.stringValue = "🤔 thinking…" }
-                result = try await callClaude(key: key, body: buildBody(image: img, hero: hero, team: t, difficulty: df, note: nt))
-            } catch {
-                result = ("⚠️ \(error.localizedDescription)", "")
-            }
+                let user: [String: Any] = ["role": "user", "content": [
+                    ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": img.base64EncodedString()]],
+                    ["type": "text", "text": ctx],
+                ]]
+                let msgs = await MainActor.run { () -> [[String: Any]] in
+                    let a = App.shared!
+                    a.panel.alphaValue = 0.88; a.output.string = ""; a.status.stringValue = "🤔 thinking…"
+                    return a.history + [user]
+                }
+                let body = buildBody(model: model, hero: hero, messages: msgs, stream: true, maxTokens: 4000)
+                let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: body))
+                if let h = resp as? HTTPURLResponse, h.statusCode != 200 {
+                    var data = Data(); for try await b in bytes { data.append(b) }
+                    throw apiError(h.statusCode, data)
+                }
+                for try await line in bytes.lines {
+                    let t = try acc.feed(line)
+                    if !t.isEmpty { await MainActor.run { App.shared.output.string += t } }
+                }
+                if acc.stop == "refusal" { err = "Claude declined this one. Try again or add a note." }
+                else { await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": acc.blocks]] } }
+            } catch { err = "⚠️ \(error.localizedDescription)" }
+            let u = acc.usage
+            let stats = String(format: "%.1fs", Date().timeIntervalSince(started))
+                + " · in \(u["input_tokens"] ?? 0) cached \(u["cache_read_input_tokens"] ?? 0) out \(u["output_tokens"] ?? 0)"
             await MainActor.run {
                 let a = App.shared!
-                a.panel.alphaValue = 1
-                a.output.string = result.0
-                a.status.stringValue = String(format: "%.1fs · ", Date().timeIntervalSince(started)) + result.1 + " · ⌥Space again"
+                a.panel.alphaValue = 0.88
+                if let err { a.output.string = err } else { a.say(acc.text) }
+                a.status.stringValue = stats + " · run \(a.history.count / 2)/\(maxHistory / 2)"
                 a.busy = false
+                if a.autoHide { a.hideTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { _ in a.panel.orderOut(nil) } }
             }
         }
     }
@@ -295,16 +499,35 @@ final class App: NSObject, NSApplicationDelegate {
 
 if CommandLine.arguments.contains("--selftest") {
     let hs = heroes()
-    assert(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
-    let sniper = hs.first { $0.name == "Sniper" }
-    assert(sniper != nil)
-    let hb = heroBlock(sniper)
-    assert(hb.contains("Training Scope") && hb.contains("winning-builds"), "hero block incomplete")
-    let body = buildBody(image: Data([0xFF, 0xD8]), hero: sniper, team: "LC", difficulty: "3 Jester", note: "")
-    let json = try! JSONSerialization.data(withJSONObject: body)
-    let sys = (body["system"] as! [[String: Any]]).map { ($0["text"] as! String).count }
-    assert(sys[0] > 50_000, "core system too small")
-    print("ok heroes=\(hs.count) core=\(sys[0]) chars hero=\(sys[1]) chars body=\(json.count) bytes skill=\(skillDir.path)")
+    precondition(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
+    let core = coreSystem()
+    precondition(core.contains("game-update.md") && core.contains("souvenirs.md") && core.count > 300_000, "core incomplete: \(core.count)")
+    precondition(heroBlock(hs.first { $0.name == "Sniper" }).contains("Training Scope"), "hero block incomplete")
+
+    var acc = StreamAcc()
+    for l in [#"data: {"type":"message_start","message":{"usage":{"input_tokens":5,"cache_read_input_tokens":90000}}}"#,
+              #"data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}"#,
+              #"data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"hm"}}"#,
+              #"data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"SIG"}}"#,
+              #"data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}}"#,
+              #"data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"BUY: "}}"#,
+              #"data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Daedalus"}}"#,
+              #"data: {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":12}}"#, "event: ping"] {
+        _ = try! acc.feed(l)
+    }
+    precondition(acc.text == "BUY: Daedalus" && acc.stop == "end_turn" && acc.usage["output_tokens"] as? Int == 12)
+    precondition(acc.blocks[0]["signature"] as? String == "SIG" && acc.blocks[0]["thinking"] as? String == "hm")
+
+    let gsi: [String: Any] = ["hero": ["name": "npc_dota_hero_sniper", "level": 12], "player": ["gold": 1340],
+                              "items": ["slot0": ["name": "item_blades_of_attack"], "slot1": ["name": "empty"], "stash0": ["name": "item_sange"]],
+                              "map": ["clock_time": 503]]
+    let s = summarize(gsi)!
+    precondition(s.contains("hero sniper L12") && s.contains("gold 1340") && s.contains("blades_of_attack") && s.contains("stash:sange")
+           && !s.contains("empty") && s.contains("clock 8:23"), s)
+
+    let body = buildBody(model: "claude-opus-5-5", hero: hs[0], messages: [], stream: true, maxTokens: 1)
+    precondition(JSONSerialization.isValidJSONObject(body))
+    print("ok heroes=\(hs.count) core=\(core.count) chars · stream parser ok · gsi: \(s)")
     exit(0)
 }
 
