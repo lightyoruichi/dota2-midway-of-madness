@@ -20,7 +20,7 @@ overlay/build.sh && open overlay/build/Midway.app
 2. Press ⌥Space once and allow **Screen Recording** for Midway in System Settings → Privacy & Security. Then quit and reopen the app.
 3. In Dota: Settings → Video → **Borderless Window**.
 4. Live data (optional): in Steam, right-click Dota 2 → Properties → Launch Options and add `-gamestateintegration`. The app writes its config file into Dota's `cfg/gamestate_integration/` folder on first launch. It's unconfirmed whether custom games send this data; without it, the app reads everything from the screenshot.
-5. **In game: press ⌥Space or the big green button.** That's all. It reads your hero, teammates, difficulty, gold and the shop from the screen. Set any of them in the panel only to override a wrong read. Run memory resets on its own after 30 minutes without an ask; **New run** resets it now.
+5. **In game: press ⌥Space or Advise me.** That's all. It reads your hero, teammates, difficulty, gold and the shop from the screen and fills those fields in the panel, so you can see what it read. If one is wrong, change it: your setting wins from the next press. Run memory resets on its own after 30 minutes without an ask; **New run** resets it now.
 6. The light is green ("● Midway live") only while Dota is sending live data from a Midway game. Otherwise it's red.
 
 ## After each answer / run

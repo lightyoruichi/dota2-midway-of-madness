@@ -71,6 +71,19 @@ enum Mode: Int { case full = 1, buy, souvenir, reroll
     }
 }
 
+/// First answer line "SEEN: hero | teammates | difficulty" → fields. Hidden from the panel.
+func parseSeen(_ text: String) -> (hero: String, team: String, diff: String)? {
+    guard let first = text.components(separatedBy: "\n").first, first.hasPrefix("SEEN:") else { return nil }
+    let p = first.dropFirst(5).components(separatedBy: "|").map { $0.trimmingCharacters(in: .whitespaces) }
+    return p.count == 3 ? (p[0], p[1], p[2]) : nil
+}
+/// Answer without the SEEN line (empty while that line is still streaming).
+func visible(_ text: String) -> String {
+    guard text.hasPrefix("SEEN") || "SEEN:".hasPrefix(text) else { return text }
+    guard let nl = text.firstIndex(of: "\n") else { return "" }
+    return String(text[text.index(after: nl)...]).trimmingCharacters(in: .newlines)
+}
+
 // MARK: - Keychain
 
 let kcService = "midway-overlay.anthropic-api-key"
@@ -342,11 +355,11 @@ final class App: NSObject, NSApplicationDelegate {
         diffPop.addItems(withTitles: difficulties)
         team.placeholderString = "Teammates: auto (read from screen)"
         note.placeholderString = "Note (optional): saving for Daedalus"
-        heroPop.target = self; heroPop.action = #selector(heroChanged)
-        diffPop.target = self; diffPop.action = #selector(save)
-        team.target = self; team.action = #selector(save)
-        let big = NSButton(title: "Ask about my screen   ⌥Space", target: self, action: #selector(askFull))
-        big.controlSize = .large; big.font = .boldSystemFont(ofSize: 14); big.bezelColor = .systemGreen
+        heroPop.target = self; heroPop.action = #selector(heroPicked)
+        diffPop.target = self; diffPop.action = #selector(diffPicked)
+        team.target = self; team.action = #selector(teamEdited)
+        let big = NSButton(title: "Advise me", target: self, action: #selector(askFull))
+        big.toolTip = "⌥Space"; big.controlSize = .large; big.font = .boldSystemFont(ofSize: 14); big.bezelColor = .systemGreen
         let fresh = NSButton(title: "New run", target: self, action: #selector(newRun))
         for c in [heroPop, diffPop, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
         for f in [team, note] { f.controlSize = .small; f.font = .systemFont(ofSize: 11) }
@@ -358,7 +371,7 @@ final class App: NSObject, NSApplicationDelegate {
         output.drawsBackground = false
         output.font = .systemFont(ofSize: 12)
         output.textColor = .white
-        output.string = "In game, press ⌥Space (or the green button). It reads your screen and tells you what to do.\nHero, team and difficulty are read from the screen; set them only to override."
+        output.string = "In game, press ⌥Space (or Advise me). It reads your screen and tells you what to do.\nHero, team and difficulty are read from the screen; set them only to override."
         status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
 
         let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
@@ -489,6 +502,25 @@ final class App: NSObject, NSApplicationDelegate {
     /// Last answered ask, kept for the 1-5 rating.
     var last: (ctx: String, answer: String, img: Data)?
     var lastAsk = Date.distantPast
+    var heroManual = false, teamManual = false, diffManual = false   // user-set fields win over screen reads
+
+    @objc func heroPicked() { heroManual = heroPop.indexOfSelectedItem != 0; heroChanged() }
+    @objc func diffPicked() { diffManual = diffPop.indexOfSelectedItem != 0; save() }
+    @objc func teamEdited() { teamManual = !team.stringValue.isEmpty; save() }
+
+    /// Fill non-manual fields from what Claude read off the screen.
+    func applySeen(_ seen: (hero: String, team: String, diff: String)) {
+        let h = seen.hero.lowercased()
+        if !heroManual, h.count > 1, let m = heroList.first(where: { $0.name.lowercased() == h })
+            ?? heroList.first(where: { h.contains($0.name.lowercased()) || $0.name.lowercased().contains(h) }) {
+            heroPop.selectItem(withTitle: m.name)
+        }
+        if !teamManual, seen.team.count > 1, seen.team != "?" { team.stringValue = seen.team }
+        if !diffManual, let n = seen.diff.first(where: \.isNumber), let m = difficulties.first(where: { $0.hasPrefix(String(n)) }) {
+            diffPop.selectItem(withTitle: m)
+        }
+        save()
+    }
 
     func ask(_ mode: Mode) {
         guard !busy else { return }
@@ -496,7 +528,10 @@ final class App: NSObject, NSApplicationDelegate {
         if history.count >= maxHistory || Date().timeIntervalSince(lastAsk) > 1800 { history = [] }   // ponytail: 30 min idle = new run
         lastAsk = Date()
         let ctx = """
-        Hero: \(hero?.name ?? "read from screenshot (bottom portrait)"). Teammates: \(team.stringValue.isEmpty ? "read from the portraits in the top bar" : team.stringValue). Difficulty: \(difficulties.contains(diffPop.titleOfSelectedItem ?? "") ? diffPop.titleOfSelectedItem! : "read from screenshot (top-left)").
+        Hero: \(heroManual ? "\(hero!.name) (set by me)" : "read from screenshot, bottom portrait" + (hero.map { " (last read: \($0.name))" } ?? "")).
+        Teammates: \(teamManual ? "\(team.stringValue) (set by me)" : "read from the top-bar portraits" + (team.stringValue.isEmpty ? "" : " (last read: \(team.stringValue))")).
+        Difficulty: \(diffManual ? "\(diffPop.titleOfSelectedItem!) (set by me)" : "read from screenshot, top-left" + (diffPop.indexOfSelectedItem > 0 ? " (last read: \(diffPop.titleOfSelectedItem!))" : "")).
+        Start your reply with one line exactly: SEEN: <my hero> | <teammate heroes, comma-separated> | <difficulty number and name>. Then the answer.
         \(note.stringValue.isEmpty ? "" : "Note: \(note.stringValue)\n")\(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")
         Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
         \(mode.ask) If the screen shows no decision, give the one most useful tip right now.
@@ -568,7 +603,7 @@ final class App: NSObject, NSApplicationDelegate {
                 }
                 for try await line in bytes.lines {
                     let t = try acc.feed(line)
-                    if !t.isEmpty { await MainActor.run { App.shared.output.string += t } }
+                    if !t.isEmpty { let full = acc.text; await MainActor.run { App.shared.output.string = visible(full) } }
                 }
                 if acc.stop == "refusal" { err = "Claude declined this one. Try again or add a note." }
                 else if remember { await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": acc.blocks]] } }
@@ -581,7 +616,10 @@ final class App: NSObject, NSApplicationDelegate {
                 let a = App.shared!
                 a.panel.alphaValue = 0.88
                 a.status.stringValue = stats + " · run \(a.history.count / 2)/\(maxHistory / 2)"
-                if let err { a.output.string = err } else { a.say(acc.text); done(acc.text) }
+                if let err { a.output.string = err } else {
+                    if let seen = parseSeen(acc.text) { a.applySeen(seen) }
+                    a.output.string = visible(acc.text); a.say(visible(acc.text)); done(visible(acc.text))
+                }
                 a.busy = false
                 if a.autoHide { a.hideTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { _ in a.panel.orderOut(nil) } }
             }
@@ -635,6 +673,10 @@ if CommandLine.arguments.contains("--selftest") {
         precondition(heroFor(gsi: g, in: hs)?.slug == want, "gsi hero map: \(g)")
     }
     precondition(heroFor(gsi: "npc_dota_hero_pudge", in: hs) == nil)
+    let seen = parseSeen("SEEN: Axe | Legion Commander, Muerta, Sniper | 1 Clown\nBUY: Point Booster")
+    precondition(seen?.hero == "Axe" && seen?.team == "Legion Commander, Muerta, Sniper" && seen?.diff == "1 Clown")
+    precondition(visible("SEEN: Axe | a | 1 Clown\nBUY: x") == "BUY: x" && visible("SEE") == "" && visible("SEEN: Axe | a") == ""
+                 && visible("BUY: x") == "BUY: x" && parseSeen("BUY: x") == nil)
     precondition(GSI.isMidway(["map": ["name": "start", "customgamename": "/Steam/steamapps/common/dota 2 beta/game/dota_addons/dark_carnival"]]))
     precondition(!GSI.isMidway(["map": ["name": "dota", "customgamename": ""]]) && !GSI.isMidway([:]))
 
