@@ -33,6 +33,10 @@ func heroFor(gsi: String, in list: [Hero]) -> Hero? {
     return list.first { $0.slug == slug }
 }
 
+func log(_ s: String) {
+    appendFile(ratingsDir.deletingLastPathComponent().appendingPathComponent("overlay.log"), "\(ISO8601DateFormatter().string(from: Date())) \(s)\n")
+}
+
 func read(_ rel: String) -> String { (try? String(contentsOf: skillDir.appendingPathComponent(rel), encoding: .utf8)) ?? "" }
 
 /// SKILL.md + every reference file (not per-hero files): ~95k tokens, cached for 1h.
@@ -277,7 +281,7 @@ struct StreamAcc {
 final class App: NSObject, NSApplicationDelegate {
     static var shared: App!
     var panel: NSPanel!
-    let output = NSTextView()
+    var output: NSTextView!
     let status = NSTextField(labelWithString: "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll")
     let heroPop = NSPopUpButton()
     let diffPop = NSPopUpButton()
@@ -341,13 +345,14 @@ final class App: NSObject, NSApplicationDelegate {
         for c in [heroPop, diffPop, ask, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
         for f in [team, note] { f.controlSize = .small; f.font = .systemFont(ofSize: 11) }
 
+        let scroll = NSTextView.scrollableTextView()   // sized text view; a bare NSTextView() has zero width
+        scroll.drawsBackground = false
+        output = scroll.documentView as? NSTextView
         output.isEditable = false
         output.drawsBackground = false
         output.font = .systemFont(ofSize: 12)
         output.textColor = .white
         output.string = "Set hero, teammates and difficulty once per run (New run resets memory).\n⌥Space at a shop / Crumpy / NPC screen."
-        let scroll = NSScrollView(); scroll.documentView = output; scroll.hasVerticalScroller = true; scroll.drawsBackground = false
-        output.autoresizingMask = [.width]
         status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
 
         let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
@@ -453,6 +458,7 @@ final class App: NSObject, NSApplicationDelegate {
     /// max_tokens 0 request: writes the 1h system cache so the first real ask is fast.
     func warm() {
         guard let key = keychainGet() else { return }
+        let model = self.model
         let body = buildBody(model: model, hero: hero, messages: [["role": "user", "content": "ready"]], stream: false, maxTokens: 0)
         status.stringValue = "warming cache…"
         Task.detached {
@@ -461,6 +467,7 @@ final class App: NSObject, NSApplicationDelegate {
                 let (data, resp) = try await URLSession.shared.data(for: request(key: key, body: body))
                 if let h = resp as? HTTPURLResponse, h.statusCode != 200 { msg = "⚠️ " + apiError(h.statusCode, data).localizedDescription }
             } catch { msg = "⚠️ \(error.localizedDescription)" }
+            log("warm \(model): \(msg)")
             await MainActor.run { if !App.shared.busy { App.shared.status.stringValue = msg } }
         }
     }
@@ -561,6 +568,7 @@ final class App: NSObject, NSApplicationDelegate {
             let u = acc.usage
             let stats = String(format: "%.1fs", Date().timeIntervalSince(started))
                 + " · in \(u["input_tokens"] ?? 0) cached \(u["cache_read_input_tokens"] ?? 0) out \(u["output_tokens"] ?? 0)"
+            log("ask \(model): " + (err ?? "ok stop=\(acc.stop ?? "?") chars=\(acc.text.count)") + " · " + stats)
             await MainActor.run {
                 let a = App.shared!
                 a.panel.alphaValue = 0.88
