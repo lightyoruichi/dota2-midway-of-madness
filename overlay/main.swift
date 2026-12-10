@@ -226,16 +226,17 @@ func screenshot() throws -> Data {
 
 // MARK: - Claude API (raw HTTPS: no official Swift SDK)
 
-func buildBody(model: String, hero: Hero?, messages: [[String: Any]], stream: Bool, maxTokens: Int) -> [String: Any] {
+func buildBody(model: String, messages: [[String: Any]], stream: Bool, maxTokens: Int) -> [String: Any] {
     var b: [String: Any] = [
         "model": model,
         "max_tokens": maxTokens,
         "output_config": ["effort": "low"],   // thinking stays adaptive (can't be disabled); low effort = fast
+        // safety net: a thinking block whose prefix no longer matches is dropped instead of a 400
+        "thinking": ["type": "adaptive", "block_binding": ["prefix_mismatch_behavior": "drop_block"]],
         "fallbacks": "default",
         "system": [
             ["type": "text", "text": "You are the dota2-midway build advisor. The user is mid-game: be terse, no preamble. This conversation is one run; remember earlier buys and picks. Skill files follow.\n\n" + coreSystem(),
              "cache_control": ["type": "ephemeral", "ttl": "1h"]],
-            ["type": "text", "text": heroBlock(hero), "cache_control": ["type": "ephemeral", "ttl": "1h"]],
         ],
         "messages": messages,
     ]
@@ -248,7 +249,7 @@ func request(key: String, body: [String: Any]) throws -> URLRequest {
     req.httpMethod = "POST"
     req.setValue(key, forHTTPHeaderField: "x-api-key")
     req.setValue("2026-10-21", forHTTPHeaderField: "anthropic-version")
-    req.setValue("server-side-fallback-2026-07-01", forHTTPHeaderField: "anthropic-beta")
+    req.setValue("server-side-fallback-2026-07-01,thinking-binding-controls-2026-08-01", forHTTPHeaderField: "anthropic-beta")
     req.setValue("application/json", forHTTPHeaderField: "content-type")
     req.httpBody = try JSONSerialization.data(withJSONObject: body)
     return req
@@ -446,8 +447,8 @@ final class App: NSObject, NSApplicationDelegate {
         d.set(diffPop.titleOfSelectedItem, forKey: "difficulty")
         d.set(team.stringValue, forKey: "team")
     }
-    @objc func heroChanged() { save(); newRun(); warm() }   // hero block is part of the cached prefix
-    @objc func newRun() { history = []; output.string = "New run. Memory cleared."; status.stringValue = "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll" }
+    @objc func heroChanged() { save() }   // hero file is appended to the conversation on the next ask
+    @objc func newRun() { history = []; sentHero = nil; output.string = "New run. Memory cleared."; status.stringValue = "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll" }
     @objc func toggle() { panel.isVisible ? panel.orderOut(nil) : show() }
     @objc func askFull() { ask(.full) }
     @objc func installGSI() { status.stringValue = GSI.installConfig() + " · restart Dota" }
@@ -478,7 +479,7 @@ final class App: NSObject, NSApplicationDelegate {
     func warm() {
         guard let key = keychainGet() else { return }
         let model = self.model
-        let body = buildBody(model: model, hero: hero, messages: [["role": "user", "content": "ready"]], stream: false, maxTokens: 0)
+        let body = buildBody(model: model, messages: [["role": "user", "content": "ready"]], stream: false, maxTokens: 0)
         status.stringValue = "warming cache…"
         Task.detached {
             var msg = "ready · ⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll"
@@ -502,6 +503,7 @@ final class App: NSObject, NSApplicationDelegate {
     /// Last answered ask, kept for the 1-5 rating.
     var last: (ctx: String, answer: String, img: Data)?
     var lastAsk = Date.distantPast
+    var sentHero: String?   // hero file already in this run's conversation
     var heroManual = false, teamManual = false, diffManual = false   // user-set fields win over screen reads
 
     @objc func heroPicked() { heroManual = heroPop.indexOfSelectedItem != 0; heroChanged() }
@@ -525,9 +527,11 @@ final class App: NSObject, NSApplicationDelegate {
     func ask(_ mode: Mode) {
         guard !busy else { return }
         save()
-        if history.count >= maxHistory || Date().timeIntervalSince(lastAsk) > 1800 { history = [] }   // ponytail: 30 min idle = new run
+        if history.count >= maxHistory || Date().timeIntervalSince(lastAsk) > 1800 { history = []; sentHero = nil }   // ponytail: 30 min idle = new run
         lastAsk = Date()
-        let ctx = """
+        let heroNow = hero
+        let heroFile = heroNow.flatMap { $0.name == sentHero ? nil : heroBlock($0) + "\n\n" } ?? ""
+        let ctx = heroFile + """
         Hero: \(heroManual ? "\(hero!.name) (set by me)" : "read from screenshot, bottom portrait" + (hero.map { " (last read: \($0.name))" } ?? "")).
         Teammates: \(teamManual ? "\(team.stringValue) (set by me)" : "read from the top-bar portraits" + (team.stringValue.isEmpty ? "" : " (last read: \(team.stringValue))")).
         Difficulty: \(diffManual ? "\(diffPop.titleOfSelectedItem!) (set by me)" : "read from screenshot, top-left" + (diffPop.indexOfSelectedItem > 0 ? " (last read: \(diffPop.titleOfSelectedItem!))" : "")).
@@ -544,7 +548,10 @@ final class App: NSObject, NSApplicationDelegate {
             return ["role": "user", "content": [
                 ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": shot.base64EncodedString()]],
                 ["type": "text", "text": ctx]]]
-        }, done: { answer in self.last = (ctx, answer, shot); self.rateRow.isHidden = false })
+        }, done: { answer in
+            if !heroFile.isEmpty { self.sentHero = heroNow?.name }
+            self.last = (ctx, answer, shot); self.rateRow.isHidden = false
+        })
     }
 
     @objc func review() {
@@ -595,7 +602,7 @@ final class App: NSObject, NSApplicationDelegate {
                     a.output.string = ""; a.status.stringValue = "🤔 thinking…"
                     return a.history + [user]
                 }
-                let body = buildBody(model: model, hero: hero, messages: msgs, stream: true, maxTokens: 4000)
+                let body = buildBody(model: model, messages: msgs, stream: true, maxTokens: 4000)
                 let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: body))
                 if let h = resp as? HTTPURLResponse, h.statusCode != 200 {
                     var data = Data(); for try await b in bytes { data.append(b) }
@@ -680,10 +687,36 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(GSI.isMidway(["map": ["name": "start", "customgamename": "/Steam/steamapps/common/dota 2 beta/game/dota_addons/dark_carnival"]]))
     precondition(!GSI.isMidway(["map": ["name": "dota", "customgamename": ""]]) && !GSI.isMidway([:]))
 
-    let body = buildBody(model: "claude-opus-5-5", hero: hs[0], messages: [], stream: true, maxTokens: 1)
+    let body = buildBody(model: "claude-opus-5-5", messages: [], stream: true, maxTokens: 1)
     precondition(JSONSerialization.isValidJSONObject(body))
+    precondition((body["system"] as! [[String: Any]]).count == 1, "system must stay fixed per run (no hero block)")
     print("ok heroes=\(hs.count) core=\(core.count) chars · stream parser ok · gsi: \(s)")
     exit(0)
+}
+
+/// Real 2-turn API check on the app's own path (stream + history replay + hero switch). Key stays in-process.
+if CommandLine.arguments.contains("--apitest") {
+    guard let key = keychainGet() else { print("no key"); exit(1) }
+    let hs = heroes()
+    func turn(_ msgs: [[String: Any]]) async throws -> StreamAcc {
+        var acc = StreamAcc()
+        let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: buildBody(model: "claude-opus-5-5", messages: msgs, stream: true, maxTokens: 300)))
+        if let h = resp as? HTTPURLResponse, h.statusCode != 200 { var d = Data(); for try await b in bytes { d.append(b) }; throw apiError(h.statusCode, d) }
+        for try await line in bytes.lines { _ = try acc.feed(line) }
+        return acc
+    }
+    Task {
+        do {
+            let u1: [String: Any] = ["role": "user", "content": "Test 1: hero unknown. Start with: SEEN: ? | ? | ?  then reply ok1."]
+            let a1 = try await turn([u1])
+            print("turn1 stop=\(a1.stop ?? "?") blocks=\(a1.blocks.compactMap { $0["type"] as? String }) text=\(visible(a1.text).prefix(60))")
+            let u2: [String: Any] = ["role": "user", "content": heroBlock(hs.first { $0.name == "Axe" }) + "\n\nTest 2: hero is now Axe. One line: Axe's #1 item."]
+            let a2 = try await turn([u1, ["role": "assistant", "content": a1.blocks], u2])
+            print("turn2 stop=\(a2.stop ?? "?") cached=\(a2.usage["cache_read_input_tokens"] ?? 0) text=\(a2.text.prefix(120))")
+            exit(0)
+        } catch { print("FAIL \(error.localizedDescription)"); exit(1) }
+    }
+    dispatchMain()
 }
 
 let app = NSApplication.shared
