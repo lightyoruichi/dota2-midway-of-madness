@@ -3,3 +3,5 @@ data/pages/
 data/builds/
 __pycache__/
 .DS_Store
+data/game/
+data/baseline/

@@ -27,6 +27,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 | Bug / "is this working?" / crash | `known-bugs.md` |
 | Bosses | `bosses.md` |
 | Cogs, unlocks, difficulty rules | `mode-guide.md`, `strange-exchange.md` |
+| **Dawnbreaker, Bex & Bogg**, anything changed Dec 10, current souvenir/augment values, new antiques, Cogliacci true form | `game-update.md` |
 
 5. **Answer shape** (only the lines that apply):
 ```
@@ -40,25 +41,28 @@ SKIP: <trap> — <why>
 Full plan on request: core souvenirs → item/antique order → augment priority (early/mid/late) → Strange Exchange path → team role → 1–2 boss notes.
 
 ## Evidence order
-1. In-game tooltip the user shows (data may be stale)
-2. `winning-builds.md` (216 replay-verified wins, 132 at D3; wins only, so pick rate also reflects offer rate)
-3. `run-flow.md` game-data values [DM]
-4. Grades/guides (`souvenir-ratings.md`, `team-synergy.md`, hero file site guide)
-5. Community notes (`community-notes.md`), single-source claims marked
-6. Own analysis: say so.
+1. In-game tooltip the user shows
+2. `game-update.md`: game files after the Dec 10 patch (client 7022). Overrides every value below it.
+3. `winning-builds.md` (216 replay-verified wins, 132 at D3; wins only, so pick rate also reflects offer rate). **All pre-Dec 10.** If a pick's souvenir/augment was nerfed in `game-update.md`, discount its win rate.
+4. `run-flow.md` game-data values [DM]
+5. Grades/guides (`souvenir-ratings.md`, `team-synergy.md`, hero file site guide)
+6. Community notes (`community-notes.md`), single-source claims marked
+7. Own analysis: say so.
 - What the user sees beats the data: an offer outside the hero's pool or a vendor at an unexpected round is real (NPC rewards, Limited Offers); answer for it, mention the mismatch in one line at most.
 - Hero-file site guide vs `winning-builds.md` disagree: go with winning-builds, note the alternative in one line.
 `run-flow.md` overrides `mode-guide.md` on conflicts (e.g. Smitty retargets augments, Crumpy sells souvenir augments; rarities are Common/Uncommon/Rare/Legendary, Ancient+ only via upgrade).
 
 ## Core numbers (no lookup needed)
 - 15 rounds: R1-3 rooms, R4 boss, R5 Sideshow, R6-8, R9 boss, R10 Sideshow, R11-12, R13 holdout 120s, R14 Cogliacci, R15 Encore. No shrine/shop R14→R15.
-- Shop: 3 slots + 20%-off Limited Offer. Reroll 75 +15n +5n² (75/95/125/165/215), resets each round. Owning a component makes its upgrades more likely.
+- Shop: 3 slots + 20%-off Limited Offer. Reroll base 75, +75 after each boss (75 → 150 after R4 → 225 after R9; Dec 10), escalates +15n +5n² within a round (pre-patch formula), resets each round. Owning a component makes its upgrades more likely.
 - Sockets per item = base component count (Prince's Knife 8; Treads of Ermacor/Trickster Cloak/Bloodthorn 7; Scepter/Octarine/Ballista 4). Augments only move with Extractor (500). Upgrader 1,500 (high value), Duplicator 3,125.
 - Lives: 2 respawns (3 lives total), max 4. Extra life 500/600/700/800 gold (D1–4+); auto-bought from gold if you die with none. Keep that banked from R11 on. Can't pay = Automaton Curse.
 - Joker+: no cooldown refresh between rooms (boss rounds still refresh since Dec 7 patch); shrines don't full-heal.
 - Jester+: Eldritch augments; take only if the penalty doesn't hit what the hero uses.
 - Augment Amplifier goes on your most-socketed item; Adjacent Amplifier between your two best augments.
 - NPC rewards: Fortuna's gold is the best pick; never pass an Augment Upgrader; skip Asmodeal's trade, Kino, Splashy. R13 Midway Massacre pays ~5,000 into the last shop: save rerolls for it, spend everything before R14.
+- **Dec 10 patch**: ability augments buffed (flat-damage augments 90-225 → 100-250), souvenir augments nerfed; duration-extending and infinite-scaling souvenirs now capped per stage/use. Value ability augments over souvenir augments. Bosses' magic resist scales with difficulty: physical/armor-shred boss killers gain value at D4+. Shifty returns items in 2 rounds. Dota+ hero XP per stage.
+- Difficulties: Harlequin (4) and Puppet King (5) added; beating Puppet King unlocks Insanity (endless, +1 each Cogliacci win; party uses the lowest member's level). Cogliacci true form (transformation) from Harlequin: 150k HP, 65 armor, status resist 20-70% by difficulty. Unicycle now physical; Spotlight does 2x to illusions/summons; Wheel kills summons outright; he no longer randomly moves to mid or wheels from the bottom.
 - Cogliacci: coffins from ~70% HP, wheels from ~40%. Hooks come from the side opposite the spotlight; hide in the side nooks for wheels; Blink Dagger is standard. Break the rescue box together.
 
 ## Rules of thumb
@@ -82,4 +86,4 @@ Winning-team shape (216 wins): 79% had a frontline (63% exactly one); 67% had su
 - Legion Commander + Sniper show up in most winning comps.
 
 ## Data
-midwaymadness.org feeds + run reports, midwaywiki datamine, dotacounterpick stats. Patch 7.42a, Dec 2026. Refresh everything: `scripts/fetch.sh` in ~/Dev/projects/dota2-midway-of-madness (research files run-flow/souvenir-ratings/team-synergy are hand-written; re-research after big patches).
+midwaymadness.org feeds + run reports, midwaywiki datamine, dotacounterpick stats (all pre-Dec 10), plus `game-update.md` from the installed game files (Dec 10). Patch 7.42a. Refresh: `scripts/fetch.sh`, then `python3 scripts/gamediff.py --copy` (needs Dota 2 installed) in ~/Dev/projects/dota2-midway-of-madness (research files run-flow/souvenir-ratings/team-synergy are hand-written; re-research after big patches).

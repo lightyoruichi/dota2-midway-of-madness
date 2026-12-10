@@ -1,0 +1,399 @@
+# Game update — client 7022 (Dec 09 2026) vs pre-update datamine
+
+Generated from the installed game files. Where this disagrees with other references, THIS is newer.
+
+## Valve patch notes (in-game Recent Changes)
+### December 10th, 2026
+- Added Harlequin and The Puppet King difficulties
+- Added Insanity mode, an infinite scaling difficulty after finishing The Puppet King
+- Added new unlockable heroes: Arc Warden,Bex & Bogg, Dawnbreaker, Dazzle, Invoker, Keeper of the Light, Mars, Oracle, Spirit Breaker, Ursa, and Windranger
+- Added several new stage layouts and enemies
+- Now grants Dota+ Hero XP: 5 per stage completed, and an additional 50 for winning
+- Unearthed additional antique items
+- Numerous souvenir and augment power adjustments; generally basic ability augments have been increased in power, and souvenir augments have been decreased in power
+- Souvenirs that extend duration or have infinitely scaling mechanics now have caps per stage/use
+- Numerous enemy balance adjustments
+- Bosses now have stronger magic resistance scaling with difficulty
+- Some Hero-specific souvenir behaviors have been revised or improved
+- Roshan now gains flying movement and uncapped movement speed after chasing heroes for too long
+- Re-roll base cost changed from flat 75 to 75 + 75 after each boss.
+- The final boss will never randomly choose to move to the middle of the arena
+- The final boss's unicycle attack now deals physical damage instead of pure
+- The final boss has smoother escalation on its attacks per cast
+- The final boss's 'Spotlight' attack now deals 2x damage to illusions and summoned units
+- The final boss will now always finish his current attack when a phase change is triggered before changing action.
+- The final boss's 'Wheel' attack will now destroy non-Hero player controlled units without stopping
+- The final boss will never use its 'Wheel' attack from the bottom of the arena
+- Shifty now comes back with your item in 2 rounds rather than 3. He also was given a stern warning about running away with your items and never coming back.
+
+## Roster
+31 heroes. New: dawnbreaker, bex.
+
+## New hero: dawnbreaker
+Midway ability changes (vs normal Dota):
+- **Starbreaker** (dawnbreaker_fire_wreath): Dawnbreaker whirls her hammer around 3 times, damaging enemies with her attack plus bonus damage. On the final strike, she smashes her hammer down, stunning and damaging enemies in front of her.
+  - Values: AbilityManaCost 110
+- **Celestial Hammer** (dawnbreaker_celestial_hammer): Dawnbreaker hurls her weapon at a target, damaging enemies struck along the way. The hammer pauses for %pause_duration% seconds at the destination before flying back to her, leaving a trail of fire that slows enemies. Dawnbreaker can recall the hammer at any time, pulling her towards it so they meet in the middle.
+  - Values: AbilityCooldown 18 16 14 12; AbilityManaCost 100 110 120 130
+- **Solar Guardian** (dawnbreaker_solar_guardian): CHANNELED - Dawnbreaker creates a pulsing effect at a location within %max_offset_distance% units of an allied hero anywhere on the map and creates daylight for %daytime_duration%s. Each pulse damages enemies and heals allies. After a short duration, she flies to the target location and deals additional damage and stuns enemies upon landing. Once channeled, Dawnbreaker cannot stop the ability.
+  - Values: AbilityManaCost 150 200 250; AbilityCooldown 60 50 40; scepter_aura_duration.special_bonus_scepter 3
+Skill augments:
+- dawnbreaker_fire_wreath_damage: dawnbreaker_fire_wreath.swipe_damage 40 60 80 100; dawnbreaker_fire_wreath.smash_damage 40 60 80 100
+- dawnbreaker_fire_wreath_radius_stun: dawnbreaker_fire_wreath.swipe_radius 40 60 80 100; dawnbreaker_fire_wreath.smash_radius 40 60 80 100; dawnbreaker_fire_wreath.smash_stun_duration 0.2 0.3 0.4 0.5
+- dawnbreaker_fire_wreath_AbilityCooldown_AbilityManaCost: dawnbreaker_fire_wreath.AbilityCooldown 8 12 16 20; dawnbreaker_fire_wreath.AbilityManaCost 4 6 8 10
+- dawnbreaker_fire_wreath_level: dawnbreaker_fire_wreath.additional_levels 0 0 1 2
+- dawnbreaker_celestial_hammer_damage: dawnbreaker_celestial_hammer.hammer_damage 50 75 100 125; dawnbreaker_celestial_hammer.burn_damage 16 24 32 40; dawnbreaker_celestial_hammer.flare_debuff_duration 0.5 0.75 1 1.25
+- dawnbreaker_celestial_hammer_range_radius: dawnbreaker_celestial_hammer.range 150 225 300 375; dawnbreaker_celestial_hammer.flare_radius 40 60 80 100
+- dawnbreaker_celestial_hammer_AbilityCooldown_AbilityManaCost: dawnbreaker_celestial_hammer.AbilityCooldown 8 12 16 20; dawnbreaker_celestial_hammer.AbilityManaCost 4 6 8 10
+- dawnbreaker_celestial_hammer_level: dawnbreaker_celestial_hammer.additional_levels 0 0 1 2
+- dawnbreaker_luminosity_heal: dawnbreaker_luminosity_dc.heal_pct 4 8 12 16; dawnbreaker_luminosity_dc.heal_pct_from_units 2 4 6 8; dawnbreaker_luminosity_dc.heal_radius 100 150 200 250
+- dawnbreaker_luminosity_bonus_damage: dawnbreaker_luminosity_dc.bonus_damage 20 30 40 50
+- dawnbreaker_luminosity_level: dawnbreaker_luminosity_dc.additional_levels 0 0 1 2
+- dawnbreaker_break_of_dawn_damage: dawnbreaker_break_of_dawn_dc.dmg_pct_per_stack 0.1 0.2 0.3 0.4
+- dawnbreaker_solar_guardian_pulse: dawnbreaker_solar_guardian.base_heal 45 50 65 80; dawnbreaker_solar_guardian.base_damage 30 40 50 60
+- dawnbreaker_solar_guardian_radius_landing: dawnbreaker_solar_guardian.radius 50 75 100 125; dawnbreaker_solar_guardian.land_stun_duration 0.2 0.3 0.4 0.5; dawnbreaker_solar_guardian.land_damage 40 60 80 100
+- dawnbreaker_solar_guardian_AbilityCooldown_AbilityManaCost: dawnbreaker_solar_guardian.AbilityCooldown 8 12 16 20; dawnbreaker_solar_guardian.AbilityManaCost 4 6 8 10
+- dawnbreaker_solar_guardian_level: dawnbreaker_solar_guardian.additional_levels 0 0 0 1
+- dawnbreaker_solar_guardian_scepter_aura_duration: dawnbreaker_solar_guardian.scepter_aura_duration 1 1.5 2 2.5
+
+## New hero: bex
+Midway ability changes (vs normal Dota):
+- **Cosmic Horrors** (bex_cosmic_horrors): Bogg Shuggoth expels a glob at the targeted area. The glob roots, deals damage, applies Madness, and spawns an uncontrollable Cosmic Horror for each affected enemy. Cosmic Horror attacks deal magic damage and apply Madness. They have %horror_resistance_share_percent%% of Bex's armor and magic resistance.
+  - Values: AbilityManaCost 90 110 130 150
+- **Eldritch Grasp** (bex_eldritch_grasp): Bex manifests tentacles around an allied unit or building, grabbing all nearby enemies. The tentacles reveal and slow enemies while dealing damage and applying Madness over time. Tentacles can be snapped by moving more than %latch_range% units away. After a delay, the tentacles pull grabbed units to the ally, dealing damage and applying Madness on impact.  Can also target enemies, grabbing other enemies around them.
+  - Values: AbilityManaCost 80 90 100 110
+- **Shriek of Shuggoth** (bex_shriek): CHANNELED - Bogg Shuggoth screams in a cone, dealing damage and applying Madness. While channeling, Bex is disarmed but can turn slowly. During The Howling Mass this ability becomes No Target and Bex & Bogg shriek in an area around them.
+  - Values: AbilityManaCost 100 110 120 130
+- **The Howling Mass** (bex_howling_mass): Bex & Bogg Shuggoth merge into a rolling horror, gaining an all-damage barrier, free pathing, and %slow_resistance%% slow resistance. They chew on nearby enemies, dealing damage and applying Madness over time. Bex's abilities can be cast during The Howling Mass, and additionally The Howling Mass can activate Engorge to consume nearby enemies.
+  - Values: AbilityManaCost 200 275 350; AbilityCooldown 75 65 55; horror_release_threshold 275
+- **Engorge** (bex_engorge): Bex & Bogg engorge themselves by consuming all nearby enemy units. Enemies are disabled and invulnerable. After being partially digested, swallowed units are disgorged in a cone in the direction The Howling Mass is moving. Ejection inflicts damage and Madness.
+  - Values: AbilityCooldown 35; AbilityManaCost 100
+- **Mouth of Madness** (bex_madness): Bex and Bogg Shuggoth's attacks and abilities apply Madness to enemy heroes. Heroes that reach %max_madness% Madness are driven Mad. Mad heroes gain attack range, attack speed, and movement speed, and automatically attack the nearest allied hero, or themselves if no ally is nearby. Forced attacks deal %attack_damage_pct%% damage plus bonus magic damage, and also apply Madness.  Enemies that cannot be disabled take a burst of 100 magic damage when driven Mad.
+  - Values: absolute_no_cc_damage 100
+- **Tendril from Beyond** (bex_tendril): Bex calls upon the powers of the Dark Old Ones to summon a massive uncontrollable tentacle. The tentacle slams down in a line, dealing damage, applying Madness, and briefly slowing enemies.
+  - Values: attack_rate_tooltip.affix_percent_reduction 1
+Skill augments:
+- bex_cosmic_horrors_impact: bex_cosmic_horrors.impact_damage 80 120 160 200; bex_cosmic_horrors.impact_radius 50 75 100 125; bex_cosmic_horrors.root_duration 0.6 0.8 1.0 1.2
+- bex_cosmic_horrors_horror_stats: bex_cosmic_horrors.horror_health 80 120 160 200; bex_cosmic_horrors.horror_damage_tooltip 15 20 25 30; bex_cosmic_horrors.horror_damage_min 15 20 25 30; bex_cosmic_horrors.horror_damage_max 15 20 25 30; bex_cosmic_horrors.horror_speed 20 30 40 50
+- bex_cosmic_horrors_AbilityCooldown_AbilityManaCost: bex_cosmic_horrors.AbilityCooldown 8 12 16 20; bex_cosmic_horrors.AbilityManaCost 4 6 8 10
+- bex_cosmic_horrors_level: bex_cosmic_horrors.additional_levels 0 0 1 2
+- bex_eldritch_grasp_damage: bex_eldritch_grasp.damage_per_second 10 15 20 25; bex_eldritch_grasp.pull_damage 80 120 160 200
+- bex_eldritch_grasp_radius_slow_snap: bex_eldritch_grasp.tentacle_range 50 75 100 125; bex_eldritch_grasp.latch_range 50 75 100 125; bex_eldritch_grasp.slow_pct 8 12 16 20; bex_eldritch_grasp.pull_break_distance 50 175 100 125
+- bex_eldritch_grasp_AbilityCooldown_AbilityManaCost: bex_eldritch_grasp.AbilityCooldown 8 12 16 20; bex_eldritch_grasp.AbilityManaCost 4 6 8 10
+- bex_eldritch_grasp_level: bex_eldritch_grasp.additional_levels 0 0 1 2
+- bex_shriek_damage_instances: bex_shriek.damage 12 18 24 30; bex_shriek.projectile_count 4 5 6 7
+- bex_shriek_radius: bex_shriek.projectile_width_end 30 60 90 120; bex_shriek.radial_blast_radius 30 60 90 120
+- bex_shriek_AbilityCooldown_AbilityManaCost: bex_shriek.AbilityCooldown 8 12 16 20; bex_shriek.AbilityManaCost 4 6 8 10
+- bex_shriek_level: bex_shriek.additional_levels 0 0 1 2
+- bex_howling_mass_duration_barrier: bex_howling_mass.duration 1 1.5 2 2.5; bex_howling_mass.shield_base 300 400 500 600
+- bex_howling_mass_damage: bex_howling_mass.damage_per_second 35 50 65 80; bex_howling_mass.damage_radius 50 75 100 125; bex_engorge.engorge_damage 100 150 200 250
+- bex_howling_mass_AbilityCooldown_AbilityManaCost: bex_howling_mass.AbilityCooldown 8 12 16 20; bex_howling_mass.AbilityManaCost 4 6 8 10; bex_engorge.AbilityCooldown 8 12 16 20; bex_engorge.AbilityManaCost 4 6 8 10
+- bex_howling_mass_level: bex_howling_mass.additional_levels 0 0 0 1
+- bex_howling_mass_horror_release_threshold: bex_howling_mass.horror_release_threshold 8 12 16 20
+- bex_madness_damage: bex_madness.bonus_magic_damage 20 30 40 50; bex_madness.absolute_no_cc_damage 80 120 160 200
+- bex_tendril_damage_attack_rate: bex_tendril.damage 100 150 200 250; bex_tendril.attack_rate_tooltip 8 12 16 20
+- bex_tendril_attack_range_slow: bex_tendril.attack_range 75 125 175 200; bex_tendril.slow_duration 0.2 0.3 0.4 0.5
+
+## Souvenirs: 186 (was 178)
+### New
+- **Gleaming Hammer** (gleaming_hammer): Solar Guardian can be learned at level 1. Celestial Hammer stays on the ground for 10 seconds, or until Dawnbreaker recalls it with Converge. While grounded, it radiates a Solar Guardian aura with 50% of Solar Guardian's radius, pulsing for 40% of Solar Guardian's damage and healing.
+- **Sunward Armor** (sunward_armor): When attacked, or when taking more than 100 spell damage, Dawnbreaker has a 17% chance to counter with a Starbreaker swipe. Luminosity's charged attack becomes a Starbreaker smash.
+- **Pulsar Explosion** (pulsar_explosion): Solar Guardian can be learned at level 1 and gains +1 max level. When Dawnbreaker lands with Solar Guardian, 8 Celestial Hammers fire in all directions. Each hammer stays on the ground for 1 second, then returns to Dawnbreaker, leaving a burning trail. Landing also fills Break of Dawn to max stacks and holds them for 8 seconds.
+- **Solar Battery** (solar_battery): Luminosity can be cast for 75 mana with a 15s cooldown. For 5 seconds, Dawnbreaker gains 100 attack speed and every attack is a powered-up Luminosity attack.
+- **Bloated Bilesac** (bloated_bilesac): Cosmic Horrors explode when they die, dealing 100% of Cosmic Horrors' Impact Damage and Madness to all enemies within its Impact Radius. Enemies hit are slowed by 100% for 0.2s. Lesser horrors explode for 50% of the damage, Madness, and slow duration.
+- **Fertile Wraps** (fertile_wraps): Enemies that die while under the effects of Eldritch Grasp have a 50% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned.
+- **Curse Whistle** (curse_whistle): Allies hit by Shriek are healed for Shriek's damage and gain 40% physical and magical lifesteal for 3s. Bex has the lifesteal buff while Shriek is active.
+- **Engorger's Orb** (engorgers_orb): The Howling Mass can be learned at level 1 and gains +1 max level. While The Howling Mass is active, each enemy Bex kills within 600 units grants +1 AoE bonus for the rest of The Howling Mass and extends its duration by 1s for captains or 0.1s for other units. Bonus duration is capped at 200% of the base duration.
+### Removed
+### Value changes
+- **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- **Admiral's Cutlass**: str_damage_pct ∅ → 150
+- **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
+- **Olympian Gauntlets**: int_damage_pct 40 → 50
+- **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
+- **Conifer Caltrops**: acorn_bounce_pct 30 → 25; tree_distance 300 → 400
+- **Squirrel Scope**: max_spell_amp_per_round 3 → 5
+- **Miniature Igloo**: heal_pct 30 → 50
+- **Pyrebrand**: max_health_regen_pct ∅ → 1
+- **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- **Pocket Mirror**: incoming_damage_multiplier ∅ → 2
+- **Napalm Array**: attack_damage_pct 50 → 40
+- **Wingman's Badge**: max_rocket_fx_per_tick ∅ → 3; max_spawned_wingmen ∅ → 4; wingman_count 1 → 2
+- **Dragon Wings**: light_strike_array_pct ∅ → 50; strike_interval_distance ∅ → 250
+- **Kraw's Old Faithful**: image_damage_pct ∅ → 100; image_radius_pct ∅ → 25; image_raptor_factor_pct 25 → ∅
+- **Veilwalker's Shroud**: max_bonus_duration_pct ∅ → 200
+- **Medic Spring**: bonus_cast_range ∅ → 400
+- **Training Scope**: max_stacks_per_round ∅ → 5
+- **Bottomless Gullet**: max_model_scale_pct 200 → 150
+- **Moonlit Fletching**: damage_per_kill_pct 2 → 3
+- **Hypnotic Salts**: max_bonus_duration_pct ∅ → 200
+- **Raging Rotor**: mana_cost 50 → 60
+- **Bloody Banner**: max_bonus_duration_pct ∅ → 200
+- **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
+- **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
+- **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
+- **Flux Capacitor**: bonus_knockback_radius ∅ → 75
+- **Double Bubble**: bonus_attack_range ∅ → 40; bonus_damage ∅ → 40; melee_attack_range_pct ∅ → 25
+- **Blastfire Wraith**: spark_damage_pct ∅ → 100
+- **Attunement Core**: additional_duration 6 → 3
+- **Frenzied Whistle**: min_distance ∅ → 2000
+- **Sadron's Fourfold Splinter**: ice_wall_damage_pct ∅ → 50; ice_wall_slow_pct ∅ → 50; icicle_damage_pct 80 → 100
+- **Buluphont's Aureal Halo**: confusion_attack_range_bonus ∅ → 150; confusion_attack_range_min ∅ → 600; confusion_attack_speed ∅ → 100; confusion_damage_pct ∅ → 25; confusion_duration_pct ∅ → 150; confusion_fake_self_attack_lifetime ∅ → 0.8; confusion_force_attack_buffer ∅ → 200; confusion_movement_speed_pct ∅ → 35
+- **Gaster's Focusing Lens**: attack_damage_pct 75 → 100; sun_strike_burn_duration ∅ → 3; sun_strike_damage_pct ∅ → 20
+- **Sol Apex Mirror**: charge_cooldown ∅ → 0.1; charge_think_interval ∅ → 0.5; ice_wall_damage_pct 50 → ∅; ice_wall_duration 3 → ∅; ice_wall_slow_pct 50 → ∅; meteor_burn_duration ∅ → 3; meteor_burn_pct ∅ → 100; meteor_damage_pct ∅ → 75; sun_strike_bonus_radius ∅ → 200; sun_strike_charges ∅ → 2; sun_strike_delay ∅ → 0.5
+- **Wheel of Fortune**: crit_multiplier 350 → 400
+- **Fatespinner's Threads**: radius 600 → 700; reflect_damage_pct 200 → 300
+- **Flameweaver's Spark**: efficacy_pct 100 → 75
+- **Celestial Saddle**: move_speed_duration ∅ → 4; move_speed_pct ∅ → 20
+- **Sanctified Shroud**: barrier_pct ∅ → 75; duration_pct 200 → 150; evasion_pct 100 → ∅
+- **Wizard's Staff**: aura_radius 1200 → ∅; base_damage ∅ → 10; empower_duration ∅ → 6; empower_pct ∅ → 50; health_restoration_pct 15 → ∅; int_damage_pct ∅ → 15; radius ∅ → 250; tick_interval ∅ → 0.2
+- **Sunbreeze Twine**: creep_tree_amp_pct 25 → 10; damage_amp_per_hero 12 → 20
+- **Behemoth's Sinew**: creep_kills_per_damage 1 → ∅; damage_per_marked_kill 5 → 8; mark_duration 4 → 3; one_tooltip 1 → ∅
+- **Bladed Fletchettes**: ally_radius 400 → ∅; attack_damage_pct 60 → 70; global_aura ∅ → 1
+- **Scattering Prism**: attacks_per_second 9 10 11 → 10 11 12; whirlwind_duration_multiplier 0.5 → 0.75; whirlwind_pct_tooltip ∅ → 75
+- **Total Rebuke**: bonus_knockback_distance 0 → ∅; bonus_radius ∅ → 0
+- **Colosseum**: bonus_duration ∅ → 0
+
+## Augments: 830 in these files
+### New (excluding new heroes)
+- invoker_forge_spirit_spirit_count: invoker_forge_spirit.extra_spirit_count_quas 0 0 0 1; invoker_forge_spirit.extra_spirit_count_exort 0 0 0 1
+- spirit_breaker_greater_bash_debuff_immune_bonus_damage_pct: spirit_breaker_greater_bash_dc.debuff_immune_bonus_damage_pct 10 15 20 25
+- keeper_of_the_light_blinding_light_damage: keeper_of_the_light_blinding_light.damage 100 150 200 250
+- relic_resounding_gong_duration_attack_speed_damage: item_dark_carnival_relic_resounding_gong.confusion_duration_pct 0 0 25 50; item_dark_carnival_relic_resounding_gong.confusion_attack_speed 0 0 30 50; item_dark_carnival_relic_resounding_gong.confusion_damage_pct 0 0 10 15
+- relic_wizards_staff_empower_pct: item_dark_carnival_relic_wizards_staff.empower_pct 0 0 40 50
+- relic_wizards_staff_empower_duration: item_dark_carnival_relic_wizards_staff.empower_duration 0 0 2 3
+- relic_gleaming_hammer_solar_guardian_pct: item_dark_carnival_relic_gleaming_hammer.solar_guardian_pct 0 0 20 40
+- relic_pulsar_explosion_break_of_dawn_duration: item_dark_carnival_relic_pulsar_explosion.break_of_dawn_duration 0 0 4 6
+- relic_solar_battery_bonuses: item_dark_carnival_relic_solar_battery.duration 0 0 1 2; item_dark_carnival_relic_solar_battery.attack_speed 0 0 40 60
+- relic_sunward_armor_counter_chance: item_dark_carnival_relic_sunward_armor.counter_chance 4 8 12 16
+- relic_bloated_bilesac_impact_pct: item_dark_carnival_relic_bloated_bilesac.impact_pct 0 0 10 20; item_dark_carnival_relic_bloated_bilesac.slow_duration 0 0 0.1 0.2
+- relic_fertile_wraps_spawn_chance: item_dark_carnival_relic_fertile_wraps.spawn_chance 0 0 10 20
+- relic_curse_whistle_lifesteal_pct: item_dark_carnival_relic_curse_whistle.lifesteal_pct 0 0 5 10
+- relic_engorgers_orb_aoe_per_kill: item_dark_carnival_relic_engorgers_orb.aoe_per_kill 0 0 1 2
+### Value changes
+- hoodwink_acorn_shot_base_damage_pct: acorn_shot_damage 45 75 105 145 → 60 90 120 150
+- hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 100 150 200 250
+- hoodwink_scurry_duration: duration 2 2.5 3 3.5 → 1.5 2.0 2.5 3.0
+- hoodwink_decoy_sharpshooter_damage_pct_detonate_radius: sharpshooter_damage_pct 15 25 30 35 → 20 25 30 35
+- muerta_dead_shot_damage: damage 90 135 180 225 → 100 150 200 250
+- muerta_spectral_blast_damage_knockback_distance: damage 90 135 180 225 → 100 150 200 250
+- techies_sticky_bomb_damage: damage 90 135 180 225 → 100 150 200 250
+- techies_reactive_tazer_damage: damage 90 135 180 225 → 100 150 200 250
+- techies_suicide_damage: damage 120 180 240 300 → 175 250 325 400
+- legion_commander_press_the_attack_duration: duration 1.0 1.5 1.5 2.0 → 0 1.0 1.5 2
+- legion_commander_overwhelming_odds_dc_shard_barrier_per_unit_shard_barrier_per_captain: shard_barrier_per_captain 40 60 80 100 → 30 50 70 90; shard_barrier_per_unit 9 12 15 18 → 6 9 12 15
+- legion_commander_overwhelming_odds_dc_shield_duration: shield_duration 1 2 3 4 → 0 1 2 3
+- kez_talon_toss_damage: damage 90 135 180 225 → 100 150 200 250
+- largo_encore_buff_amplification: buff_amplification 6 9 12 15 → 4 7 10 13
+- largo_catchy_lick_damage: damage 90 135 180 225 → 100 150 200 250
+- largo_frogstomp_radius: radius 50 75 100 125 → 25 50 75 100
+- largo_frogstomp_total_ticks: total_ticks 1 2 3 4 → 0 1 2 3
+- largo_croak_of_genius_mana_cost_reduction: mana_cost_reduction 5 6 7 8 → 4 5 6 7
+- largo_croak_of_genius_damage_portion_pct: damage_portion_pct 5 6 7 8 → 4 5 6 7
+- largo_fight_song: burst_damage 12 18 24 30 → 12 20 28 36
+- largo_healing_song: heal_burst 15 20 25 30 → 12 20 28 36
+- largo_double_time: movespeed_bonus_burst 6 8 10 12 → 5 7 9 11
+- snapfire_scatterblast_damage: damage 90 135 180 225 → 100 150 200 250
+- snapfire_firesnap_cookie_impact_damage_target_heal: impact_damage 90 135 180 225 → 100 150 200 250
+- snapfire_lil_shredder_damage: damage 16 24 32 40 → 20 30 40 50
+- snapfire_mortimer_kisses_damage_per_impact_burn_damage: burn_damage 20 30 40 50 → 35 50 65 80
+- mirana_starfall_damage: damage 90 135 180 225 → 100 150 200 250
+- mirana_arrow_arrow_bonus_damage: arrow_bonus_damage 90 135 180 225 → 100 150 200 250
+- lina_dragon_slave_damage: dragon_slave_damage 60 90 120 150 → 100 150 200 250
+- lina_light_strike_array_damage: light_strike_array_damage 50 75 100 125 → 100 150 200 250
+- lina_flame_cloak_flame_cloak_duration: flame_cloak_duration 1 2 3 4 → 0 1 2 3
+- lina_flame_cloak_spell_amp_magic_resistance: spell_amp 6 8 10 12 → 3 5 7 9
+- crystal_maiden_crystal_nova_damage: nova_damage 90 135 185 225 → 100 150 200 250
+- crystal_maiden_brilliance_aura_mana_regen: base_mana_regen 0.5 0.75 1.0 1.25 → 1.0 1.25 1.5 1.75; mana_amount 50 75 100 125 → 100 150 200 250
+- sniper_shrapnel_damage: shrapnel_damage 16 24 32 40 → 20 35 50 65
+- sniper_assassinate_damage: damage 150 225 300 375 → 175 250 325 400
+- sniper_concussive_grenade_damage_knockback_distance: damage 50 100 150 200 → 100 150 200 250; knockback_distance 50 100 150 200 → 100 150 200 250
+- sniper_concussive_grenade_radius_slow_debuff_duration: debuff_duration 0.5 1.0 1.5 2.0 → 1.25 1.5 1.75 2.0; radius 25 50 75 100 → 50 75 100 125; slow 5 10 15 20 → 10 15 20 25
+- shredder_timber_chain_radius_damage: damage 60 90 120 150 → 80 120 160 200
+- shredder_chakram_damage: damage_per_second 50 60 70 80 → 40 60 80 100; pass_damage 80 100 120 140 → 80 120 160 200
+- shredder_flamethrower_damage_per_second_width_length: damage_per_second 40 50 60 70 → 24 36 48 60
+- gyrocopter_rocket_barrage_radius: radius 45 85 125 165 → 75 100 125 150
+- gyrocopter_rocket_barrage_rockets_per_second: rockets_per_second 3 4 5 6 → 4 5 6 7
+- gyrocopter_homing_missile_damage_amplification: damage_amp_duration 1 2 3 4 → 1.5 2 2.5 3
+- gyrocopter_homing_missile_damage: hit_damage 110 205 300 395 → 100 150 200 250
+- gyrocopter_call_down_total_strikes: damage 150 200 250 300 → 200 275 350 425
+- troll_warlord_whirling_axes_damage: axe_damage 90 135 180 225 → 100 150 200 250; damage 90 135 180 225 → 100 150 200 250
+- kunkka_torrent_torrent_damage: torrent_damage 90 135 180 225 → 100 150 200 250
+- kunkka_tidebringer_damage_bonus_cleave_damage: damage_bonus 35 55 75 95 → 40 70 100 130
+- kunkka_x_marks_the_spot_return_damage: return_damage 75 125 175 225 → 100 150 200 250
+- kunkka_ghostship_AbilityDamage: AbilityDamage 150 225 300 375 → 160 240 320 400
+- kunkka_ghostship_fleet_count: fleet_count 0 0 1 2 → 0 0 0 1
+- kunkka_ghostship_cannon_ball_damage_pct: cannon_ball_damage_pct 20 25 30 35 → 10 15 20 25; num_cannon_volleys 0 1 2 3 → 0 0 1 2
+- dark_seer_vacuum_dc_radius: radius 50 75 100 150 → 75 100 125 150
+- dark_seer_vacuum_dc_damage: damage 100 150 200 250 → 125 175 225 275
+- dark_seer_ion_shell_damage_per_second: damage_per_second 20 30 40 50 → 24 36 48 60
+- dark_seer_normal_punch_dc_max_damage: max_damage 100 150 200 250 → 100 175 250 325
+- axe_counter_helix_dc_damage: damage 40 60 80 100 → 40 70 100 130
+- axe_counter_helix_dc_radius: radius 50 75 125 150 → 50 75 100 125
+- void_spirit_resonant_pulse_dc_damage: damage 90 135 180 225 → 100 150 200 250
+- invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_cold_snap_dc_freeze_damage_duration: freeze_damage 7 14 21 28 → 8 16 24 32
+- invoker_ghost_walk_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_ghost_walk_self_slow_health_regen: health_regen 2 4 6 8 → 4 6 8 10
+- invoker_tornado_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_tornado_dc_base_damage_travel_distance: base_damage 20 40 60 80 → 100 150 200 250
+- invoker_emp_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_emp_dc_mana_restore_damage: damage 25 50 75 100 → 100 150 200 250; mana_restore_per_captain 15 25 35 45 → 20 30 40 50; mana_restore_per_unit 2 4 6 8 → 2 3 4 5
+- invoker_emp_dc_area_of_effect: area_of_effect 45 85 125 165 → 100 125 150 175
+- invoker_alacrity_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_alacrity_bonus_attack_speed_duration: bonus_attack_speed 15 25 35 45 → 16 24 32 40
+- invoker_chaos_meteor_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_chaos_meteor_burn_dps_travel_distance: burn_dps 7 14 21 28 → 8 16 32 40
+- invoker_sun_strike_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_forge_spirit_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_forge_spirit_spirit_damage_spirit_hp: spirit_damage 9 17 25 33 → 16 24 32 40; spirit_hp 90 170 250 330 → 200 300 400 500
+- invoker_ice_wall_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_ice_wall_damage_per_second_duration: damage_per_second 9 17 25 33 → 16 24 32 40; duration 0.45 0.85 1.25 1.65 → 2.5 3.0 3.5 4
+- invoker_deafening_blast_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
+- invoker_deafening_blast_damage_knockback_duration: damage 35 70 105 140 → 100 150 200 250; knockback_duration 0.2 0.35 0.5 0.65 → 0.4 0.6 0.8 1.0
+- marci_companion_run_impact_damage_debuff_duration: impact_damage 90 135 180 225 → 100 150 200 250
+- marci_special_delivery_dc_radius_damage: damage 100 200 300 400 → 100 150 200 250; radius 50 75 100 125 → 20 40 60 80
+- dazzle_poison_touch_damage: damage 6 9 12 15 → 16 24 32 40
+- dazzle_shadow_wave_damage: damage 30 45 60 75 → 60 90 120 150
+- dazzle_innate_weave_armor_change: armor_change 0.4 0.6 0.8 1.0 → 0.2 0.3 0.4 0.5
+- spirit_breaker_charge_of_darkness_movement_speed: movement_speed 50 75 100 125 → 100 150 200 250
+- spirit_breaker_bulldoze_movement_speed: movement_speed 3 4 5 6 → 6 8 10 12
+- spirit_breaker_bulldoze_duration: duration 1 1.5 2 2.5 → 2 2.5 3 3.5
+- spirit_breaker_nether_strike_damage: damage 50 75 100 125 → 150 200 250 300
+- ursa_earthshock_shock_radius_hop_distance: hop_distance 40 60 80 100 → 50 75 100 125; shock_radius 40 60 80 100 → 50 75 100 125
+- ursa_earthshock_AbilityDamage: AbilityDamage 90 135 180 225 → 100 150 200 250
+- ursa_fury_swipes_dc_damage_per_stack: damage_per_stack 3 4 5 6 → 8 10 12 14
+- ursa_fury_swipes_dc_max_swipe_stack: max_swipe_stack 0 1 1 2 → 1 2 3 4
+- ursa_enrage_duration: duration 0.25 0.5 0.75 1.0 → 0.6 0.9 1.2 1.5
+- arc_warden_summon_runes_dc_num_runes: num_runes 0 1 2 3 → 0 0 1 2
+- arc_warden_flux_dc_duration: duration 1 2 3 4 → 1.5 3 4.5 6
+- arc_warden_flux_dc_damage_per_second: damage_per_second 10 20 30 40 → 20 30 40 50
+- arc_warden_magnetic_field_dc_attack_speed_bonus: attack_speed_bonus 15 30 45 60 → 20 40 60 80
+- arc_warden_magnetic_field_dc_radius: radius 40 80 120 160 → 50 75 100 125
+- arc_warden_spark_wraith_dc_spark_damage_base: spark_damage_base 40 80 120 160 → 100 150 200 250
+- arc_warden_spark_wraith_dc_damage_radius: damage_radius 40 80 120 160 → 60 90 120 150
+- arc_warden_tempest_double_dc_duration: duration 2 4 6 8 → 0 3 5 7
+- arc_warden_tempest_double_dc_AbilityCooldown_AbilityCastRange: AbilityCooldown 5 10 15 20 → 8 12 16 20
+- oracle_fates_edict_dc_damage_reduction_pct: damage_reduction_pct 6 9 12 15 → 1 2 3 4
+- oracle_purifying_flames_dc_damage: damage 90 135 180 225 → 100 150 200 250
+- oracle_purifying_flames_dc_heal_per_second: heal_per_second 5 10 15 20 → 12 16 20 24; total_heal_tooltip 50 100 150 200 → 120 160 200 240
+- oracle_false_promise_dc_duration: duration 1.0 2.0 3.0 4.0 → 1.0 1.5 2.0 2.5
+- oracle_false_promise_dc_heal_amp_pct: heal_amp_pct 15 30 45 60 → 20 30 40 50
+- oracle_rain_of_destiny_dc_damage_duration_radius: duration 1 2 3 4 → 0.5 1 1.5 2.0
+- keeper_of_the_light_illuminate_total_damage: total_damage 80 120 160 200 → 160 240 320 400
+- keeper_of_the_light_illuminate_range: range 150 225 300 375 → 200 300 400 500
+- keeper_of_the_light_chakra_magic_mana_restore: mana_restore 40 60 80 100 → 100 150 200 250
+- keeper_of_the_light_spirit_form_duration: duration 8 12 16 20 → 4 6 8 10
+- keeper_of_the_light_will_o_wisp_wisp_damage: wisp_damage 80 120 160 200 → 100 150 200 250
+- windrunner_tailwind_dc_duration: duration 0.25 0.5 0.75 1 → 0.5 0.75 1 1.25
+- windrunner_tailwind_dc_movespeed_bonus_max_movespeed: max_movespeed 25 50 75 100 → 40 60 80 100
+- windrunner_shackleshot_dc_stun_duration: stun_duration 0.5 0.75 1.0 1.25 → 0.8 1.2 1.6 2.0
+- windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange: arrow_width 10 15 20 25 → 10 20 30 40
+- windrunner_windrun_dc_movespeed_bonus_pct: movespeed_bonus_pct 5 10 15 20 → 10 15 20 25
+- windrunner_windrun_dc_AbilityDuration: AbilityDuration 0.4 0.6 0.8 1.0 → 0.75 1.0 1.25 1.5
+- windrunner_focusfire_dc_AbilityDuration: AbilityDuration 2 4 6 8 → 2 3 4 5
+- mars_spear_dc_damage: damage 50 75 100 125 → 100 150 200 250
+- mars_spear_dc_stun_duration: stun_duration 0.2 0.3 0.4 0.5 → 0.4 0.6 0.8 1.0
+- mars_gods_rebuke_dc_crit_mult: crit_mult 20 30 40 50 → 40 60 80 100
+- mars_bulwark_dc_physical_damage_reduction: physical_damage_reduction 4 6 8 10 → 2 3 4 5; physical_damage_reduction_side 2 3 4 5 → 1 2 3 4
+- mars_bulwark_dc_redirect_speed_penatly: redirect_speed_penatly -4 -8 -12 -16 → -3 -6 -9 -12
+- mars_dauntless_dc_regen_pct: regen_pct_per_boss 10 20 30 40 → 5 10 15 20; regen_pct_per_captain 5 10 15 20 → 2.5 5 7.5 10; regen_pct_per_unit 1 2 3 4 → 0.5 1 1.5 2
+- mars_arena_of_blood_dc_spear_damage: spear_damage 40 60 80 100 → 80 120 160 200
+- mars_arena_of_blood_dc_health_regen: health_regen 20 30 40 50 → 40 60 80 100
+- relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
+- relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- relic_conifer_caltrops_distance: acorn_bounce_pct 0 0 15 20 → 0 0 13 25; tree_distance 0 0 16 20 → 0 0 10 20
+- relic_frosty_locket_damage: nova_damage_pct 0 0 20 30 → 0 0 25 50
+- relic_miniature_igloo_duration_heal: heal_pct 0 0 15 30 → 0 0 25 50
+- relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
+- relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- relic_napalm_array_damage: attack_damage_pct 0 0 25 50 → 0 0 20 40; napalm_volleys 0 0 1 2 → 0 0 0 1; trail_duration 0 0 1.5 3 → 0 0 1 2
+- relic_wingmans_badge_count: wingman_count 0 0 2 3 → 0 0 1 2
+- relic_dancing_dragon_cast_range: bonus_cast_range 0 0 50 100 → 0 0 250 500
+- relic_medic_spring_heal: heal_pct 0 0 20 30 → 0 0 25 50
+- relic_moonlit_fletching_chance: damage_per_kill_pct 0 0 1 2 → 0 0 2 3
+- relic_attunement_core_duration_AbilityCooldown: AbilityCooldown 0 0 8 12 → 0 0 6 9
+- relic_wheel_of_fortune_crit_multiplier: crit_multiplier 0 0 100 150 → 0 75 125 175
+- relic_fatespinners_threads_reflect_damage_pct: reflect_damage_pct 0 0 35 50 → 0 50 75 100
+- relic_pyromancers_flint_efficacy_pct: efficacy_pct 0 0 40 60 → 0 15 25 35
+- relic_sunbreeze_twine_buff_duration: buff_duration 0 0 3 4 → 0 0 2 3
+- relic_behemoths_sinew_damage_per_marked_kill: damage_per_marked_kill 0 0 4 5 → 2 4 6 8
+- relic_bladed_fletchettes_attack_damage_pct: attack_damage_pct 0 0 30 40 → 15 25 35 45
+- relic_boomstick_explosion_damage_pct: explosion_damage_pct 25 50 75 100 → 0 0 75 100
+- relic_legion_standard_scepter_bonus_damage: scepter_bonus_damage 25 50 75 100 → 0 0 75 100
+- relic_colosseum_ring_count: ring_count 1 1 2 2 → 0 0 0 1
+- event_npc_tiny_grow: movement_speed_penalty 25 → 15
+- event_npc_tiny_shrink: health_pct_penalty 15 → 10
+- event_npc_tonko_cooldown_reduction: aoe_penalty 45 → 30
+- event_npc_tonko_aoe_bonus: aoe_bonus 60 → 65; cooldown_penalty_pct 11 → 8
+
+## New shop items / antiques
+- **Souvenirs** (item_dark_carnival_souvenir_activator, cost 0): Activates your souvenirs that can be activated.
+- **Augment** (item_dark_carnival_enchantment_paper, cost 0): Use: Socket Drag this augment to an item which has a free socket to active its effect.
+- **Augment Cleanser** (item_dark_carnival_socket_tool_cleanse, cost 1000): Use: Cleanse Click to select an Eldritch augment to cleanse. A normal augment loses its Eldritch power. A full Eldritch augment is destroyed.
+- **Scurry Tome** (item_dc_scurry_tome, cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
+- **Mistwoods Striders** (item_dc_mistwoods_striders, cost ?): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.\n\n Passive: Endless Scurry Scurry effect becomes passive for the wearer.\n\n Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
+- **Divine Regalia** (item_dc_divine_regalia, cost 5000): Passive: Exalted Increases outgoing damage by 20%. Dying destroys the item and renders the item slot inert.
+- **Disgraced Regalia** (item_dc_divine_regalia_broken, cost 0): Passive: Fallen You have died and thus get nothing.
+- **Stygian Desolator** (item_dc_stygian_desolator, cost 5700): Greater Corruption Your attacks reduce the target's armor by 12 for 7 seconds.
+- **Press the Attack Tome** (item_dc_press_the_attack_tome, cost 1000): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.
+- **Pyrebrand** (item_dc_pyrebrand, cost ?): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.\n\n Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.\n\n Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.
+- **Overwhelming Odds Tome** (item_dc_overwhelming_odds_tome, cost 800): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.
+- **Bronze Legion Gauntlets** (item_dc_bronze_legion_gauntlets, cost ?): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.\n\n Toggle: Unholy Strength Grants 25 Strength, 35 damage and 4 armor while active, draining 45 health per second.
+- **Moment of Courage Tome** (item_dc_moment_of_courage_tome, cost 800): Passive: Standing Guard While phased, enemies attacking you count double towards a Moment of Courage attack.
+- **Crusader's Sabatons** (item_dc_crusaders_sabatons, cost ?): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.\n\n Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.\n\n Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.
+- **Conjurer's Catalyst** (item_dc_conjurers_catalyst, cost 3100): Passive: Spellover Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius for 25 damage
+- **Acorn Shot Tome** (item_dc_acorn_shot_tome, cost 1000): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.
+- **Bandit's Arbalest** (item_dc_bandits_arbalest, cost ?): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.\n\n Passive: Chain Lightning 25% chance on attack to release a bolt of electricity that leaps between 4 targets within 650 range, dealing 110 magical damage to each.
+- **Sharpshooter Tome** (item_dc_sharpshooter_tome, cost 400): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.
+- **Tomo'kan Ballista** (item_dc_tomokan_ballista, cost ?): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.\n\n Passive: Split Shot 30% chance on attack to fire at up to 2 additional enemies within 120 degrees of the target, each dealing 75% damage.
+- **Bushwhack Tome** (item_dc_bushwhack_tome, cost 800): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.\n\n Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- **Ironwood Tree** (item_dc_ironwood_tree, cost ?): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.\n\n Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- **Sticky Bomb Tome** (item_dc_sticky_bomb_tome, cost 750): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 1 more Sticky Bombs that seek new victims within 900 units.
+- **Cluster Bomb** (item_dc_cluster_bomb, cost ?): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 2 more Sticky Bombs that seek new victims within 900 units.
+- **Reactive Tazer Tome** (item_dc_reactive_tazer_tome, cost 700): Active: Tesla Coil Places a Tesla Coil that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, and applying a Basic Dispel. Lasts twice as long as Reactive Tazer's duration.
+- **Stasis Trap** (item_dc_tesla_coil, cost ?): Active: Stasis Trap Places a Stasis Trap that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, applying a Basic Dispel, and rooting it for 1.0s. Lasts twice as long as Reactive Tazer's duration.
+- **Explosive Spring** (item_dc_explosive_spring, cost ?): Passive: Secondary Launch Blast Off! winds up 75% faster, and finishes with 2 smaller hops that each travel 350 units and explode for 50% of Blast Off!'s damage.
+- **Proximity Mine Tome** (item_dc_proximity_mine_tome, cost 850): Passive: Lay Mine Lays a Proximity Mine every 700 units moved.
+- **Demolitionist's Boots** (item_dc_demolitionists_boots, cost ?): Active: Replenish Restores 400 mana to all allies within 1200 units.\n\n Passive: Lay Mine Lays a Proximity Mine every 600 units moved.\n\n Passive: Basilius Aura Grants 3 mana regeneration to allies within 1200 units.
+- **Ofrenda** (item_dc_ofrenda, cost 6800): Active: Bloodpact Increases Ofrenda's Spell Lifesteal to 60%. Lasts 5 seconds.\n\n Passive: Spell Weakness Aura Enemy units take 10% increased damage from spells.  Radius: 1200
+- **Apex** (item_dc_apex, cost 7800): Active: Switch Attributes Activate to switch the active attribute between Strength , Agility , and Intelligence . Apex provides +15 of the selected attribute and +10 of the other two attributes. The starting attribute matches the item it was built with.\n\n Strength : +175 Health and +3 Health Regeneration.\n Agility : +6 Armor and +20 Attack Speed.\n Intelligence : +10% Max Mana and +3 Mana Regeneration.\n\n Passive: Apex Grants +75 to your primary attribute. Universal heroes instead gain +40 to all attributes.
+- **Arcanist's Armor** (item_dc_arcanists_armor, cost 8250): Active: Mega Shield Grants nearby allied units a barrier that absorbs 425 pure damage and reflects 25% of damage taken back to the attacker. Lasts 8.0 seconds. Radius: 1200\n\n Passive: Shield Grants nearby allies +5 armor and +10% magic resistance. Radius: 1200\n\n Passive: Consecrated When you take damage, consumes all stacks to grant a barrier that absorbs 120 damage per stack for 5 seconds. Stacks restore one at a time every 4 seconds after you last took damage, up to 3. Each restored stack grants 15% movement speed for 5 seconds.
+- **Vindicator's Axe** (item_dc_vindicators_axe, cost 6250): Active: Berserk Gives 100 attack speed, 6% / 12% movement speed (ranged/melee), and 15% / 30% slow resistance (ranged/melee), but silences you. Lasts 6.0 seconds.\n\n Passive: Vengeance Provides 30 damage if equipped hero is Silenced and 20 armor if equipped hero is Stunned.\n\n Passive: Lifesteal Heals the attacker for a percentage of physical damage dealt.
+- **Ogre Seal Totem** (item_dc_ogre_seal_totem, cost 1250): Active: Flop Hop toward the target point, then hop twice more. Each landing after the first deals 250 physical damage and stuns for 1.0 second in a 275 radius, and destroys trees.
+- **Imp Claw** (item_dc_imp_claw, cost 2300): Passive: Critical Strike Empowers your next attack, causing it to be a critical strike dealing 185% damage.
+- **Grove Bow** (item_dc_grove_bow, cost 2000): Passive: Magic Bow Attacks reduce the target's magic resistance by 20% for 6 seconds.
+- **Shattered Scepter** (item_dc_aghanim_scepter, cost 4200): The power of Aghanim has been stripped from this scepter. It no longer upgrades abilities.
+- **Mango Tree** (item_dc_mango_tree, cost 0): Use: Plant a Mango Tree Targets the ground to plant a mango tree that provides unlimited mango power. The tree generates Enchanted Mangoes every 60 seconds, and provides unobstructed vision in the area.
+- **Repair Kit** (item_dc_repair_kit, cost 0): Use: Building Repair Targets a building, restoring 40% of its health over 30 seconds. Also grants +10 armor during this period.
+- **Vermillion Robe** (item_dc_vermillion_robe, cost 9425): Active: True Flame For 7 seconds, grant nearby allied heroes and buildings a 100% chance to block damage equal to 70 plus 2.0% of your max health from each incoming attack. The robe also erupts in flame, dealing 200 plus 10% of your max health as magical damage to nearby enemies. Radius: 1200\n\n Passive: Burn Scorches nearby enemies for 75 magical damage per second. Illusions deal 35 magical damage per second. Radius: 650\n\n Passive: Damage Block Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged.\n\n Passive: Buckler Aura Grants 2 armor to allied player units. Radius: 1200
+
+## Ability value changes, existing heroes
+- **sniper_shrapnel**: AbilityChargeRestoreTime 25 → 25 23 21 19
+- **snapfire_lil_shredder**: damage_pct 75 → 45 55 65 75
+- **dark_seer_ion_shell**: AbilityCooldown 9 → 9 8.5 8 7.5
+- **lina_laguna_blade**: damage 500 650 800 → 450 600 750
+- **invoker_ghost_walk**: AbilityCooldown 30 → 25
+- **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
+- **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350
+- **keeper_of_the_light_spirit_form**: AbilityCooldown 85 80 75 → 60 50 40; duration 40.0 45.0 50.0 → 30 35 40
+
+## Cogliacci (true form data)
+HP 150000 · armor 65 · magic resist 35 · MS 275
+- **dark_carnival_cogliacci_whip** (dark_carnival_cogliacci_whip):  | start_width 450; end_width 225; damage 2100 2300 2500 2700 2900 3100; whips_per_phase 3; whip_fx_hand_height 150; whip_interval 0.5; crack_duration 0.5; crack_initial_time 1.66; crack_interval 0.33; crack_end_width_step 60
+- **dark_carnival_cogliacci_unicycle_move** (dark_carnival_cogliacci_unicycle_move):  | speed 1300 1400 1500 1600 1700 1800; hit_radius 225; damage 1820 2080 2340 2600 2860 3120; knockback_duration 0.55 0.6 0.65 0.7 0.75 0.8; knockback_distance 90 100 110 120 130 140; knockback_height 90 100 110 120 130 140; whoopee_cloud_radius 450; whoopee_cloud_duration 6.0; whoopee_cloud_dps 450 500 550 600 650 700; whoopee_cloud_tick_interval 0.5
+- **dark_carnival_cogliacci_impalement_arts** (dark_carnival_cogliacci_impalement_arts):  | channel_end_delay 0.5; wave_count 4; daggers_per_wave 8; dagger_interval 0.35; wave_interval 0.0; dagger_angle_step 90; wave_angle_offset 45; warning_lead_time 1.0; orbit_start_radius 100; orbit_expand_speed 250
+- **dark_carnival_cogliacci_the_box_summons** (dark_carnival_cogliacci_the_box_summons):  | max_box_count 8; box_interval 1.45 1.4 1.35 1.3 1.25 1.2; box_arc_half_width 750; box_arc_forward_min 200; box_arc_forward_bulge 200; box_slot_search_step 32; chase_delay 1.0; chase_box_count 4; clown_box_count 4; box_travel_time 1.2 1.15 1.1 1.05 1.0 0.95
+- **dark_carnival_cogliacci_spotlight** (dark_carnival_cogliacci_spotlight):  | radius 305 290 275 260 245 230; blind_vision 1; darkness_dps 120 130 140 150 160 170; darkness_dps_pct 31 33 35 37 39 41; damage_interval 0.1; move_away_speed 220 240 255 270 285 300; spotlight_delay 1.0; home_leash_radius 1800; escalation_speed_per_cast 5; escalation_radius_pct_per_cast 2.5
+- **dark_carnival_cogliacci_wheel_of_wonder** (dark_carnival_cogliacci_wheel_of_wonder):  | num_wheels 20; num_waves 4; wheel_radius 70; wheel_spacing 150; wheel_interval 0.1; wheel_damage 1500 1600 1700 1800 1900 2000; wheel_speed 650 680 710 740 770 800; wheel_wave_interval 0.0; wheel_spawn_delay 0.4; wheel_release_delay 0.2
+- **dark_carnival_cogliacci_weak_man_tonic** (dark_carnival_cogliacci_weak_man_tonic):  | projectile_speed 1200; knockback_distance 500; knockback_duration 0.4; knockback_height 80; model_scale_reduction_pct 50; max_health_reduction_pct 30 35 40 45 50 55; damage_reduction_pct 30 35 40 45 50 55; model_scale_animate_time 0.3; vessel_health_factor 10
+- **dark_carnival_cogliacci_bounce_attack** (dark_carnival_cogliacci_bounce_attack):  | channel_end_delay 0.5; throw_duration 1.0; throw_visual_speed_pct 50; fall_duration 1.35; seconds_per_rotation 1.0; gravity 3000; bounce_gravity 2572; bounce_count 3; bounce_height 425; bounce_height_decay_pct 35
+- **dark_carnival_cogliacci_passive** (dark_carnival_cogliacci_passive):  | status_resist 20 30 40 50 60 70; transformation_min_ascension 3; first_form_extra_health_pct -40; transformed_extra_health_pct -60; transformation_wheel_health_pct 15
+- **dark_carnival_cogliacci_transformation** (dark_carnival_cogliacci_transformation):  | transform_delay 3.0; extra_wait_after_cast 1.2 1.15 1.1 1.05 1.0 0.95; transformed_extra_wait_after_cast 1.2 0.86 0.52 0.18 -0.16 -0.5; heal_duration 5.0; heal_interval 0; home_tolerance 50; howling_mass_start_distance 2000; howling_mass_max_velocity 550; howling_mass_roll_in_allowance 2.5; howling_mass_arrive_distance 50
+Summons/props: npc_dota_cogliacci_box_clown, npc_dota_cogliacci_summon_box, npc_dota_cogliacci_bounce_ball, npc_dota_cogliacci_impalement_dagger, npc_dota_cogliacci_weak_man_tonic_vessel, npc_dota_cogliacci_howling_mass, npc_dota_announcer_cogliacci

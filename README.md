@@ -51,6 +51,14 @@ This re-downloads the game-data feeds, hero pages and new winning run reports in
 - `scripts/builds.py`: `winning-builds.md` (run with `--fetch` to pull new run reports)
 - `scripts/team.py`: `team-stats.md`
 
+Fan sites lag behind patches. If Dota 2 is installed (macOS Steam path), diff the game's own files against the pre-patch datamine:
+
+```bash
+python3 scripts/gamediff.py --copy
+```
+
+This writes `skill/references/game-update.md`: Valve's in-game patch notes, new heroes, souvenirs, augments, antiques and value changes. `data/baseline/` holds the pre-patch midwaywiki JSON (download it from midwaywiki.com/data/*.json before a patch lands).
+
 Only Python 3 standard library and `curl` are needed. If the feed version changes after a patch, update `V=` in `fetch.sh` (look for `/_d/midway/*` requests in the browser network tab on midwaymadness.org).
 
 These files are written by hand and need re-research after big patches: `run-flow.md`, `souvenir-ratings.md`, `team-synergy.md`, `community-notes.md`, `known-bugs.md`.
@@ -60,7 +68,7 @@ These files are written by hand and need re-research after big patches: `run-flo
 PRs and issues are welcome. This mode changes every patch, and the skill is only as good as its data.
 
 Useful contributions:
-- **Patch updates**: run `fetch.sh` after a patch and commit the regenerated references.
+- **Patch updates**: run `fetch.sh` and `gamediff.py --copy` after a patch and commit the regenerated references.
 - **Corrections**: if a value, recipe or interaction is wrong in game, open an issue with a screenshot or match ID.
 - **Ratings and tips**: disagree with a souvenir grade or comp? Send evidence: win data, a replay, or a link to a guide or thread.
 - **Bugs**: new or fixed Valve bugs that affect picks go in `known-bugs.md` (link the issue on [ValveSoftware/Dota2-Gameplay](https://github.com/ValveSoftware/Dota2-Gameplay)).
