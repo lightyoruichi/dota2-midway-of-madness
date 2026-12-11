@@ -1,5 +1,5 @@
-// Midway overlay: hotkey in Dota → screenshot (+ live GSI data) → Claude with the dota2-midway skill → streamed advice panel.
-// ⌥Space full answer · ⌥1 buy · ⌥2 souvenir pick · ⌥3 reroll or save.   Build: overlay/build.sh   Check: Midway --selftest
+// Midway overlay: floating button or ⌥Space in Dota → screenshot (+ live GSI data) → Claude with the dota2-midway skill → answer card.
+// ⌥Space or the button = ask.   Build: overlay/build.sh   Check: Midway --selftest
 import AppKit
 import Carbon
 import Network
@@ -79,18 +79,7 @@ func heroBlock(_ h: Hero?) -> String {
         + (wb.isEmpty ? "" : "\n\n<file path=\"references/winning-builds.md (\(h.name) section)\">\n\(wb)\n</file>")
 }
 
-enum Mode: Int { case full = 1, buy, souvenir, reroll
-    var ask: String {
-        switch self {
-        case .full: return "Answer in the skill's shape (ROLE / PICK / NEXT BUY / SOCKET / REROLL-SAVE / SKIP), only lines that apply, max 8 lines."
-        case .buy: return "Only: what to buy next with my gold, and what to save for. Max 3 lines."
-        case .souvenir: return "Only: which souvenir/augment/offer on screen to pick and why, plus the runner-up. Max 3 lines."
-        case .reroll: return "Only: reroll or save gold? One line answer, one line reason."
-        }
-    }
-}
-
-/// First answer line "SEEN: hero | teammates | difficulty" → fields. Hidden from the panel.
+/// First answer line "SEEN: hero | teammates | difficulty" → hero/team/difficulty state. Hidden from the card.
 func parseSeen(_ text: String) -> (hero: String, team: String, diff: String)? {
     guard let first = text.components(separatedBy: "\n").first, first.hasPrefix("SEEN:") else { return nil }
     let p = first.dropFirst(5).components(separatedBy: "|").map { $0.trimmingCharacters(in: .whitespaces) }
@@ -343,166 +332,160 @@ struct StreamAcc {
 
 // MARK: - UI
 
-final class App: NSObject, NSApplicationDelegate {
+enum CardContent { case options([[Pick]]), text(String) }
+
+/// Round floating button: click = ask, drag = move (frame autosaved as "MidwayOrb").
+final class OrbView: NSView {
+    var live = false { didSet { if live != oldValue { needsDisplay = true } } }
+    var busy = false { didSet { spin.isHidden = !busy; busy ? spin.startAnimation(nil) : spin.stopAnimation(nil); needsDisplay = true } }
+    let spin = NSProgressIndicator()
+    var downAt = NSPoint.zero, moved: CGFloat = 0
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        spin.style = .spinning; spin.controlSize = .small; spin.isHidden = true
+        spin.frame = NSRect(x: (frame.width - 16) / 2, y: (frame.height - 16) / 2, width: 16, height: 16)
+        addSubview(spin)
+        toolTip = "Ask about my screen (⌥Space) · drag to move"
+    }
+    required init?(coder: NSCoder) { fatalError() }
+    override func draw(_ r: NSRect) {
+        (live ? NSColor.systemGreen : NSColor.darkGray).withAlphaComponent(0.85).setFill()
+        NSBezierPath(ovalIn: bounds.insetBy(dx: 2, dy: 2)).fill()
+        guard !busy else { return }
+        let s = NSAttributedString(string: "🎪", attributes: [.font: NSFont.systemFont(ofSize: 20)])
+        s.draw(at: NSPoint(x: (bounds.width - s.size().width) / 2, y: (bounds.height - s.size().height) / 2))
+    }
+    override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
+    override func mouseDown(with e: NSEvent) { downAt = NSEvent.mouseLocation; moved = 0 }
+    override func mouseDragged(with e: NSEvent) {
+        guard let w = window else { return }
+        let p = NSEvent.mouseLocation
+        moved += abs(p.x - downAt.x) + abs(p.y - downAt.y)
+        w.setFrameOrigin(NSPoint(x: w.frame.minX + p.x - downAt.x, y: w.frame.minY + p.y - downAt.y))
+        downAt = p
+    }
+    override func mouseUp(with e: NSEvent) { if moved < 3 { App.shared.ask() } }
+}
+
+/// Card background; hovering pauses the fade.
+final class CardView: NSVisualEffectView {
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
+    }
+    override func mouseEntered(with e: NSEvent) { App.shared.fadeTimer?.invalidate(); window?.alphaValue = 1 }
+    override func mouseExited(with e: NSEvent) { App.shared.startFade() }
+}
+
+func floatingPanel(_ rect: NSRect) -> NSPanel {
+    let p = NSPanel(contentRect: rect, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+    p.level = .screenSaver; p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = true
+    p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]; p.hidesOnDeactivate = false; p.isFloatingPanel = true
+    return p
+}
+
+final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     static var shared: App!
-    var panel: NSPanel!
-    var output: NSTextView!
-    let status = NSTextField(labelWithString: "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll")
-    let heroPop = NSPopUpButton()
-    let diffPop = NSPopUpButton()
-    let team = NSTextField()
-    let note = NSTextField()
-    let liveLabel = NSTextField(labelWithString: "● not in Midway")
-    var rateRow = NSStackView()
+    var orb: NSPanel!, orbView: OrbView!, card: NSPanel!
     var item: NSStatusItem!
     var heroList: [Hero] = []
+    var heroSel: Hero?, team = "", diff = ""
+    var heroManual = false, diffManual = false   // menu overrides win over screen reads
     var history: [[String: Any]] = []
     var busy = false
-    var hideTimer: Timer?
+    var fadeTimer: Timer?
     var speech: Process?
+    var last: (ctx: String, answer: String, img: Data)?   // last answered ask, for the 1-5 rating
+    var lastAsk = Date.distantPast
+    var sentHero: String?   // hero file already in this run's conversation
     let d = UserDefaults.standard
 
     var model: String { d.string(forKey: "model") ?? "claude-sonnet-5-5" }
     var speak: Bool { d.object(forKey: "speak") as? Bool ?? true }
-    var autoHide: Bool { d.object(forKey: "autoHide") as? Bool ?? true }
-    var hero: Hero? { heroList.first { $0.name == heroPop.titleOfSelectedItem } }
 
     func applicationDidFinishLaunching(_ n: Notification) {
         heroList = heroes()
-        buildPanel()
-        buildMenu()
-        registerHotkeys()
+        buildWindows()
+        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.button?.title = "🎪"
+        item.menu = NSMenu(); item.menu!.delegate = self
+        registerHotkey()
         GSI.start()
         if !FileManager.default.fileExists(atPath: dotaCfg.appendingPathComponent("gamestate_integration/gamestate_integration_midway.cfg").path) {
-            status.stringValue = GSI.installConfig()
+            log("gsi: " + GSI.installConfig())
         }
         if keychainGet() == nil { askForKey() }
-        status.stringValue = "ready · ⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll"
         Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in App.shared.tick() }
     }
 
-    func buildPanel() {
-        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 380, height: 300),
-                        styleMask: [.titled, .closable, .resizable, .utilityWindow, .nonactivatingPanel, .hudWindow],
-                        backing: .buffered, defer: false)
-        panel.title = "Midway"
-        panel.level = .screenSaver
-        panel.alphaValue = 0.88
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        panel.isFloatingPanel = true
-        panel.hidesOnDeactivate = false
-        panel.becomesKeyOnlyIfNeeded = true
-        panel.setFrameAutosaveName("MidwayPanel")
-
-        heroPop.addItem(withTitle: "Hero: auto")
-        heroPop.addItems(withTitles: heroList.map(\.name))
-        diffPop.addItem(withTitle: "Difficulty: auto")
-        diffPop.addItems(withTitles: difficulties)
-        team.placeholderString = "Teammates: auto (read from screen)"
-        note.placeholderString = "Note (optional): saving for Daedalus"
-        heroPop.target = self; heroPop.action = #selector(heroPicked)
-        diffPop.target = self; diffPop.action = #selector(diffPicked)
-        team.target = self; team.action = #selector(teamEdited)
-        let big = NSButton(title: "Advise me", target: self, action: #selector(askFull))
-        big.toolTip = "⌥Space"; big.controlSize = .large; big.font = .boldSystemFont(ofSize: 14); big.bezelColor = .systemGreen
-        let fresh = NSButton(title: "New run", target: self, action: #selector(newRun))
-        for c in [heroPop, diffPop, fresh] as [NSControl] { c.controlSize = .small; c.font = .systemFont(ofSize: 11) }
-        for f in [team, note] { f.controlSize = .small; f.font = .systemFont(ofSize: 11) }
-
-        let scroll = NSTextView.scrollableTextView()   // sized text view; a bare NSTextView() has zero width
-        scroll.drawsBackground = false
-        output = scroll.documentView as? NSTextView
-        output.isEditable = false
-        output.drawsBackground = false
-        output.font = .systemFont(ofSize: 12)
-        output.textColor = .white
-        output.string = "In game, press ⌥Space (or Advise me). It reads your screen and tells you what to do.\nHero, team and difficulty are read from the screen; set them only to override."
-        status.font = .systemFont(ofSize: 9); status.textColor = .secondaryLabelColor
-
-        let reviewB = NSButton(title: "Review run", target: self, action: #selector(review))
-        reviewB.controlSize = .small; reviewB.font = .systemFont(ofSize: 11)
-        liveLabel.font = .systemFont(ofSize: 10); liveLabel.textColor = .systemRed
-        let rateL = NSTextField(labelWithString: "Rate:"); rateL.font = .systemFont(ofSize: 10)
-        let stars = (1...5).map { n -> NSButton in
-            let b = NSButton(title: "\(n)", target: self, action: #selector(rate(_:))); b.tag = n
-            b.controlSize = .mini; b.font = .systemFont(ofSize: 10); return b
+    func buildWindows() {
+        orbView = OrbView(frame: NSRect(x: 0, y: 0, width: 44, height: 44))
+        orb = floatingPanel(orbView.frame)
+        orb.hasShadow = false
+        orb.contentView = orbView
+        let saved = d.string(forKey: "NSWindow Frame MidwayOrb") != nil
+        orb.setFrameAutosaveName("MidwayOrb")
+        if !saved || !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(orb.frame) }), let s = NSScreen.main?.visibleFrame {
+            orb.setFrameOrigin(NSPoint(x: s.maxX - 60, y: s.maxY - 60))   // first launch or its screen is gone
         }
-        rateRow = NSStackView(views: [rateL] + stars); rateRow.spacing = 2; rateRow.isHidden = true
-        let row1 = NSStackView(views: [heroPop, diffPop, fresh]); row1.spacing = 4
-        let row2 = NSStackView(views: [liveLabel, reviewB]); row2.spacing = 6
-        let stack = NSStackView(views: [big, row1, row2, team, note, scroll, rateRow, status])
-        stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 4
-        stack.edgeInsets = NSEdgeInsets(top: 6, left: 6, bottom: 6, right: 6)
-        for v in [big, team, note, scroll] { v.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -12).isActive = true }
-        scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 130).isActive = true
-        panel.contentView = stack
-        if d.string(forKey: "NSWindow Frame MidwayPanel") == nil, let s = NSScreen.main?.visibleFrame {
-            panel.setFrameTopLeftPoint(NSPoint(x: s.maxX - 400, y: s.maxY - 20))
-        }
-        panel.orderFrontRegardless()
+        orb.orderFrontRegardless()
+        card = floatingPanel(.zero)
+        card.appearance = NSAppearance(named: .vibrantDark)
     }
 
-    func buildMenu() {
-        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.title = "🎪"
-        let m = NSMenu()
-        func add(_ t: String, _ a: Selector, _ on: Bool? = nil, _ obj: Any? = nil) {
-            let i = m.addItem(withTitle: t, action: a, keyEquivalent: ""); i.target = self; i.representedObject = obj
+    /// Menu is rebuilt each time it opens, so checkmarks are always current.
+    func menuNeedsUpdate(_ m: NSMenu) {
+        m.removeAllItems()
+        func add(_ t: String, _ a: Selector?, to menu: NSMenu? = nil, on: Bool? = nil, obj: Any? = nil) {
+            let i = (menu ?? m).addItem(withTitle: t, action: a, keyEquivalent: ""); i.target = self; i.representedObject = obj
             if let on { i.state = on ? .on : .off }
         }
-        add("Ask now (⌥Space)", #selector(askFull))
+        func sub(_ title: String, _ build: (NSMenu) -> Void) { let s = NSMenu(); build(s); m.setSubmenu(s, for: m.addItem(withTitle: title, action: nil, keyEquivalent: "")) }
+        add("Ask now (⌥Space)", #selector(askNow))
+        m.addItem(.separator())
+        sub("Hero: \(heroSel?.name ?? "auto")\(heroManual ? " (set)" : "")") { s in
+            add("Auto (read from screen)", #selector(pickHero(_:)), to: s, on: !heroManual)
+            for h in heroList { add(h.name, #selector(pickHero(_:)), to: s, on: heroManual && heroSel?.name == h.name, obj: h.name) }
+        }
+        sub("Difficulty: \(diff.isEmpty ? "auto" : diff)\(diffManual ? " (set)" : "")") { s in
+            add("Auto (read from screen)", #selector(pickDiff(_:)), to: s, on: !diffManual)
+            for x in difficulties { add(x, #selector(pickDiff(_:)), to: s, on: diffManual && diff == x, obj: x) }
+        }
+        if !team.isEmpty { add("Team: \(team)", nil) }
         add("New run (clear memory)", #selector(newRun))
         add("Review this run", #selector(review))
-        add("Show / hide panel", #selector(toggle))
         m.addItem(.separator())
-        for (id, name) in models.sorted(by: { $0.key < $1.key }) { add(name, #selector(pickModel(_:)), id == model, id) }
-        m.addItem(.separator())
-        add("Read answers aloud", #selector(toggleSpeak(_:)), speak)
-        add("Auto-hide panel after 25 s", #selector(toggleHide(_:)), autoHide)
+        for (id, name) in models.sorted(by: { $0.key > $1.key }) { add(name, #selector(pickModel(_:)), on: id == model, obj: id) }
+        add("Read answers aloud", #selector(toggleSpeak), on: speak)
         m.addItem(.separator())
         add("Reinstall Dota GSI config", #selector(installGSI))
         add("Set API key…", #selector(askForKey))
-        m.addItem(.separator())
         m.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        item.menu = m
     }
 
-    func registerHotkeys() {
-        for (id, key) in [(1, kVK_Space), (2, kVK_ANSI_1), (3, kVK_ANSI_2), (4, kVK_ANSI_3)] {
-            var ref: EventHotKeyRef?
-            RegisterEventHotKey(UInt32(key), UInt32(optionKey), EventHotKeyID(signature: 0x4D49_4457, id: UInt32(id)),
-                                GetApplicationEventTarget(), 0, &ref)
-        }
+    func registerHotkey() {
+        var ref: EventHotKeyRef?
+        RegisterEventHotKey(UInt32(kVK_Space), UInt32(optionKey), EventHotKeyID(signature: 0x4D49_4457, id: 1), GetApplicationEventTarget(), 0, &ref)
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-        InstallEventHandler(GetApplicationEventTarget(), { _, ev, _ in
-            var hk = EventHotKeyID()
-            GetEventParameter(ev, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID), nil,
-                              MemoryLayout<EventHotKeyID>.size, nil, &hk)
-            let mode = Mode(rawValue: Int(hk.id)) ?? .full
-            DispatchQueue.main.async { App.shared.ask(mode) }
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
+            DispatchQueue.main.async { App.shared.ask() }
             return noErr
         }, 1, &spec, nil, nil)
     }
 
     // MARK: actions
 
-    @objc func save() {
-        d.set(heroPop.titleOfSelectedItem, forKey: "hero")
-        d.set(diffPop.titleOfSelectedItem, forKey: "difficulty")
-        d.set(team.stringValue, forKey: "team")
+    @objc func askNow() { ask() }
+    @objc func pickHero(_ s: NSMenuItem) {
+        let name = s.representedObject as? String
+        heroManual = name != nil
+        if let name { heroSel = heroList.first { $0.name == name } }
     }
-    @objc func heroChanged() { save() }   // hero file is appended to the conversation on the next ask
-    @objc func newRun() { history = []; sentHero = nil; output.string = "New run. Memory cleared."; status.stringValue = "⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll" }
-    @objc func toggle() { panel.isVisible ? panel.orderOut(nil) : show() }
-    @objc func askFull() { ask(.full) }
-    @objc func installGSI() { status.stringValue = GSI.installConfig() + " · restart Dota" }
-    @objc func pickModel(_ s: NSMenuItem) {
-        d.set(s.representedObject as? String, forKey: "model")
-        s.menu?.items.forEach { if $0.action == #selector(pickModel(_:)) { $0.state = $0 === s ? .on : .off } }
-        newRun()   // thinking blocks are model-scoped
-    }
-    @objc func toggleSpeak(_ s: NSMenuItem) { d.set(!speak, forKey: "speak"); s.state = speak ? .on : .off; if !speak { speech?.terminate() } }
-    @objc func toggleHide(_ s: NSMenuItem) { d.set(!autoHide, forKey: "autoHide"); s.state = autoHide ? .on : .off }
+    @objc func pickDiff(_ s: NSMenuItem) { let x = s.representedObject as? String; diffManual = x != nil; if let x { diff = x } }
+    @objc func newRun() { history = []; sentHero = nil; show(.text("New run. Memory cleared.")) }
+    @objc func installGSI() { show(.text(GSI.installConfig() + " · restart Dota")) }
+    @objc func pickModel(_ s: NSMenuItem) { d.set(s.representedObject as? String, forKey: "model"); newRun() }   // thinking blocks are model-scoped
+    @objc func toggleSpeak() { d.set(!speak, forKey: "speak"); if !speak { speech?.terminate() } }
 
     @objc func askForKey() {
         let a = NSAlert()
@@ -517,8 +500,6 @@ final class App: NSObject, NSApplicationDelegate {
         }
     }
 
-    func show() { hideTimer?.invalidate(); panel.orderFrontRegardless() }
-
     func say(_ text: String) {
         speech?.terminate()
         guard speak else { return }
@@ -527,73 +508,60 @@ final class App: NSObject, NSApplicationDelegate {
         try? p.run(); speech = p
     }
 
-    /// Last answered ask, kept for the 1-5 rating.
-    var last: (ctx: String, answer: String, img: Data)?
-    var lastAsk = Date.distantPast
-    var sentHero: String?   // hero file already in this run's conversation
-    var heroManual = false, teamManual = false, diffManual = false   // user-set fields win over screen reads
-
-    @objc func heroPicked() { heroManual = heroPop.indexOfSelectedItem != 0; heroChanged() }
-    @objc func diffPicked() { diffManual = diffPop.indexOfSelectedItem != 0; save() }
-    @objc func teamEdited() { teamManual = !team.stringValue.isEmpty; save() }
-
-    /// Fill non-manual fields from what Claude read off the screen.
+    /// Fill non-manual state from what Claude read off the screen.
     func applySeen(_ seen: (hero: String, team: String, diff: String)) {
         let h = seen.hero.lowercased()
         if !heroManual, h.count > 1, let m = heroList.first(where: { $0.name.lowercased() == h })
             ?? heroList.first(where: { h.contains($0.name.lowercased()) || $0.name.lowercased().contains(h) }) {
-            heroPop.selectItem(withTitle: m.name)
+            heroSel = m
         }
-        if !teamManual, seen.team.count > 1, seen.team != "?" { team.stringValue = seen.team }
-        if !diffManual, let n = seen.diff.first(where: \.isNumber), let m = difficulties.first(where: { $0.hasPrefix(String(n)) }) {
-            diffPop.selectItem(withTitle: m)
-        }
-        save()
+        if seen.team.count > 1, seen.team != "?" { team = seen.team }
+        if !diffManual, let n = seen.diff.first(where: \.isNumber), let m = difficulties.first(where: { $0.hasPrefix(String(n)) }) { diff = m }
     }
 
-    func ask(_ mode: Mode) {
+    func ask() {
         guard !busy else { return }
-        save()
         if history.count >= maxHistory || Date().timeIntervalSince(lastAsk) > 1800 { history = []; sentHero = nil }   // ponytail: 30 min idle = new run
         lastAsk = Date()
-        let heroNow = hero
+        let heroNow = heroSel
         let heroFile = heroNow.flatMap { $0.name == sentHero ? nil : heroBlock($0) + "\n\n" } ?? ""
         let ctx = heroFile + """
-        Hero: \(heroManual ? "\(hero!.name) (set by me)" : "read from screenshot, bottom portrait" + (hero.map { " (last read: \($0.name))" } ?? "")).
-        Teammates: \(teamManual ? "\(team.stringValue) (set by me)" : "read from the top-bar portraits" + (team.stringValue.isEmpty ? "" : " (last read: \(team.stringValue))")).
-        Difficulty: \(diffManual ? "\(diffPop.titleOfSelectedItem!) (set by me)" : "read from screenshot, top-left" + (diffPop.indexOfSelectedItem > 0 ? " (last read: \(diffPop.titleOfSelectedItem!))" : "")).
-        Start your reply with one line exactly: SEEN: <my hero> | <teammate heroes, comma-separated> | <difficulty number and name>. Then the answer.
-        \(note.stringValue.isEmpty ? "" : "Note: \(note.stringValue)\n")\(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")
-        Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
-        \(mode.ask) If the screen shows no decision, give the one most useful tip right now.
+        Hero: \(heroManual && heroNow != nil ? "\(heroNow!.name) (set by me)" : "read from screenshot, bottom portrait" + (heroNow.map { " (last read: \($0.name))" } ?? "")).
+        Teammates: read from the top-bar portraits\(team.isEmpty ? "" : " (last read: \(team))").
+        Difficulty: \(diffManual ? "\(diff) (set by me)" : "read from screenshot, top-left" + (diff.isEmpty ? "" : " (last read: \(diff))")).
+        Start your reply with one line exactly: SEEN: <my hero> | <teammate heroes, comma-separated> | <difficulty number and name>.
+        \(GSI.summary().map { "Live game data (exact, trust over the screenshot): \($0)\n" } ?? "")Screenshot of my screen now. Read gold, round, lives, items, souvenirs and what's on offer.
+        \(answerFormat)
         """
         var shot = Data()
         send(remember: true, user: {
-            await MainActor.run { App.shared.panel.alphaValue = 0 }   // keep our panel out of the shot
-            defer { Task { @MainActor in App.shared.panel.alphaValue = 0.88 } }
+            await MainActor.run { App.shared.orb.alphaValue = 0 }   // keep our button out of the shot
+            defer { Task { @MainActor in App.shared.orb.alphaValue = 1 } }
             shot = try screenshot()
             return ["role": "user", "content": [
                 ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": shot.base64EncodedString()]],
                 ["type": "text", "text": ctx]]]
         }, done: { answer in
             if !heroFile.isEmpty { self.sentHero = heroNow?.name }
-            self.last = (ctx, answer, shot); self.rateRow.isHidden = false
+            self.last = (ctx, answer, shot)
+            let o = parseOptions(answer)
+            self.show(o.isEmpty ? .text(answer) : .options(o), rating: true)
+            self.say(o.first?.first?.name ?? answer.components(separatedBy: "\n").first ?? "")
         })
     }
 
     @objc func review() {
         guard !busy else { return }
-        guard !history.isEmpty else { output.string = "Nothing to review yet: ask during a run first."; show(); return }
-        let meta = "\(hero?.name ?? "?") · \(team.stringValue) · \(diffPop.titleOfSelectedItem ?? "?")"
+        guard !history.isEmpty else { show(.text("Nothing to review yet: ask during a run first.")); return }
+        let meta = "\(heroSel?.name ?? "?") · \(team) · \(diff)"
         let text = """
-        Run over. \(note.stringValue.isEmpty ? "" : "Result/notes: \(note.stringValue). ")Review this run from our conversation.
+        Run over. Review this run from our conversation.
         Give 3 short lessons for next time with this hero and team: what to buy, pick or play differently, and what worked. Max 6 lines.
         """
         send(remember: false, user: { ["role": "user", "content": text] }, done: { answer in
             let f = ratingsDir.deletingLastPathComponent().appendingPathComponent("run-reviews.md")
-            let entry = "\n## \(ISO8601DateFormatter().string(from: Date())) · \(meta)\n\(answer)\n"
-            appendFile(f, entry)
-            self.status.stringValue = "review saved to data/run-reviews.md"
+            appendFile(f, "\n## \(ISO8601DateFormatter().string(from: Date())) · \(meta)\n\(answer)\n")
+            self.show(.text(answer + "\n\nSaved to data/run-reviews.md"))
         })
     }
 
@@ -602,73 +570,131 @@ final class App: NSObject, NSApplicationDelegate {
         let id = "\(Int(Date().timeIntervalSince1970))"
         try? FileManager.default.createDirectory(at: ratingsDir, withIntermediateDirectories: true)
         try? l.img.write(to: ratingsDir.appendingPathComponent("\(id).jpg"))
-        let row: [String: Any] = ["id": id, "rating": b.tag, "hero": hero?.name ?? "auto", "team": team.stringValue,
-                                  "difficulty": diffPop.titleOfSelectedItem ?? "", "model": model, "ask": l.ctx, "answer": l.answer]
+        let row: [String: Any] = ["id": id, "rating": b.tag, "hero": heroSel?.name ?? "auto", "team": team,
+                                  "difficulty": diff, "model": model, "ask": l.ctx, "answer": l.answer]
         if let j = try? JSONSerialization.data(withJSONObject: row) { appendFile(ratingsDir.appendingPathComponent("ratings.jsonl"), String(decoding: j, as: UTF8.self) + "\n") }
-        status.stringValue = "rated \(b.tag)/5 · saved"
-        rateRow.isHidden = true
+        last = nil
+        closeCard()
     }
 
-    /// Streams one turn into the panel. remember: append to run memory.
+    // MARK: card
+
+    @objc func closeCard() { fadeTimer?.invalidate(); card.orderOut(nil) }
+    func startFade() {
+        fadeTimer?.invalidate()
+        fadeTimer = Timer.scheduledTimer(withTimeInterval: 20, repeats: false) { _ in
+            NSAnimationContext.runAnimationGroup({ $0.duration = 0.4; App.shared.card.animator().alphaValue = 0 },
+                                                 completionHandler: { App.shared.card.orderOut(nil) })
+        }
+    }
+
+    /// Draws the card next to the button, flipped and clamped to stay on screen.
+    func show(_ c: CardContent, rating: Bool = false) {
+        let stack = NSStackView(); stack.orientation = .vertical; stack.alignment = .leading; stack.spacing = 3
+        stack.edgeInsets = NSEdgeInsets(top: 10, left: 12, bottom: 6, right: 12)
+        let maxText: CGFloat = 300
+        func label(_ s: NSAttributedString) -> NSTextField {
+            let l = NSTextField(labelWithAttributedString: s)
+            l.maximumNumberOfLines = 0; l.lineBreakMode = .byWordWrapping; l.preferredMaxLayoutWidth = maxText
+            return l
+        }
+        let dim: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor]
+        switch c {
+        case .options(let os):
+            for (i, picks) in os.enumerated() {
+                if i > 0, let v = stack.views.last { stack.setCustomSpacing(10, after: v) }
+                stack.addArrangedSubview(label(NSAttributedString(string: i == 0 ? "Option A" : "Option B", attributes: dim)))
+                for (n, p) in picks.enumerated() {
+                    let s = NSMutableAttributedString(string: "\(n + 1). \(p.name)",
+                                                      attributes: [.font: NSFont.systemFont(ofSize: 13, weight: .medium), .foregroundColor: NSColor.white])
+                    if !p.why.isEmpty { s.append(NSAttributedString(string: "  — \(p.why)", attributes: dim)) }
+                    stack.addArrangedSubview(label(s))
+                }
+            }
+        case .text(let t):
+            stack.addArrangedSubview(label(NSAttributedString(string: t, attributes: [.font: NSFont.systemFont(ofSize: 12), .foregroundColor: NSColor.white])))
+        }
+        var bottom: [NSView] = []
+        if rating {
+            bottom += (1...5).map { n -> NSButton in
+                let b = NSButton(title: "\(n)", target: self, action: #selector(rate(_:))); b.tag = n
+                b.isBordered = false; b.font = .systemFont(ofSize: 11); b.contentTintColor = .secondaryLabelColor; return b
+            }
+        }
+        let spacer = NSView(); spacer.setContentHuggingPriority(.init(1), for: .horizontal)
+        let x = NSButton(title: "✕", target: self, action: #selector(closeCard)); x.isBordered = false; x.font = .systemFont(ofSize: 11)
+        let row = NSStackView(views: bottom + [spacer, x]); row.spacing = 6
+        stack.addArrangedSubview(row)
+
+        let size = stack.fittingSize
+        let w = min(max(size.width, 220), maxText + 24), h = size.height   // ponytail: width from fitting size; very long single words get clipped
+        row.widthAnchor.constraint(equalToConstant: w - 20).isActive = true
+        let bg = CardView(frame: NSRect(x: 0, y: 0, width: w, height: h))
+        bg.material = .hudWindow; bg.state = .active; bg.wantsLayer = true; bg.layer?.cornerRadius = 10; bg.layer?.masksToBounds = true
+        stack.frame = bg.bounds; stack.autoresizingMask = [.width, .height]
+        bg.addSubview(stack)
+        card.contentView = bg
+
+        let o = orb.frame, scr = (orb.screen ?? NSScreen.main!).visibleFrame
+        var px = o.midX > scr.midX ? o.minX - w - 6 : o.maxX + 6
+        var py = o.maxY - h
+        px = min(max(px, scr.minX), scr.maxX - w); py = min(max(py, scr.minY), scr.maxY - h)
+        card.setFrame(NSRect(x: px, y: py, width: w, height: h), display: true)
+        card.alphaValue = 1
+        card.orderFrontRegardless()
+        startFade()
+    }
+
+    // MARK: API
+
+    /// Streams one turn. remember: append to run memory.
     func send(remember: Bool, user makeUser: @escaping () async throws -> [String: Any], done: @escaping (String) -> Void) {
         guard let key = keychainGet() else { askForKey(); return }
         busy = true
-        show()
+        orbView.busy = true
+        closeCard()
         speech?.terminate()
-        rateRow.isHidden = true
-        status.stringValue = "📸 / 🤔 working…"
-        let (hero, model) = (self.hero, self.model)
+        let model = self.model
         let started = Date()
         Task.detached {
             var acc = StreamAcc()
             var err: String?
             do {
                 let user = try await makeUser()
-                let msgs = await MainActor.run { () -> [[String: Any]] in
-                    let a = App.shared!
-                    a.output.string = ""; a.status.stringValue = "🤔 thinking…"
-                    return a.history + [user]
-                }
+                let msgs = await MainActor.run { App.shared.history + [user] }
                 let body = buildBody(model: model, messages: msgs, stream: true, maxTokens: 4000)
                 let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: body))
                 if let h = resp as? HTTPURLResponse, h.statusCode != 200 {
                     var data = Data(); for try await b in bytes { data.append(b) }
                     throw apiError(h.statusCode, data)
                 }
-                for try await line in bytes.lines {
-                    let t = try acc.feed(line)
-                    if !t.isEmpty { let full = acc.text; await MainActor.run { App.shared.output.string = visible(full) } }
-                }
-                if acc.stop == "refusal" { err = "Claude declined this one. Try again or add a note." }
-                else if remember { await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": acc.blocks]] } }
+                for try await line in bytes.lines { _ = try acc.feed(line) }
+                if acc.stop == "refusal" { err = "Claude declined this one. Try again." }
+                else if remember { let blocks = acc.blocks; await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": blocks]] } }
             } catch { err = "⚠️ \(error.localizedDescription)" }
             let u = acc.usage
             let stats = String(format: "%.1fs", Date().timeIntervalSince(started))
                 + " · in \(u["input_tokens"] ?? 0) cached \(u["cache_read_input_tokens"] ?? 0) out \(u["output_tokens"] ?? 0)"
             log("ask \(model): " + (err ?? "ok stop=\(acc.stop ?? "?") chars=\(acc.text.count)") + " · " + stats)
+            let text = acc.text
             await MainActor.run {
                 let a = App.shared!
-                a.panel.alphaValue = 0.88
-                a.status.stringValue = stats + " · run \(a.history.count / 2)/\(maxHistory / 2)"
-                if let err { a.output.string = err } else {
-                    if let seen = parseSeen(acc.text) { a.applySeen(seen) }
-                    a.output.string = visible(acc.text); a.say(visible(acc.text)); done(visible(acc.text))
-                }
                 a.busy = false
-                if a.autoHide { a.hideTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { _ in a.panel.orderOut(nil) } }
+                a.orbView.busy = false
+                if let err { a.show(.text(err)) } else {
+                    if let seen = parseSeen(text) { a.applySeen(seen) }
+                    done(visible(text))
+                }
             }
         }
     }
 
-    /// Every 2 s: live-data light, and pick the hero from live data when it changes.
+    /// Every 2 s: button colour from live data, and the hero from live data when it changes.
     func tick() {
         let name = GSI.heroName()
-        liveLabel.stringValue = name == nil ? "● not in Midway" : "● Midway live"
-        liveLabel.textColor = name == nil ? .systemRed : .systemGreen
-        guard !busy, let name, let h = heroFor(gsi: name, in: heroList), h.name != heroPop.titleOfSelectedItem else { return }
-        heroPop.selectItem(withTitle: h.name)
-        heroChanged()
-        status.stringValue = "hero set from game: \(h.name)"
+        orbView.live = name != nil
+        guard !busy, !heroManual, let name, let h = heroFor(gsi: name, in: heroList), h.name != heroSel?.name else { return }
+        heroSel = h
     }
 }
 
@@ -757,4 +783,14 @@ let app = NSApplication.shared
 App.shared = App()
 app.delegate = App.shared
 app.setActivationPolicy(.accessory)
+if let i = CommandLine.arguments.firstIndex(of: "--cardpng") {   // layout check: draws a sample card to a PNG, no API call
+    let a = App.shared!
+    a.heroList = heroes(); a.buildWindows()
+    if CommandLine.arguments.contains("text") { a.show(.text("Claude ignored the format and wrote a long paragraph: buy Sange now, then Yasha next wave, and save the rest for Manta because the boss round needs dispels.")) } else {
+    a.show(.options(parseOptions("A: Point Booster — Agh in 2 waves | Aghanim's Scepter | Blade Mail\nB: Blink Dagger — if you keep dying | Heart")), rating: true) }
+    let v = a.card.contentView!, rep = v.bitmapImageRepForCachingDisplay(in: v.bounds)!
+    v.cacheDisplay(in: v.bounds, to: rep)
+    try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[i + 1]))
+    exit(0)
+}
 app.run()
