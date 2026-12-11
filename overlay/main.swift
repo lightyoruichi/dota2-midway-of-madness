@@ -373,7 +373,7 @@ final class CardView: NSVisualEffectView {
         trackingAreas.forEach(removeTrackingArea)
         addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways], owner: self))
     }
-    override func mouseEntered(with e: NSEvent) { App.shared.fadeTimer?.invalidate(); window?.alphaValue = 1 }
+    override func mouseEntered(with e: NSEvent) { App.shared.fadeTimer?.invalidate(); window?.animator().alphaValue = 1 }
     override func mouseExited(with e: NSEvent) { App.shared.startFade() }
 }
 
@@ -537,6 +537,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         send(remember: true, user: {
             await MainActor.run { App.shared.orb.alphaValue = 0 }   // keep our button out of the shot
             defer { Task { @MainActor in App.shared.orb.alphaValue = 1 } }
+            try await Task.sleep(nanoseconds: 60_000_000)   // let the window server hide the button first
             shot = try screenshot()
             return ["role": "user", "content": [
                 ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": shot.base64EncodedString()]],
@@ -584,7 +585,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         fadeTimer?.invalidate()
         fadeTimer = Timer.scheduledTimer(withTimeInterval: 20, repeats: false) { _ in
             NSAnimationContext.runAnimationGroup({ $0.duration = 0.4; App.shared.card.animator().alphaValue = 0 },
-                                                 completionHandler: { App.shared.card.orderOut(nil) })
+                                                 completionHandler: { if App.shared.card.alphaValue == 0 { App.shared.card.orderOut(nil) } })
         }
     }
 
@@ -635,12 +636,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         bg.addSubview(stack)
         card.contentView = bg
 
-        let o = orb.frame, scr = (orb.screen ?? NSScreen.main!).visibleFrame
+        guard let scr = (orb.screen ?? NSScreen.main ?? NSScreen.screens.first)?.visibleFrame else { return }
+        let o = orb.frame
         var px = o.midX > scr.midX ? o.minX - w - 6 : o.maxX + 6
         var py = o.maxY - h
         px = min(max(px, scr.minX), scr.maxX - w); py = min(max(py, scr.minY), scr.maxY - h)
         card.setFrame(NSRect(x: px, y: py, width: w, height: h), display: true)
-        card.alphaValue = 1
+        card.animator().alphaValue = 1   // animator: cancels a fade still running
         card.orderFrontRegardless()
         startFade()
     }
@@ -649,7 +651,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// Streams one turn. remember: append to run memory.
     func send(remember: Bool, user makeUser: @escaping () async throws -> [String: Any], done: @escaping (String) -> Void) {
-        guard let key = keychainGet() else { askForKey(); return }
+        if keychainGet() == nil { askForKey() }
+        guard let key = keychainGet() else { show(.text("No API key set. Use 🎪 → Set API key…")); return }
         busy = true
         orbView.busy = true
         closeCard()
@@ -670,6 +673,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
                 for try await line in bytes.lines { _ = try acc.feed(line) }
                 if acc.stop == "refusal" { err = "Claude declined this one. Try again." }
+                else if visible(acc.text).isEmpty { err = "No answer came back (stop: \(acc.stop ?? "?")). Try again." }
                 else if remember { let blocks = acc.blocks; await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": blocks]] } }
             } catch { err = "⚠️ \(error.localizedDescription)" }
             let u = acc.usage
