@@ -39,11 +39,28 @@ func log(_ s: String) {
 
 func read(_ rel: String) -> String { (try? String(contentsOf: skillDir.appendingPathComponent(rel), encoding: .utf8)) ?? "" }
 
-/// SKILL.md + every reference file (not per-hero files): ~95k tokens, cached for 1h.
+/// Text of the "## <prefix>…" section up to the next "## " heading ("" if absent).
+func section(_ t: String, _ prefix: String) -> String {
+    guard let r = t.range(of: "\n## " + prefix) else { return "" }
+    let rest = t[r.upperBound...]
+    return "## " + prefix + (rest.range(of: "\n## ").map { String(rest[..<$0.lowerBound]) } ?? String(rest))
+}
+
+/// SKILL.md + reference files, cached for 1h. Trimmed for cost (~25% smaller):
+/// ponytail: dropped community-notes (low value) and mode-guide (run-flow overrides it); other heroes'
+/// exclusive souvenirs (already in each hero file) and per-hero winning-builds sections (sent with heroBlock).
+let skipRefs: Set<String> = ["community-notes.md", "mode-guide.md"]
 func coreSystem() -> String {
     let refs = ((try? FileManager.default.contentsOfDirectory(atPath: skillDir.appendingPathComponent("references").path)) ?? [])
-        .filter { $0.hasSuffix(".md") }.sorted().map { "references/\($0)" }
-    return (["SKILL.md"] + refs).map { "<file path=\"\($0)\">\n\(read($0))\n</file>" }.joined(separator: "\n\n")
+        .filter { $0.hasSuffix(".md") && !skipRefs.contains($0) }.sorted().map { "references/\($0)" }
+    return (["SKILL.md"] + refs).map { f -> String in
+        var t = read(f)
+        if f.hasSuffix("/souvenirs.md") { t = t.replacingOccurrences(of: section(t, "Exclusive"), with: "## Exclusive\nIn each hero's file (sent with the hero).") }
+        if f.hasSuffix("/winning-builds.md"), let r = t.range(of: "\n## ", range: t.range(of: "## Room pool")!.upperBound..<t.endIndex) {
+            t = String(t[..<r.lowerBound]) + "\n\nPer-hero sections: sent with the hero's file."
+        }
+        return "<file path=\"\(f)\">\n\(t)\n</file>"
+    }.joined(separator: "\n\n")
 }
 
 struct Hero { let name: String; let slug: String }
@@ -57,7 +74,9 @@ func heroes() -> [Hero] {
 
 func heroBlock(_ h: Hero?) -> String {
     guard let h else { return "Hero: not set. Identify the hero from the screenshot or live data and use heroes.md." }
+    let wb = section(read("references/winning-builds.md"), h.name + " — ")
     return "<file path=\"references/heroes/\(h.slug).md\">\n\(read("references/heroes/\(h.slug).md"))\n</file>"
+        + (wb.isEmpty ? "" : "\n\n<file path=\"references/winning-builds.md (\(h.name) section)\">\n\(wb)\n</file>")
 }
 
 enum Mode: Int { case full = 1, buy, souvenir, reroll
@@ -318,7 +337,7 @@ final class App: NSObject, NSApplicationDelegate {
     var speech: Process?
     let d = UserDefaults.standard
 
-    var model: String { d.string(forKey: "model") ?? "claude-opus-5-5" }
+    var model: String { d.string(forKey: "model") ?? "claude-sonnet-5-5" }
     var speak: Bool { d.object(forKey: "speak") as? Bool ?? true }
     var autoHide: Bool { d.object(forKey: "autoHide") as? Bool ?? true }
     var hero: Hero? { heroList.first { $0.name == heroPop.titleOfSelectedItem } }
@@ -333,7 +352,7 @@ final class App: NSObject, NSApplicationDelegate {
             status.stringValue = GSI.installConfig()
         }
         if keychainGet() == nil { askForKey() }
-        warm()
+        status.stringValue = "ready · ⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll"
         Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in App.shared.tick() }
     }
 
@@ -455,7 +474,7 @@ final class App: NSObject, NSApplicationDelegate {
     @objc func pickModel(_ s: NSMenuItem) {
         d.set(s.representedObject as? String, forKey: "model")
         s.menu?.items.forEach { if $0.action == #selector(pickModel(_:)) { $0.state = $0 === s ? .on : .off } }
-        newRun(); warm()   // caches and thinking blocks are model-scoped
+        newRun()   // thinking blocks are model-scoped
     }
     @objc func toggleSpeak(_ s: NSMenuItem) { d.set(!speak, forKey: "speak"); s.state = speak ? .on : .off; if !speak { speech?.terminate() } }
     @objc func toggleHide(_ s: NSMenuItem) { d.set(!autoHide, forKey: "autoHide"); s.state = autoHide ? .on : .off }
@@ -469,28 +488,11 @@ final class App: NSObject, NSApplicationDelegate {
         a.addButton(withTitle: "Save"); a.addButton(withTitle: "Cancel")
         NSApp.activate(ignoringOtherApps: true)
         if a.runModal() == .alertFirstButtonReturn, !f.stringValue.isEmpty {
-            keychainSet(f.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)); warm()
+            keychainSet(f.stringValue.trimmingCharacters(in: .whitespacesAndNewlines))
         }
     }
 
     func show() { hideTimer?.invalidate(); panel.orderFrontRegardless() }
-
-    /// max_tokens 0 request: writes the 1h system cache so the first real ask is fast.
-    func warm() {
-        guard let key = keychainGet() else { return }
-        let model = self.model
-        let body = buildBody(model: model, messages: [["role": "user", "content": "ready"]], stream: false, maxTokens: 0)
-        status.stringValue = "warming cache…"
-        Task.detached {
-            var msg = "ready · ⌥Space ask · ⌥1 buy · ⌥2 pick · ⌥3 reroll"
-            do {
-                let (data, resp) = try await URLSession.shared.data(for: request(key: key, body: body))
-                if let h = resp as? HTTPURLResponse, h.statusCode != 200 { msg = "⚠️ " + apiError(h.statusCode, data).localizedDescription }
-            } catch { msg = "⚠️ \(error.localizedDescription)" }
-            log("warm \(model): \(msg)")
-            await MainActor.run { if !App.shared.busy { App.shared.status.stringValue = msg } }
-        }
-    }
 
     func say(_ text: String) {
         speech?.terminate()
@@ -651,8 +653,8 @@ if CommandLine.arguments.contains("--selftest") {
     let hs = heroes()
     precondition(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
     let core = coreSystem()
-    precondition(core.contains("game-update.md") && core.contains("souvenirs.md") && core.count > 300_000, "core incomplete: \(core.count)")
-    precondition(heroBlock(hs.first { $0.name == "Sniper" }).contains("Training Scope"), "hero block incomplete")
+    precondition(core.contains("game-update.md") && core.contains("Admiral's Cutlass") && !core.contains("Shodo Sai can parry") && !core.contains("## Sniper — ") && !core.contains("community-notes.md\">") && core.count < 320_000, "core incomplete: \(core.count)")
+    precondition(heroBlock(hs.first { $0.name == "Sniper" }).contains("Training Scope") && heroBlock(hs.first { $0.name == "Sniper" }).contains("## Sniper — "), "hero block incomplete")
 
     var acc = StreamAcc()
     for l in [#"data: {"type":"message_start","message":{"usage":{"input_tokens":5,"cache_read_input_tokens":90000}}}"#,
@@ -700,7 +702,7 @@ if CommandLine.arguments.contains("--apitest") {
     let hs = heroes()
     func turn(_ msgs: [[String: Any]]) async throws -> StreamAcc {
         var acc = StreamAcc()
-        let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: buildBody(model: "claude-opus-5-5", messages: msgs, stream: true, maxTokens: 300)))
+        let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: buildBody(model: "claude-sonnet-5-5", messages: msgs, stream: true, maxTokens: 300)))
         if let h = resp as? HTTPURLResponse, h.statusCode != 200 { var d = Data(); for try await b in bytes { d.append(b) }; throw apiError(h.statusCode, d) }
         for try await line in bytes.lines { _ = try acc.feed(line) }
         return acc

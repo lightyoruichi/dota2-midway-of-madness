@@ -28,11 +28,11 @@ overlay/build.sh && open overlay/build/Midway.app
 - **Review run**: put the result in the Note field ("lost at Cogliacci R14"), then press it. You get 3 lessons for next time, appended to `data/run-reviews.md`.
 
 ## 🎪 menu
-- Model: Opus 5.5 (smarter) or Sonnet 5.5 (faster, cheaper)
+- Model: Sonnet 5.5 (default, cheaper) or Opus 5.5 (smarter, ~2× cost)
 - Read answers aloud on/off
 - Auto-hide the panel after 25 s on/off
 - Reinstall the GSI config
 - Set API key
 
 ## Cost
-All skill files (~95k tokens) are cached for 1 hour. The cache is loaded once at launch and again when you change hero or model: about $0.75 on Opus, less on Sonnet. After that, each ask costs about 2¢ for the cache read, plus the screenshot and the answer.
+The skill files (~140k tokens) are cached for 1 hour, written on your first ask: about $0.55 on Sonnet ($1.10 on Opus). After that, each ask costs about 2¢ on Sonnet (cache read + screenshot + answer). Nothing is sent at launch.
