@@ -103,6 +103,31 @@ func visible(_ text: String) -> String {
     return String(text[text.index(after: nl)...]).trimmingCharacters(in: .newlines)
 }
 
+struct Pick { let name: String; let why: String }
+
+/// "A: pick — why | pick | pick" / "B: …" lines → [Option A picks, Option B picks]. [] when there is no A line.
+func parseOptions(_ text: String) -> [[Pick]] {
+    var out: [String: [Pick]] = [:]
+    for raw in text.components(separatedBy: "\n") {
+        let l = raw.replacingOccurrences(of: "*", with: "").trimmingCharacters(in: CharacterSet(charactersIn: "-•# ").union(.whitespaces))
+        guard l.count > 2, let label = l.first.map(String.init), label == "A" || label == "B", l.dropFirst().hasPrefix(":") else { continue }
+        out[label] = l.dropFirst(2).components(separatedBy: "|").prefix(3).compactMap { part in
+            let p = part.components(separatedBy: " — ").count > 1 ? part.components(separatedBy: " — ") : part.components(separatedBy: " - ")
+            let name = p[0].trimmingCharacters(in: .whitespaces)
+            return name.isEmpty ? nil : Pick(name: name, why: p.dropFirst().joined(separator: " — ").trimmingCharacters(in: .whitespaces))
+        }
+    }
+    guard let a = out["A"], !a.isEmpty else { return [] }
+    return [a] + (out["B"].map { $0.isEmpty ? [] : [$0] } ?? [])
+}
+
+let answerFormat = """
+After the SEEN line, answer in exactly this format and nothing else:
+A: <pick> — <reason, max 4 words> | <pick> | <pick>
+B: <alternative pick> — <reason> | <pick>
+A is the best line, picks in the order to do them (buy, pick, socket, reroll or save). 1–3 picks per line. Add B only if there is a real alternative. Reasons optional. If the screen shows no decision, give the most useful next buy as A.
+"""
+
 // MARK: - Keychain
 
 let kcService = "midway-overlay.anthropic-api-key"
@@ -654,6 +679,13 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
     let core = coreSystem()
     precondition(core.contains("game-update.md") && core.contains("Admiral's Cutlass") && !core.contains("Shodo Sai can parry") && !core.contains("## Sniper — ") && !core.contains("community-notes.md\">") && core.count < 320_000, "core incomplete: \(core.count)")
+    let o = parseOptions("A: Point Booster — Agh in 2 waves | Aghanim's Scepter | Blade Mail\nB: Blink Dagger — if you keep dying | Heart")
+    precondition(o.count == 2 && o[0].count == 3 && o[1].count == 2, "options shape")
+    precondition(o[0][0].name == "Point Booster" && o[0][0].why == "Agh in 2 waves" && o[0][1].why == "", "pick split")
+    precondition(parseOptions("**A:** Sange | Yasha").first?.count == 2, "markdown-wrapped label")
+    precondition(parseOptions("A: Sange").count == 1, "B optional")
+    precondition(parseOptions("Just buy Sange.").isEmpty, "prose → empty")
+    precondition(parseOptions("A: a|b|c|d").first?.count == 3, "max 3 picks")
     precondition(heroBlock(hs.first { $0.name == "Sniper" }).contains("Training Scope") && heroBlock(hs.first { $0.name == "Sniper" }).contains("## Sniper — "), "hero block incomplete")
 
     var acc = StreamAcc()
