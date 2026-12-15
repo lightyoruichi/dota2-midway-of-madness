@@ -110,11 +110,23 @@ func parseOptions(_ text: String) -> [[Pick]] {
     return [a] + (out["B"].map { $0.isEmpty ? [] : [$0] } ?? [])
 }
 
+/// Optional "TIP: …" line (community tip) → text; nil when absent or "none".
+func parseTip(_ text: String) -> String? {
+    for raw in text.components(separatedBy: "\n") {
+        let l = raw.replacingOccurrences(of: "*", with: "").trimmingCharacters(in: .whitespaces)
+        guard l.lowercased().hasPrefix("tip:") else { continue }
+        let t = l.dropFirst(4).trimmingCharacters(in: .whitespaces)
+        return t.isEmpty || t.lowercased() == "none" ? nil : t
+    }
+    return nil
+}
+
 let answerFormat = """
 After the SEEN line, answer in exactly this format and nothing else:
 A: <pick> — <reason, max 4 words> | <pick> | <pick>
 B: <alternative pick> — <reason> | <pick>
 A is the best line, picks in the order to do them (buy, pick, socket, reroll or save). 1–3 picks per line. Add B only if there is a real alternative. Reasons optional. If the screen shows no decision, give the most useful next buy as A.
+Optionally one last line: TIP: <one tip from community-tips.md that fits this exact screen, max 20 words>. Leave it out unless one clearly fits. Tips never override A/B, which come from game data and win stats.
 """
 
 // MARK: - Keychain
@@ -332,7 +344,7 @@ struct StreamAcc {
 
 // MARK: - UI
 
-enum CardContent { case options([[Pick]]), text(String) }
+enum CardContent { case options([[Pick]], tip: String?), text(String) }
 
 /// Round floating button: click = ask, drag = move (frame autosaved as "MidwayOrb").
 final class OrbView: NSView {
@@ -546,7 +558,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if !heroFile.isEmpty { self.sentHero = heroNow?.name }
             self.last = (ctx, answer, shot)
             let o = parseOptions(answer)
-            self.show(o.isEmpty ? .text(answer) : .options(o), rating: true)
+            self.show(o.isEmpty ? .text(answer) : .options(o, tip: parseTip(answer)), rating: true)
             self.say(o.first?.first?.name ?? answer.components(separatedBy: "\n").first ?? "")
         })
     }
@@ -601,7 +613,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let dim: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor]
         switch c {
-        case .options(let os):
+        case .options(let os, let tip):
             for (i, picks) in os.enumerated() {
                 if i > 0, let v = stack.views.last { stack.setCustomSpacing(10, after: v) }
                 stack.addArrangedSubview(label(NSAttributedString(string: i == 0 ? "Option A" : "Option B", attributes: dim)))
@@ -611,6 +623,12 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                     if !p.why.isEmpty { s.append(NSAttributedString(string: "  — \(p.why)", attributes: dim)) }
                     stack.addArrangedSubview(label(s))
                 }
+            }
+            if let tip, let v = stack.views.last {
+                stack.setCustomSpacing(10, after: v)
+                let s = NSMutableAttributedString(string: "Tip: ", attributes: [.font: NSFont.systemFont(ofSize: 11, weight: .medium), .foregroundColor: NSColor.systemYellow])
+                s.append(NSAttributedString(string: tip + "  · Reddit", attributes: dim))
+                stack.addArrangedSubview(label(s))
             }
         case .text(let t):
             stack.addArrangedSubview(label(NSAttributedString(string: t, attributes: [.font: NSFont.systemFont(ofSize: 12), .foregroundColor: NSColor.white])))
@@ -716,6 +734,10 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(parseOptions("A: Sange").count == 1, "B optional")
     precondition(parseOptions("Just buy Sange.").isEmpty, "prose → empty")
     precondition(parseOptions("A: a|b|c|d").first?.count == 3, "max 3 picks")
+    precondition(parseTip("A: Sange\nTIP: skip Eldritch Daedalus parts") == "skip Eldritch Daedalus parts", "tip line")
+    precondition(parseTip("A: Sange\n**Tip:** wait for clean") == "wait for clean", "tip markdown")
+    precondition(parseTip("A: Sange") == nil && parseTip("A: Sange\nTIP: none") == nil, "no tip")
+    precondition(parseOptions("A: Sange\nTIP: x | y").count == 1, "tip line not an option")
     precondition(heroBlock(hs.first { $0.name == "Sniper" }).contains("Training Scope") && heroBlock(hs.first { $0.name == "Sniper" }).contains("## Sniper — "), "hero block incomplete")
 
     var acc = StreamAcc()
@@ -791,7 +813,7 @@ if let i = CommandLine.arguments.firstIndex(of: "--cardpng") {   // layout check
     let a = App.shared!
     a.heroList = heroes(); a.buildWindows()
     if CommandLine.arguments.contains("text") { a.show(.text("Claude ignored the format and wrote a long paragraph: buy Sange now, then Yasha next wave, and save the rest for Manta because the boss round needs dispels.")) } else {
-    a.show(.options(parseOptions("A: Point Booster — Agh in 2 waves | Aghanim's Scepter | Blade Mail\nB: Blink Dagger — if you keep dying | Heart")), rating: true) }
+    a.show(.options(parseOptions("A: Point Booster — Agh in 2 waves | Aghanim's Scepter | Blade Mail\nB: Blink Dagger — if you keep dying | Heart\nTIP: Skip Daedalus parts with an Eldritch slot; wait for a clean copy"), tip: "Skip Daedalus parts with an Eldritch slot; wait for a clean copy"), rating: true) }
     let v = a.card.contentView!, rep = v.bitmapImageRepForCachingDisplay(in: v.bounds)!
     v.cacheDisplay(in: v.bounds, to: rep)
     try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: CommandLine.arguments[i + 1]))

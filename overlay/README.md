@@ -11,7 +11,7 @@ Option B
               1 2 3 4 5   ✕
 ```
 
-Option A is the best line, in order. Option B appears only when there's a real alternative. The card fades after 20 s (hover keeps it), and Option A's first pick is read aloud.
+Sometimes a yellow **Tip** line follows: one player tip from `skill/references/community-tips.md` (collected from r/DotA2) that fits your screen. Tips never override the picks. Option A is the best line, in order. Option B appears only when there's a real alternative. The card fades after 20 s (hover keeps it), and Option A's first pick is read aloud.
 
 It only reads your screen. It never clicks or buys anything for you.
 

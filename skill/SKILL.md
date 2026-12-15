@@ -25,6 +25,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 | Comp / who to play with / missing role | `team-stats.md` (data) + `team-synergy.md` (pairs, roles) |
 | How builds shift with teammates | `team-stats.md` "Build shifts by teammates" for the hero |
 | Broken combos, high-difficulty tips, player habits | `community-notes.md` |
+| Short player tips (Daedalus/Eldritch sockets, shop habits, roles, Aghanim) | `community-tips.md` (r/DotA2, Dec 2026) |
 | Bug / "is this working?" / crash | `known-bugs.md` |
 | Bosses | `bosses.md` (its end block "Dec 10 patch changes" overrides the rest) |
 | Cogs, unlocks, difficulty rules | `mode-guide.md`, `strange-exchange.md` |
