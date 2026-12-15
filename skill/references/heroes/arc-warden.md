@@ -112,15 +112,14 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
-- Souvenir **Flux Capacitor**: bonus_knockback_radius ∅ → 75
-- Souvenir **Double Bubble**: bonus_attack_range ∅ → 40; bonus_damage ∅ → 40; melee_attack_range_pct ∅ → 25
+- Souvenir **Flux Capacitor**: bonus_knockback_radius ∅ → 75; push_damage_multiplier 1.5 → 2.0
+- Souvenir **Double Bubble**: bonus_attack_range ∅ → 50; bonus_damage ∅ → 50; melee_attack_range_pct ∅ → 25
 - Souvenir **Blastfire Wraith**: spark_damage_pct ∅ → 100
-- Souvenir **Attunement Core**: additional_duration 6 → 3
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
 - Souvenir **Flux Capacitor** now: Increases Flux knockback radius by 75.
-- Souvenir **Double Bubble** now: Magnetic Field Attack Speed Bonus stacks with itself, and each Magnetic Field also grants stacking +40 Attack Damage and +40 Attack Range. Melee units receive 25% of the Attack Range Bonus.
+- Souvenir **Double Bubble** now: Magnetic Field Attack Speed Bonus stacks with itself, and each Magnetic Field also grants stacking +50 Attack Damage and +50 Attack Range. Melee units receive 25% of the Attack Range Bonus.
 - Souvenir **Blastfire Wraith** now: Every 3 attacks launches a Spark Wraith that deals 100% damage at the nearest enemy to your target.
 - Augment arc_warden_summon_runes_dc_num_runes: num_runes 0 1 2 3 → 0 0 1 2
 - Augment arc_warden_flux_dc_duration: duration 1 2 3 4 → 1.5 3 4.5 6
@@ -128,11 +127,12 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment arc_warden_magnetic_field_dc_attack_speed_bonus: attack_speed_bonus 15 30 45 60 → 20 40 60 80
 - Augment arc_warden_magnetic_field_dc_radius: radius 40 80 120 160 → 50 75 100 125
 - Augment arc_warden_spark_wraith_dc_spark_damage_base: spark_damage_base 40 80 120 160 → 100 150 200 250
-- Augment arc_warden_spark_wraith_dc_damage_radius: damage_radius 40 80 120 160 → 60 90 120 150
+- Augment arc_warden_spark_wraith_dc_damage_radius: damage_radius 40 80 120 160 → 75 125 175 225
 - Augment arc_warden_tempest_double_dc_duration: duration 2 4 6 8 → 0 3 5 7
 - Augment arc_warden_tempest_double_dc_AbilityCooldown_AbilityCastRange: AbilityCooldown 5 10 15 20 → 8 12 16 20
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
+- Souvenir augment relic_flux_repulsor_push_damage_multiplier: push_damage_multiplier 0 0 0.75 1.0 → 0 0.5 1.0 1.5
 - Souvenir augment relic_attunement_core_duration_AbilityCooldown: AbilityCooldown 0 0 8 12 → 0 0 6 9

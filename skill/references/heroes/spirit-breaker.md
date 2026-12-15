@@ -106,23 +106,29 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
-- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Frenzied Whistle**: min_distance ∅ → 2000
+- Souvenir **Heavy Dice**: bash_lifesteal_pct ∅ → 50
+- Souvenir **Planeshifting Gauntlets**: bonus_attack_speed 40 → 75; bonus_move_speed ∅ → 75; bonus_proc_chance_pct ∅ → 25
 - Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
 - Souvenir **Frenzied Whistle** now: After reaching its target, Charge of Darkness automatically recasts on a random valid enemy at least 2000 distance away (or the furthest valid enemy if none are that far) as long as Spirit Breaker has enough mana.
+- Souvenir **Heavy Dice** now: Greater Bash heals Spirit Breaker for 50% of the damage it deals.
+- Souvenir **Planeshifting Gauntlets** now: After casting Nether Strike, Spirit Breaker becomes ethereal for 6s and gains 75 attack speed, 75 movement speed, and 25% enhanced chance for random effects to occur.
 - Augment spirit_breaker_charge_of_darkness_movement_speed: movement_speed 50 75 100 125 → 100 150 200 250
 - Augment spirit_breaker_bulldoze_movement_speed: movement_speed 3 4 5 6 → 6 8 10 12
 - Augment spirit_breaker_bulldoze_duration: duration 1 1.5 2 2.5 → 2 2.5 3 3.5
 - Augment spirit_breaker_nether_strike_damage: damage 50 75 100 125 → 150 200 250 300
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_planeshifting_gauntlets_attack_speed: bonus_attack_speed 0 0 30 40 → 0 0 50 75

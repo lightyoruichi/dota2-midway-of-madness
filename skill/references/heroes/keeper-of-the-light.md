@@ -130,6 +130,7 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment keeper_of_the_light_chakra_magic_mana_restore: mana_restore 40 60 80 100 → 100 150 200 250
 - Augment keeper_of_the_light_spirit_form_duration: duration 8 12 16 20 → 4 6 8 10
 - Augment keeper_of_the_light_will_o_wisp_wisp_damage: wisp_damage 80 120 160 200 → 100 150 200 250
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
 - Ability **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350

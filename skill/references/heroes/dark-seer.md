@@ -141,8 +141,8 @@ Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine
 
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
-- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Pocket Mirror**: incoming_damage_multiplier ∅ → 2
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
@@ -153,7 +153,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment dark_seer_vacuum_dc_damage: damage 100 150 200 250 → 125 175 225 275
 - Augment dark_seer_ion_shell_damage_per_second: damage_per_second 20 30 40 50 → 24 36 48 60
 - Augment dark_seer_normal_punch_dc_max_damage: max_damage 100 150 200 250 → 100 175 250 325
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
 - Ability **dark_seer_ion_shell**: AbilityCooldown 9 → 9 8.5 8 7.5

@@ -109,8 +109,9 @@ Hurricane Pike, Daedalus, Kaya and Sange, Octarine Core, Bloodstone, Gleipnir, W
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
@@ -120,7 +121,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment snapfire_lil_shredder_damage: damage 16 24 32 40 → 20 30 40 50
 - Augment snapfire_mortimer_kisses_damage_per_impact_burn_damage: burn_damage 20 30 40 50 → 35 50 65 80
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
+- Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Ability **snapfire_lil_shredder**: damage_pct 75 → 45 55 65 75

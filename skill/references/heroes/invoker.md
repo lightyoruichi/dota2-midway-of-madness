@@ -136,7 +136,7 @@ Guardian Greaves, Octarine Core, Bloodstone, Refresher Orb, Shiva's Guard, Crell
 
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Sadron's Fourfold Splinter**: ice_wall_damage_pct ∅ → 50; ice_wall_slow_pct ∅ → 50; icicle_damage_pct 80 → 100
 - Souvenir **Buluphont's Aureal Halo**: confusion_attack_range_bonus ∅ → 150; confusion_attack_range_min ∅ → 600; confusion_attack_speed ∅ → 100; confusion_damage_pct ∅ → 25; confusion_duration_pct ∅ → 150; confusion_fake_self_attack_lifetime ∅ → 0.8; confusion_force_attack_buffer ∅ → 200; confusion_movement_speed_pct ∅ → 35
@@ -168,7 +168,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment invoker_ice_wall_damage_per_second_duration: damage_per_second 9 17 25 33 → 16 24 32 40; duration 0.45 0.85 1.25 1.65 → 2.5 3.0 3.5 4
 - Augment invoker_deafening_blast_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
 - Augment invoker_deafening_blast_damage_knockback_duration: damage 35 70 105 140 → 100 150 200 250; knockback_duration 0.2 0.35 0.5 0.65 → 0.4 0.6 0.8 1.0
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
 - Ability **invoker_ghost_walk**: AbilityCooldown 30 → 25

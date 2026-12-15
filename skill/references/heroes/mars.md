@@ -115,8 +115,9 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
@@ -138,10 +139,12 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment mars_dauntless_dc_regen_pct: regen_pct_per_boss 10 20 30 40 → 5 10 15 20; regen_pct_per_captain 5 10 15 20 → 2.5 5 7.5 10; regen_pct_per_unit 1 2 3 4 → 0.5 1 1.5 2
 - Augment mars_arena_of_blood_dc_spear_damage: spear_damage 40 60 80 100 → 80 120 160 200
 - Augment mars_arena_of_blood_dc_health_regen: health_regen 20 30 40 50 → 40 60 80 100
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
+- Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
+- Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
 - Souvenir augment relic_boomstick_explosion_damage_pct: explosion_damage_pct 25 50 75 100 → 0 0 75 100
 - Souvenir augment relic_legion_standard_scepter_bonus_damage: scepter_bonus_damage 25 50 75 100 → 0 0 75 100
-- Souvenir augment relic_colosseum_ring_count: ring_count 1 1 2 2 → 0 0 0 1
 - New item **Crusader's Sabatons** (cost ?; = Phase Boots + Vanguard): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.  Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.  Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.

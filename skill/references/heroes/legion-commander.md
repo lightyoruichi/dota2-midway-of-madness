@@ -137,9 +137,10 @@ Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
+- Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Pyrebrand**: max_health_regen_pct ∅ → 1
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
@@ -152,10 +153,13 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment legion_commander_press_the_attack_duration: duration 1.0 1.5 1.5 2.0 → 0 1.0 1.5 2
 - Augment legion_commander_overwhelming_odds_dc_shard_barrier_per_unit_shard_barrier_per_captain: shard_barrier_per_captain 40 60 80 100 → 30 50 70 90; shard_barrier_per_unit 9 12 15 18 → 6 9 12 15
 - Augment legion_commander_overwhelming_odds_dc_shield_duration: shield_duration 1 2 3 4 → 0 1 2 3
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
+- Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
+- Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
 - New item **Overwhelming Odds Tome** (cost 800): Passive: Against All Odds 100% of the health you lose is accumulated to the damage of your next Overwhelming Odds.

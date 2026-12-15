@@ -109,9 +109,11 @@ Guardian Greaves, Daedalus, Mjollnir, Butterfly, Parasma, Satanic, Moon Shard, C
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Admiral's Cutlass**: str_damage_pct ∅ → 150
+- Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Dimensional Blade**: cleave_attacks ∅ → 3
+- Souvenir **Aether Echoes**: teleport_distance ∅ → 200
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
 - Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
@@ -120,5 +122,6 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
 - Augment void_spirit_resonant_pulse_dc_damage: damage 90 135 180 225 → 100 150 200 250
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50

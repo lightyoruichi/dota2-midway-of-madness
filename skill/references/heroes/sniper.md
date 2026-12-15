@@ -133,8 +133,9 @@ Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Sawed-off Barrel**: cooldown 10 → 8; headshot_damage_multiplier ∅ → 2; mana_cost 50 → 40
 - Souvenir **Training Scope**: max_stacks_per_round ∅ → 5
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
@@ -145,7 +146,8 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment sniper_concussive_grenade_damage_knockback_distance: damage 50 100 150 200 → 100 150 200 250; knockback_distance 50 100 150 200 → 100 150 200 250
 - Augment sniper_concussive_grenade_radius_slow_debuff_duration: debuff_duration 0.5 1.0 1.5 2.0 → 1.25 1.5 1.75 2.0; radius 25 50 75 100 → 50 75 100 125; slow 5 10 15 20 → 10 15 20 25
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
 - Ability **sniper_shrapnel**: AbilityChargeRestoreTime 25 → 25 23 21 19

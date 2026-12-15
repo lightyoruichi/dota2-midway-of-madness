@@ -122,9 +122,9 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
-- Souvenir **Wheel of Fortune**: crit_multiplier 350 → 400
-- Souvenir **Fatespinner's Threads**: radius 600 → 700; reflect_damage_pct 200 → 300
-- Souvenir **Flameweaver's Spark**: efficacy_pct 100 → 75
+- Souvenir **Wheel of Fortune**: crit_chance 30 → 35; crit_multiplier 350 → 400
+- Souvenir **Fatespinner's Threads**: radius 600 → 900; reflect_damage_pct 200 → 300
+- Souvenir **Flameweaver's Spark**: efficacy_pct 100 → 90
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
@@ -135,7 +135,9 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment oracle_false_promise_dc_duration: duration 1.0 2.0 3.0 4.0 → 1.0 1.5 2.0 2.5
 - Augment oracle_false_promise_dc_heal_amp_pct: heal_amp_pct 15 30 45 60 → 20 30 40 50
 - Augment oracle_rain_of_destiny_dc_damage_duration_radius: duration 1 2 3 4 → 0.5 1 1.5 2.0
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_wheel_of_fortune_crit_multiplier: crit_multiplier 0 0 100 150 → 0 75 125 175
-- Souvenir augment relic_fatespinners_threads_reflect_damage_pct: reflect_damage_pct 0 0 35 50 → 0 50 75 100
-- Souvenir augment relic_pyromancers_flint_efficacy_pct: efficacy_pct 0 0 40 60 → 0 15 25 35
+- Souvenir augment relic_wheel_of_fortune_crit_multiplier: crit_multiplier 0 0 100 150 → 0 100 150 200
+- Souvenir augment relic_fatespinners_threads_reflect_damage_pct: reflect_damage_pct 0 0 35 50 → 0 50 100 150
+- Souvenir augment relic_pyromancers_flint_efficacy_pct: efficacy_pct 0 0 40 60 → 0 20 30 40
+- Souvenir augment relic_false_prophets_manuscripts_damage_amp: bonus_damage_amp_pct 0 0 10 15 → 0 0 5 10

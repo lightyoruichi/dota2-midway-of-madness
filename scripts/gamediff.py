@@ -322,6 +322,23 @@ for aid, a in K("npc_abilities_cogliacci_boss").items():
 summons = [u for u in units if "cogliacci" in u and u != "npc_dota_boss_cogliacci"]
 md.append(f"Summons/props: {', '.join(summons)}")
 
+# What changed since the previous generated file: silent hotfixes ship without patch notes.
+NEW = "## New since client "
+old = OUT.read_text() if OUT.exists() else ""
+oldver = re.search(r"client (\d+)", old.split("\n", 1)[0])
+if oldver and oldver.group(1) != inf.get("ClientVersion"):
+    seen, fresh, parent = set(old.splitlines()), [], None
+    for l in md:
+        if l.startswith("- "): parent = l
+        if l.strip().startswith("- ") and l not in seen:
+            if l.startswith("  ") and parent and parent not in fresh: fresh.append(parent)
+            prev = next((o for o in old.splitlines() if ":" in l and o.startswith(l.split(":", 1)[0] + ":")), None)
+            fresh.append(l + (f"  ‹was in {oldver.group(1)}: {prev.split(':', 1)[1].strip()}›" if prev and l.startswith("- ") and len(prev) < 300 else ""))
+    latest = [f"{NEW}{oldver.group(1)} (latest update; no patch notes, read from the game files. → arrows compare to the pre-Dec 10 datamine; ‹was› gives the previous client's line)"] + (fresh or ["- none"]) + [""]
+else:  # same client as last run: keep that section
+    m = re.search(rf"^{re.escape(NEW)}.*?\n\n", old, re.S | re.M)
+    latest = m.group(0).rstrip("\n").split("\n") + [""] if m else []
+md[4:4] = latest
 OUT.write_text("\n".join(md) + "\n")
 
 # per-hero blocks + files for new heroes

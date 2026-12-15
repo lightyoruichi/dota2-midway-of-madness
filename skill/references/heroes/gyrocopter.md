@@ -142,8 +142,10 @@ Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine
 ## Dec 10 patch changes (game files)
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 60
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
+- Souvenir **Aviator's Radio**: call_down_power_pct 30 → 60
 - Souvenir **Napalm Array**: attack_damage_pct 50 → 40
 - Souvenir **Wingman's Badge**: max_rocket_fx_per_tick ∅ → 3; max_spawned_wingmen ∅ → 4; wingman_count 1 → 2
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
@@ -155,7 +157,11 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment gyrocopter_homing_missile_damage: hit_damage 110 205 300 395 → 100 150 200 250
 - Augment gyrocopter_call_down_total_strikes: damage 150 200 250 300 → 200 275 350 425
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
-- Souvenir augment relic_wild_raptors_dive: dive_damage_strength_pct 0 0 15 20 → 0 0 30 60
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
+- Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_aviators_radio_power: call_down_power_pct 0 0 20 30 → 0 0 30 40
+- Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
+- Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_napalm_array_damage: attack_damage_pct 0 0 25 50 → 0 0 20 40; napalm_volleys 0 0 1 2 → 0 0 0 1; trail_duration 0 0 1.5 3 → 0 0 1 2
 - Souvenir augment relic_wingmans_badge_count: wingman_count 0 0 2 3 → 0 0 1 2

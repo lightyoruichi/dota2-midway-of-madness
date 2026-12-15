@@ -30,7 +30,7 @@ Primary DOTA_ATTRIBUTE_INTELLECT · BaseStrength 20 · StrengthGain 2.4 · BaseA
 ## Souvenirs (exclusive)
 - **Bloated Bilesac**: Cosmic Horrors explode when they die, dealing 100% of Cosmic Horrors' Impact Damage and Madness to all enemies within its Impact Radius. Enemies hit are slowed by 100% for 0.2s. Lesser horrors explode for 50% of the damage, Madness, and slow duration. Augments: impact_pct
 - **Fertile Wraps**: Enemies that die while under the effects of Eldritch Grasp have a 50% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned. Augments: spawn_chance
-- **Curse Whistle**: Allies hit by Shriek are healed for Shriek's damage and gain 40% physical and magical lifesteal for 3s. Bex has the lifesteal buff while Shriek is active. Augments: lifesteal_pct
+- **Curse Whistle**: Allies hit by Shriek of Shuggoth are healed for its damage value and gain 40% physical and magical lifesteal for 3s. Bex also gains the lifesteal buff while Shriek of Shuggoth is active. Augments: lifesteal_pct
 - **Engorger's Orb**: The Howling Mass can be learned at level 1 and gains +1 max level. While The Howling Mass is active, each enemy Bex kills within 600 units grants +1 AoE bonus for the rest of The Howling Mass and extends its duration by 1s for captains or 0.1s for other units. Bonus duration is capped at 200% of the base duration. Augments: aoe_per_kill
 
 ## Skill augments (Common/Uncommon/Rare/Legendary)

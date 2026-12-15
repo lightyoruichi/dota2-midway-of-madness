@@ -134,6 +134,7 @@ Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine
 Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
+- Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Dragon Wings**: light_strike_array_pct ∅ → 50; strike_interval_distance ∅ → 250
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
@@ -144,7 +145,10 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment lina_flame_cloak_flame_cloak_duration: flame_cloak_duration 1 2 3 4 → 0 1 2 3
 - Augment lina_flame_cloak_spell_amp_magic_resistance: spell_amp 6 8 10 12 → 3 5 7 9
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
+- Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_dancing_dragon_cast_range: bonus_cast_range 0 0 50 100 → 0 0 250 500
 - Ability **lina_laguna_blade**: damage 500 650 800 → 450 600 750

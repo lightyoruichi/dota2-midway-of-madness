@@ -418,7 +418,10 @@ Note: A strong physical-team upgrade when Desolator is already doing work and th
 Overrides everything above.
 
 ### Item value changes
+- **Rod of Atos** text now: Deals 100 magic damage to the target and all units the projectile passes through.
+- **Gleipnir** text now: Radius: %radius_tooltip%  Deals 200 magic damage to the targets and all units the chains pass through.
 - **Book of the Dead** text now: Active: Greater Demonic Summoning Summons 2 Warriors and 2 Archers to fight for you for 65 seconds. Warrior: Burns mana every hit, and deals magical damage to whoever kills it. Health: 1600 Damage: 134 Mana Break Damage: 50 Last Will Damage: 800  Archer: Has a basic dispel ability with a slow and a passive movement speed aura. Health: 1300 Damage: 131 Aura Move Speed: 9 Aura Radius: 1200
+- **Prince's Knife** text now: Enemies that cannot be disabled take 200 magical damage instead. Attacks also deal 35 physical damage per second and cause enemies to deal 40% less spell damage for 3 seconds.
 - **Devil's Will** text now: Damage: 900  Passive: Profane Power Each Captain that dies within 3 seconds of being hit by Energy Burst permanently increases the power of Devil's Will.
 
 ### New shop items / antiques
