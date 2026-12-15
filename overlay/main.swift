@@ -11,13 +11,18 @@ let models = ["claude-opus-5-5": "Opus 5.5 (smarter)", "claude-sonnet-5-5": "Son
 let difficulties = ["1 Clown", "2 Joker", "3 Jester", "4 Harlequin", "5 Puppet King", "6+ Insanity"]
 let gsiPort: UInt16 = 3070
 let maxHistory = 20   // ponytail: 10 asks per run memory, then auto-reset; add summarise-and-carry if runs feel amnesic
-let skillDir = FileManager.default.homeDirectoryForCurrentUser
-    .appendingPathComponent(".claude/skills/dota2-midway").resolvingSymlinksInPath()
+/// Your installed skill (live edits) if present, else the copy bundled in the app.
+let userSkill = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude/skills/dota2-midway").resolvingSymlinksInPath()
+let bundledSkill = Bundle.main.resourceURL!.appendingPathComponent("skill")
+let skillDir = FileManager.default.fileExists(atPath: userSkill.appendingPathComponent("SKILL.md").path) ? userSkill : bundledSkill
 let dotaCfg = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("Library/Application Support/Steam/steamapps/common/dota 2 beta/game/dota/cfg")
 
-/// Ratings + run reviews land in the project's gitignored data/ folder.
-let ratingsDir = skillDir.deletingLastPathComponent().appendingPathComponent("data/ratings")
+/// Log, ratings and run reviews: the repo's gitignored data/ when running from a clone, else Application Support.
+let dataDir = skillDir == bundledSkill
+    ? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/Midway")
+    : skillDir.deletingLastPathComponent().appendingPathComponent("data")
+let ratingsDir = dataDir.appendingPathComponent("ratings")
 
 func appendFile(_ url: URL, _ text: String) {
     try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -723,6 +728,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
 // MARK: - Entry
 
 if CommandLine.arguments.contains("--selftest") {
+    precondition(FileManager.default.fileExists(atPath: bundledSkill.appendingPathComponent("SKILL.md").path), "skill not bundled in the app")
     let hs = heroes()
     precondition(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
     let core = coreSystem()
