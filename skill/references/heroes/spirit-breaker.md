@@ -104,7 +104,7 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 ## Site build guide (midwaymadness.org)
 **Tip:** Target an enemy behind the pack so Charge of Darkness crosses the frontline. With Frenzied Whistle, check your mana and the far edge of the room before charging away from allies.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3

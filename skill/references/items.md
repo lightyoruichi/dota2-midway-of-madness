@@ -414,7 +414,7 @@ Note: A strong physical-team upgrade when Desolator is already doing work and th
 - **Yasha and Kaya** 4000g = Yasha + Kaya → Trident
 - **item_chasm_stone** 900g → Gleipnir, Shiva's Guard
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Overrides everything above.
 
 ### Item value changes

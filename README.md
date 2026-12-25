@@ -1,8 +1,9 @@
 # Midway of Madness advisor for Dota 2
 
-Build advice for **Midway of Madness**, the 4-player co-op PvE roguelike in Dota 2's Dark Carnival Act II (patch 7.42a, December 2026). It comes in two forms:
+Build advice for **Midway of Madness**, the 4-player co-op PvE roguelike in Dota 2's Dark Carnival Act II (patch 7.42a, December 2026). It comes in three forms:
 
 - **Midway for Mac**: a small overlay app. In game, click its floating button (or press ⌥Space). It reads your screen and shows what to buy or pick next.
+- **Midway for Windows** (beta): the same app for Windows 10 and 11, not yet tried on a real PC. See [overlay-windows/README.md](overlay-windows/README.md).
 - **A Claude Code skill**: the same knowledge for [Claude Code](https://claude.com/claude-code). Ask in chat, or paste a screenshot.
 
 <img src="docs/images/card.png" width="320" alt="Answer card: Option A Point Booster, Aghanim's Scepter, Blade Mail; Option B Blink Dagger, Heart; a tip line">

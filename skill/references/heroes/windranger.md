@@ -114,7 +114,7 @@ Mjollnir, Daedalus, Hurricane Pike, Octarine Core, Monkey King Bar, Satanic, Bla
 ## Site build guide (midwaymadness.org)
 **Tip:** With Scattering Prism, vary your distance to control which enemies enter the firing radius. To concentrate on a Captain, move so fewer small creeps are in range.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40

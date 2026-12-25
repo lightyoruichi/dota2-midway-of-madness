@@ -106,7 +106,7 @@ Guardian Greaves, Daedalus, Mjollnir, Butterfly, Parasma, Satanic, Moon Shard, C
 ## Site build guide (midwaymadness.org)
 **Tip:** With Dimensional Blade, aim Astral Step to finish beside the pack instead of beyond melee reach. Turn your next attack through the group to spread the mark.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150

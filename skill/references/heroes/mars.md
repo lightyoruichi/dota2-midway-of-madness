@@ -112,7 +112,7 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 ## Site build guide (midwaymadness.org)
 **Tip:** Drop Arena of Blood across the route to the backline. Once it is up, use Spear of Mars to pin a priority target to a wall while allies attack from outside the scrum.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150

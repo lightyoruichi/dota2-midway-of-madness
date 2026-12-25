@@ -135,7 +135,7 @@ Positioning & Boss Survival
 Stand between approaching enemies and your backline. With Bloody Banner, catch new arrivals inside the moving taunt instead of chasing the first enemy away from your team.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150

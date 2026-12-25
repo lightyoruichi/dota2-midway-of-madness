@@ -6,3 +6,7 @@ __pycache__/
 data/game/
 data/baseline/
 overlay/build/
+overlay-windows/build/
+overlay-windows/obj/
+overlay-windows/out/
+overlay-windows/selftest.txt

@@ -98,7 +98,7 @@ Guardian Greaves, Hydra's Breath, Manta Style, Hurricane Pike, Mjollnir, Daedalu
 ## Site build guide (midwaymadness.org)
 **Tip:** Line up Sacred Arrow with a clear lane to the Captain. With Moonlit Fletching, hold the arrow until it can finish the target, and keep Leap available if the front collapses.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3

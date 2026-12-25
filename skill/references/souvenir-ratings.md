@@ -1,4 +1,4 @@
-> Grades are pre-Dec 10. Before quoting one, check `game-update.md` / the hero file's "Dec 10 patch changes" block for that souvenir and its augments.
+> Grades are pre-Dec 10. Before quoting one, check `game-update.md` / the hero file's "Patch changes since Dec 10" block for that souvenir and its augments.
 
 # Souvenir & augment ratings (Patch 7.42a, data as of 2026-12-09)
 

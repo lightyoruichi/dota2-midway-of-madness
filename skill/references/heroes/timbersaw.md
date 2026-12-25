@@ -137,7 +137,7 @@ Positioning & Boss Survival
 Fight near a usable tree with a route back to your allies. With Whirlwind Rig, line Timber Chain through the pack to use its Whirling Death triggers.
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
 - Souvenir **Phoenix Ash**: egg_attacks 8 → 10

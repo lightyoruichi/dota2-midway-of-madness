@@ -134,7 +134,7 @@ Guardian Greaves, Octarine Core, Bloodstone, Refresher Orb, Shiva's Guard, Crell
 ## Site build guide (midwaymadness.org)
 **Tip:** Line Chaos Meteor up with the pack's direction of travel. With Sol Apex Mirror, check your own position before Sun Strike: the landing point can trade places with the enemies you hit.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
 - Souvenir **Phoenix Ash**: egg_attacks 8 → 10

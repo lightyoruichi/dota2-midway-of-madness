@@ -11,7 +11,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 ## Workflow
 1. **Identify**: hero, **the 3 teammates' heroes**, difficulty (1 Clown, 2 Joker, 3 Jester, 4 Harlequin, 5 Puppet King, 6+ Insanity), round (R1–R15), gold, lives, souvenirs, items + augments, what's on offer (Crumpy draft / shop / NPC reward / Sideshow). Read screenshots carefully. Ask only for what blocks the answer (usually the offer). If teammates aren't given and the call is team-sensitive (survival vs damage souvenir, team items, role), ask once: "Who are your 3 teammates?" Otherwise answer and note the assumption.
 2. **Team check** (every answer where teammates are known): map the 4 to roles (frontline / wave clear / boss DPS / sustain) using the Team section below. Decide YOUR job in this team, then pick for that job. Check `known-bugs.md` for the hero and any crash pairing.
-3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`; its **"Dec 10 patch changes"** block at the end overrides the values above it) and that hero's section in `references/winning-builds.md` (only 20 heroes have one; Chapter 2 heroes Arc Warden, Dazzle, Invoker, KotL, Mars, Oracle, Spirit Breaker, Ursa, Windranger and the two new heroes have no win data: say so). Dawnbreaker and Bex & Bogg have game-file-only hero files: no win data, so say the advice is analysis.
+3. **Load** `references/heroes/<slug>.md` (slugs in `references/heroes.md`; its **"Patch changes since Dec 10"** block at the end overrides the values above it) and that hero's section in `references/winning-builds.md` (only 20 heroes have one; Chapter 2 heroes Arc Warden, Dazzle, Invoker, KotL, Mars, Oracle, Spirit Breaker, Ursa, Windranger and the two new heroes have no win data: say so). Dawnbreaker and Bex & Bogg have game-file-only hero files: no win data, so say the advice is analysis.
 4. Load others only when needed:
 
 | Question | File |
@@ -27,7 +27,7 @@ Answers go in chat. Direct, short, no preamble, no hedging, no pages/artifacts. 
 | Broken combos, high-difficulty tips, player habits | `community-notes.md` |
 | Short player tips (Daedalus/Eldritch sockets, shop habits, roles, Aghanim) | `community-tips.md` (r/DotA2, Dec 2026) |
 | Bug / "is this working?" / crash | `known-bugs.md` |
-| Bosses | `bosses.md` (its end block "Dec 10 patch changes" overrides the rest) |
+| Bosses | `bosses.md` (its end block "Patch changes since Dec 10" overrides the rest) |
 | Cogs, unlocks, difficulty rules | `mode-guide.md`, `strange-exchange.md` |
 | Anything changed since Dec 10: general patch notes, souvenir and shared augment value changes (hero-specific ones: end of the hero file), new antiques + recipes (incl. Hoodwink/LC/Techies tomes), boss stats, difficulty rules, Cogliacci true form | `game-update.md` |
 

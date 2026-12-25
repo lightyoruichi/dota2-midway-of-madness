@@ -439,7 +439,7 @@ A team wipe can send the party backstage. If the run ends with Defeat, queue aga
 How to play · Best heroes
 Dota 2 game art © Valve Corporation.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Overrides everything above.
 
 ### Boss stat changes (base, before difficulty scaling)

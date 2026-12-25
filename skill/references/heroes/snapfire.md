@@ -106,7 +106,7 @@ Hurricane Pike, Daedalus, Kaya and Sange, Octarine Core, Bloodstone, Gleipnir, W
 ## Site build guide (midwaymadness.org)
 **Tip:** Set up Mortimer Kisses before the frontline gets pushed back. With Autocannon, keep aiming the bombardment at distant threats while the automatic Scatterblast handles a nearer enemy.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3

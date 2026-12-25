@@ -110,7 +110,7 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 ## Site build guide (midwaymadness.org)
 **Tip:** Aim Illuminate down the approach before the pack reaches your team. Between waves, give Chakra Magic to the ally whose next cast you need, especially when Prayer Beads can reach a second hero.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Phoenix Ash**: egg_attacks 8 → 10

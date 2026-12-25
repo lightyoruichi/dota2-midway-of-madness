@@ -72,7 +72,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - Perks (Shop line): +1 shop slot, +1 LTO, free rerolls, +25/+50 starting gold, -5% reroll cost.
 - Item cap by round is in the table above. Real core items (cost 6k+) appear from R7, so bank gold going into R7 [TS].
 - Pin: keeps the whole column, with its augments and discount, until you buy it or unpin [SK]. DCP: only pin rare+ augments or big discounts, because later shops roll better augments.
-- Shop weighting: each item has base weight 1. Owning a component multiplies items that use it by ×12 [DM] (conflict: DCP measured about 3× with one part and 4× with two). Skipping an affordable item makes it ×0.05 as likely on later rolls [DM].
+- Shop weighting: each item has base weight 1. Owning a component multiplies items that use it by ×12 [DM] (conflict: DCP measured about 3× with one part and 4× with two). Skipping an affordable item makes it less likely on later rolls (×0.05 [DM]; a Reddit reading of the files says ×0.5).
 - When you hold every component, the recipe sits in the bottom Craftables bar permanently and never takes a random slot. Exceptions: Relics, Dagon and Necronomicon still have to roll (×8 weight once you hold all parts) [DM].
 - You can only build antiques (relics) in your hero's pool. Buy one component to steer the shop; DCP says you usually see the item within about 3 shops.
 - Tomes cost 500, +500 per purchase [TS].
@@ -123,7 +123,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - Once slotted, augments can't be moved except with the Extractor [SK].
 - Reddit: save "increase power" augments (Augment Amplifier) for items with many sockets.
 - Adjacency: **Adjacent Amplifier** (legendary) boosts the augments in the sockets directly above and below it by 25/50/75/100%. Augment Amplifier boosts every other augment on the item by 0/15/25/35%. Item Extra Charge gives a second charge. See augments.md.
-- **Eldritch augments**: from Jester (difficulty 3). They're negative curses on items. Augment-sourced values scale with rarity (e.g. -4 MS, -5 dmg, -30 HP, +1% shop cost per tier). Run-level curses scale with difficulty (e.g. -3% MS -0.5/level, -6% base damage -1/level, -7% max HP -0.5/level, +4% shop cost +0.5/level) [DM]. Since Dec 7 they also apply from the backpack, so selling the item or using the Extractor is the only way out [TS].
+- **Eldritch augments**: from Jester (difficulty 3). They're negative curses on items. Augment-sourced values scale with rarity (e.g. -4 MS, -5 dmg, -30 HP, +1% shop cost per tier). Run-level curses scale with difficulty (e.g. -3% MS -0.5/level, -6% base damage -1/level, -7% max HP -0.5/level, +4% shop cost +0.5/level) [DM]. Since Dec 7 they also apply from the backpack, so get rid of them: Augment Cleanser (625: strips the curse from a normal augment, destroys a full Eldritch one), sell the item, or use the Extractor [TS].
 - **Tarot configurations**: 22 in-run tarots (full list in augments.md). Separate from the overworld Oracle fortunes [MMO]. Spawn rules aren't in the datamined data.
 - **Encounter augments**: VIP and Asmodeal fixed augments, listed above.
 - Strategy consensus: stack augments on your strongest souvenir or ability. "Augments are what makes a run" (Reddit, via TS). Treat items mainly as augment slots [SC][SK].

@@ -1,0 +1,30 @@
+name: Windows app
+on:
+  push:
+    paths: ['overlay-windows/**', 'skill/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-2022, windows-2025] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults: { run: { working-directory: overlay-windows, shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v7
+      - run: dotnet build -c Release -nologo
+      - name: Self-test
+        run: |
+          $p = Start-Process build/Midway.exe --selftest -Wait -PassThru -NoNewWindow -RedirectStandardOutput selftest.txt
+          Get-Content selftest.txt; exit $p.ExitCode
+      - name: End-to-end test
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Start-Process build/Midway.exe '--cardpng out/card.png' -Wait; Start-Process build/Midway.exe '--cardpng out/card-text.png text' -Wait
+          powershell -NoProfile -ExecutionPolicy Bypass -File test.ps1 build/Midway.exe out; exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: "midway-${{ matrix.os }}", path: "overlay-windows/out\noverlay-windows/build/Midway.exe" }

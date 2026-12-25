@@ -103,7 +103,7 @@ Battle Fury, Mjollnir, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, S
 ## Site build guide (midwaymadness.org)
 **Tip:** Build Fury Swipes on the enemy that will survive the first burst. With Sharp Shredders, finish a nearby weak creep while Overpower is active to extend the buff.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150

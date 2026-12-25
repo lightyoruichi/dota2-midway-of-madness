@@ -113,7 +113,7 @@ Crella's Crozier, Shiva's Guard, Arcane Blink, Consecrated Wraps, Aghanim's Scep
 ## Site build guide (midwaymadness.org)
 **Tip:** Mine the approach while the room is quiet. Throw Sticky Bomb into a tightly packed wave so the two weaker bombs from Cluster Charge still have targets nearby.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3

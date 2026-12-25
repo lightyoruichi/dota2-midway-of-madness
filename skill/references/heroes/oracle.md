@@ -118,7 +118,7 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 ## Site build guide (midwaymadness.org)
 **Tip:** Put False Promise on the ally taking the burst, then heal during its delay. With Flameweaver's Spark, account for the extra Purifying Flames each time you cast another ability.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Phoenix Ash**: egg_attacks 8 → 10

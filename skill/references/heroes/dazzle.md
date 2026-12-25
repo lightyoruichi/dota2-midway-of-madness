@@ -115,7 +115,7 @@ Boots of Bearing, Guardian Greaves, Kaya and Sange, Octarine Core, Wind Waker, C
 ## Site build guide (midwaymadness.org)
 **Tip:** Keep the frontline within Shadow Wave's bounce range. With Dezun Charm, refresh the physical barrier as Weave stacks rise, and hold Shallow Grave for lethal pressure.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40

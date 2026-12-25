@@ -4,6 +4,7 @@ Socketed into items. Rarity Common/Uncommon/Rare/Legendary scales the value (Anc
 
 ## Socket Tools
 - **Augment Duplicator** (special): Click to select an augment to duplicate.
+- **Augment Cleanser** (shop, 625 gold; 500 on sale): Strips the Eldritch power from a normal augment and keeps the augment. Destroys a full Eldritch augment.
 - **Augment Extractor** (special): Removes the augment from its socket and returns it to your inventory. Drag this item onto a socketed augment to use it. (View socketed augments by clicking on lower left of an item)
 - **Augment Upgrader** (special): Click to select an augment to upgrade.
 

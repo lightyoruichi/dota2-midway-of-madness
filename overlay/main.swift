@@ -424,6 +424,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var last: (ctx: String, answer: String, img: Data)?   // last answered ask, for the 1-5 rating
     var lastAsk = Date.distantPast
     var sentHero: String?   // hero file already in this run's conversation
+    var run = 0   // goes up on New run, so an answer still on its way isn't added to the new run's memory
     let d = UserDefaults.standard
 
     var model: String { currentModel(d.string(forKey: "model")) }
@@ -508,7 +509,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let name { heroSel = heroList.first { $0.name == name } }
     }
     @objc func pickDiff(_ s: NSMenuItem) { let x = s.representedObject as? String; diffManual = x != nil; if let x { diff = x } }
-    @objc func newRun() { history = []; sentHero = nil; show(.text("New run. Memory cleared.")) }
+    @objc func newRun() { run += 1; history = []; sentHero = nil; show(.text("New run. Memory cleared.")) }
     @objc func installGSI() { show(.text(GSI.installConfig() + " · restart Dota")) }
     @objc func pickModel(_ s: NSMenuItem) { d.set(s.representedObject as? String, forKey: "model"); newRun() }   // thinking blocks are model-scoped
     @objc func toggleSpeak() { d.set(!speak, forKey: "speak"); if !speak { speech?.terminate() } }
@@ -560,6 +561,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         \(answerFormat)
         """
         var shot = Data()
+        let r = run
         send(remember: true, user: {
             await MainActor.run { App.shared.orb.alphaValue = 0 }   // keep our button out of the shot
             defer { Task { @MainActor in App.shared.orb.alphaValue = 1 } }
@@ -569,7 +571,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 ["type": "image", "source": ["type": "base64", "media_type": "image/jpeg", "data": shot.base64EncodedString()]],
                 ["type": "text", "text": ctx]]]
         }, done: { answer in
-            if !heroFile.isEmpty { self.sentHero = heroNow?.name }
+            if !heroFile.isEmpty, r == self.run { self.sentHero = heroNow?.name }
             self.last = (ctx, answer, shot)
             let o = parseOptions(answer)
             self.show(o.isEmpty ? .text(answer) : .options(o, tip: parseTip(answer)), rating: true)
@@ -689,7 +691,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         orbView.busy = true
         closeCard()
         speech?.terminate()
-        let model = self.model
+        let model = self.model, r = run
         let started = Date()
         Task.detached {
             var acc = StreamAcc()
@@ -706,7 +708,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 for try await line in bytes.lines { _ = try acc.feed(line) }
                 if acc.stop == "refusal" { err = "Claude declined this one. Try again." }
                 else if visible(acc.text).isEmpty { err = "No answer came back (stop: \(acc.stop ?? "?")). Try again." }
-                else if remember { let blocks = acc.blocks; await MainActor.run { App.shared.history += [user, ["role": "assistant", "content": blocks]] } }
+                else if remember { let blocks = acc.blocks; await MainActor.run { if r == App.shared.run { App.shared.history += [user, ["role": "assistant", "content": blocks]] } } }
             } catch { err = "⚠️ \(error.localizedDescription)" }
             let u = acc.usage
             let stats = String(format: "%.1fs", Date().timeIntervalSince(started))

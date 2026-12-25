@@ -107,7 +107,7 @@ Mjollnir, Butterfly, Hurricane Pike, Hydra's Breath, Satanic, Wind Waker, Gleipn
 ## Site build guide (midwaymadness.org)
 **Tip:** Put Magnetic Field around the ranged line and lay Spark Wraiths on its approach. Keep Tempest Double casting while the original stays inside the field.
 
-## Dec 10 patch changes (game files)
+## Patch changes since Dec 10 (game files)
 Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40

@@ -382,7 +382,7 @@ OUT.write_text("\n".join(md) + "\n")
 
 # per-hero blocks + files for new heroes
 HD = OUT.parent / "heroes"
-MARK = "\n## Dec 10 patch changes (game files)"
+MARK = "\n## Patch changes since Dec 10 (game files)"
 slug = lambda hn: base_heroes[hn]["name_en"].lower().replace(" ", "-") if hn in base_heroes else hn
 for hn in base_heroes:
     f = HD / f"{slug(hn)}.md"
