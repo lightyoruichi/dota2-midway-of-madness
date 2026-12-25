@@ -2,10 +2,12 @@
 
 The Windows version of [Midway for Mac](../overlay/README.md): the same floating button, the same answers, the same game knowledge. One file, `Midway.exe`, for Windows 10 (1903 or later) and 11. Nothing else to install.
 
-> **Beta: it has not been run on a real Windows PC yet.** It compiles, and its game knowledge, answer reading, live-data receiver and Claude request are tested. The button, card, shortcut and screenshot are not. If something breaks, open an issue and attach `overlay.log` (see below).
+<img src="../docs/images/windows.png" width="480" alt="The green button and an answer card over a full-screen test window on Windows">
+
+> **Beta: not tried with Dota itself yet.** Every change is tested on real Windows machines against a stand-in full-screen game: button, shortcut, screenshot, card, live data, menu and key storage. If something breaks in Dota, open an issue and attach `overlay.log` (see below).
 
 ## Set up
-1. Run `Midway.exe`. It isn't code-signed, so Windows shows "Windows protected your PC": choose **More info → Run anyway**.
+1. Download `Midway.exe` from the [latest release](https://github.com/lightyoruichi/dota2-midway-of-madness/releases/latest) and run it. It isn't code-signed, so Windows shows "Windows protected your PC": choose **More info → Run anyway**.
 2. Paste your Anthropic API key when asked. It's stored encrypted for your Windows account. To look around first without a key, run `Midway.exe --demo`: it shows a sample answer and sends nothing.
 3. In Dota: Settings → Video → Display Mode → **Borderless Window**. In exclusive full screen, the button can't show over the game and the screenshot comes out black.
 4. Optional, for live game data: in Steam, right-click Dota 2 → Properties → Launch Options, add `-gamestateintegration`, and restart Dota.
@@ -33,4 +35,4 @@ dotnet build overlay-windows -c Release   # → overlay-windows/build/Midway.exe
 
 It's one C# file (`Midway.cs`, Windows Forms on .NET Framework 4.8, which Windows already includes). The build puts `skill/` inside the exe; if `%USERPROFILE%\.claude\skills\dota2-midway` exists, the app uses that instead.
 
-Checks, on Windows: `Midway.exe --selftest` (parsers, skill, request), `Midway.exe --cardpng card.png` (draws a sample card), and `test.ps1` (the whole app against a fake full-screen game, no key needed). `.github/workflows/windows.yml` runs all three on GitHub when this folder or the skill is pushed.
+Checks, on Windows: `Midway.exe --selftest` (parsers, skill, request), `Midway.exe --cardpng card.png` (draws a sample card), and `test.ps1` (the whole app against a fake full-screen game; no real key needed). `.github/workflows/windows.yml` runs all three on GitHub when this folder or the skill is pushed.

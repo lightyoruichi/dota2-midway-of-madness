@@ -79,6 +79,18 @@ Check (Until 5 { (Test-Path "$env:LOCALAPPDATA\Midway\ratings\ratings.jsonl") -a
 [void][U]::SetCursorPos($cx, $cy); [U]::mouse_event(8, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(16, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 2; [void](Shot '5-menu')
 Check (-not $app.HasExited) 'still running'
 Check (-not ((Log) -match 'error:')) 'no errors logged'
+Stop-Process $app.Id -Force -ErrorAction SilentlyContinue; Start-Sleep 1
+
+# first run for real: the key dialog, then a live call that Claude must refuse (dummy key), which proves the connection and the error card
+$env:ANTHROPIC_API_KEY = ''; $app = Start-Process $Exe -PassThru
+Check (Until 15 { [U]::Front() -like 'Midway: Anthropic*' }) 'key dialog opens and has focus'
+[void](Shot '6-key'); [Windows.Forms.SendKeys]::SendWait('dummy-key-for-test{ENTER}')
+$key = "$env:LOCALAPPDATA\Midway\key.bin"
+Check (Until 5 { Test-Path $key }) 'key is saved'
+Check (-not ([Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($key)) -match 'dummy')) 'key is encrypted on disk'
+Start-Sleep 1; Click $cx $cy
+Check (Until 30 { (Log) -match 'API 401' }) 'reaches Claude, and a bad key gives a clear error'
+Start-Sleep 1; [void](Shot '7-bad-key')
 Stop-Process $app.Id, $game.Id -Force -ErrorAction SilentlyContinue
 "--- log"; Log
 if ($fail) { "$fail failed"; exit 1 } else { 'all passed' }
