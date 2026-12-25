@@ -19,7 +19,7 @@ Tip: Skip Daedalus parts with an Eldritch slot; wait for a clean copy · Reddit
 
 It only reads your screen. It never clicks, types or buys anything in the game.
 
-Install and first-run steps are in the [main README](../README.md#midway-for-mac).
+Install and first-run steps are in the [main README](../README.md#mac).
 
 ## The button and the card
 - **Green** button: Dota is sending live data from a Midway game. **Grey**: no live data (the screenshot still works). **Spinning**: reading.

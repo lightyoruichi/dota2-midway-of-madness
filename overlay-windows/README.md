@@ -24,7 +24,7 @@ It screenshots the display Dota is on. It only reads your screen: it never click
 - Reading answers aloud is off until you turn it on in the menu.
 - Log, ratings and run reviews go in `%LOCALAPPDATA%\Midway` (menu → Open log and ratings folder).
 
-Cost, models and privacy are the same: see the [main README](../README.md#cost-and-privacy).
+Cost and models are the same: see [Cost](../README.md#cost) and [Privacy](../README.md#privacy) in the main README.
 
 ## Build from source
 Needs the .NET SDK, on Windows, macOS or Linux:
