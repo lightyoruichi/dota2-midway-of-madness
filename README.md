@@ -29,7 +29,7 @@ Optional: for exact gold, items and hero, add `-gamestateintegration` to Dota 2'
 The app only reads your screen. It never clicks, types or buys anything in the game.
 
 ### Cost and privacy
-You pay Anthropic directly with your own key. With the default model (Claude Sonnet 5.5), the first ask of each hour costs about $0.60 (it caches the game knowledge for an hour), then about 2¢ per ask. Claude Opus 5.5 is in the menu at about twice the price.
+You pay Anthropic directly with your own key. With the default model (Claude Sonnet 5.6), the first ask of each hour costs about $0.60 (it caches the game knowledge for an hour), then about 2¢ per ask. Claude Opus 5.6 is in the menu at about twice the price.
 
 Each ask sends a screenshot of your main display, plus Dota's live data if enabled, to the Anthropic API. Nothing else leaves your Mac. Ratings, run reviews and a log stay in `~/Library/Application Support/Midway`.
 
@@ -58,7 +58,7 @@ If this skill is installed, the Mac app uses it instead of its built-in copy, so
 | Area | File(s) in `skill/references/` |
 |---|---|
 | All 31 heroes: stats, Midway ability values, souvenir pools, skill augments, available items, and the latest patch changes per hero | `heroes/*.md`, `heroes.md` |
-| Latest game files (client 7034, Dec 14): Valve's notes for Dec 10, the silent Dec 14 hotfix, value changes, new antiques, difficulty rules | `game-update.md` |
+| Latest game files (client 7052, Dec 23): Valve's notes for Dec 10 and Dec 17, value changes, new antiques, difficulty rules (hero-specific changes are in each hero's file) | `game-update.md` |
 | 176 souvenirs and 228 souvenir augments | `souvenirs.md` |
 | 27 antiques, 41 final items, every component with price and builds-into | `items.md` |
 | 578 augments (socket tools, Eldritch, tarot, encounter) | `augments.md` |
@@ -66,7 +66,7 @@ If this skill is installed, the Mac app uses it instead of its built-in copy, so
 | How builds shift with teammates, winning team shapes, hero pair lift | `team-stats.md`, `team-synergy.md` |
 | Grades for shared souvenirs and augments, best exclusives per hero | `souvenir-ratings.md` |
 | Run flow (15 rounds), gold/XP per round, shop and reroll math, vendors, enemies | `run-flow.md` |
-| 42 short tips from experienced r/DotA2 players, checked against the game data | `community-tips.md` |
+| 41 short tips from experienced r/DotA2 players, checked against the game data | `community-tips.md` |
 | Longer community notes: combos, high difficulty, Cogliacci, economy | `community-notes.md` |
 | Known bugs that change picks | `known-bugs.md` |
 | Bosses, tier list, Strange Exchange tree, mode rules | `bosses.md`, `tier-list.md`, `strange-exchange.md`, `mode-guide.md` |

@@ -142,26 +142,37 @@ Take a flank with a clear line to the Captain. Bounce Acorn Shot through the pac
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Conifer Caltrops**: acorn_bounce_pct 30 → 25; tree_distance 300 → 400
-- Souvenir **Squirrel Scope**: max_spell_amp_per_round 3 → 5
+- Souvenir **Squirrel Scope**: manacost_reduction_pct ∅ → 50; max_captains_per_round ∅ → 5; max_spell_amp_per_round 3 → ∅; spell_amp_per_captain 1 → 2
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
+- Souvenir **Squirrel Scope** now: Sharpshooter can be learned at level 1, gains +1 max level, and costs 50% less mana. Killing an enemy Captain with Sharpshooter refreshes its cooldown and permanently grants 2% Spell Amplification, up to 5 Captains per stage.
 - Augment hoodwink_acorn_shot_base_damage_pct: acorn_shot_damage 45 75 105 145 → 60 90 120 150
-- Augment hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 100 150 200 250
+- Augment hoodwink_bushwack_trap_radius: trap_radius 50 75 100 125 → 65 100 135 170
+- Augment hoodwink_bushwack_total_damage: total_damage 90 135 180 225 → 125 190 255 320
+- Augment hoodwink_bushwack_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment hoodwink_scurry_duration: duration 2 2.5 3 3.5 → 1.5 2.0 2.5 3.0
-- Augment hoodwink_decoy_sharpshooter_damage_pct_detonate_radius: sharpshooter_damage_pct 15 25 30 35 → 20 25 30 35
+- Augment hoodwink_sharpshooter_max_damage: max_damage 350 525 700 875 → 440 660 880 1100
+- Augment hoodwink_sharpshooter_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment hoodwink_decoy_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment hoodwink_decoy_sharpshooter_damage_pct_detonate_radius: decoy_detonate_radius 50 75 100 125 → 65 100 135 170; sharpshooter_damage_pct 15 25 30 35 → 26 32 38 44
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
 - Souvenir augment relic_conifer_caltrops_distance: acorn_bounce_pct 0 0 15 20 → 0 0 13 25; tree_distance 0 0 16 20 → 0 0 10 20
+- Souvenir augment relic_squirrel_scope_spell_amp: REMOVED stat max_spell_amp_per_round (was 0 0 1 2); spell_amp_per_captain 0 0 0.5 1 → 0 0 1 2
 - New item **Scurry Tome** (cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
 - New item **Mistwoods Striders** (cost ?; = Arcane Boots + Drum of Endurance): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.  Passive: Endless Scurry Scurry effect becomes passive for the wearer.  Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
 - New item **Acorn Shot Tome** (cost 1000): Passive: Acorn Barrage Your attacks have a 25% chance to fire an Acorn Shot at the target.
@@ -170,3 +181,6 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - New item **Tomo'kan Ballista** (cost ?; = Specialist's Array + Falcon Blade): Passive: Repeating Volley Sharpshooter fires 2 additional bolts at the same charge, 0.2 seconds apart, and every bolt deals an extra 5% of the target's maximum health as damage.  Passive: Split Shot 30% chance on attack to fire at up to 2 additional enemies within 120 degrees of the target, each dealing 75% damage.
 - New item **Bushwhack Tome** (cost 800): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.  Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
 - New item **Ironwood Tree** (cost ?; = Kaya + Chasm Stone): Active: Plant Tree Grows a tree at the target point that lasts 16 seconds.  Passive: Thicket Every tree you plant is a Bushwhack mine that detonates around itself every 4 seconds.
+- [December 17th] Squirrel Scope (Hoodwink): Now decreases Sharpshooter mana cost by 50%
+- [December 17th] Squirrel Scope (Hoodwink): Base spell amplification per Captain increased from 1% to 2%, and augment increased from 0.5% to 1%
+- [December 17th] Squirrel Scope (Hoodwink): Cap is now 5x the Captain value rather than 5% per stage, so it now increases with augments rather than being easier to achieve

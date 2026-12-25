@@ -105,30 +105,52 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 **Tip:** Target an enemy behind the pack so Charge of Darkness crosses the frontline. With Frenzied Whistle, check your mana and the far edge of the room before charging away from allies.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Frenzied Whistle**: min_distance ∅ → 2000
-- Souvenir **Heavy Dice**: bash_lifesteal_pct ∅ → 50
-- Souvenir **Planeshifting Gauntlets**: bonus_attack_speed 40 → 75; bonus_move_speed ∅ → 75; bonus_proc_chance_pct ∅ → 25
+- Souvenir **Imperator's Regalia**: bash_effectiveness_pct 50 → 65; bash_radius 400 → 500; clone_duration 30 → 40; distance_per_clone 600 → 480; trigger_radius 150 → 190
+- Souvenir **Heavy Dice**: bash_lifesteal_pct ∅ → 65; rebash_chance_pct 60 → 75
+- Souvenir **Planeshifting Gauntlets**: bonus_attack_speed 40 → 95; bonus_move_speed ∅ → 95; bonus_proc_chance_pct ∅ → 35
 - Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
 - Souvenir **Frenzied Whistle** now: After reaching its target, Charge of Darkness automatically recasts on a random valid enemy at least 2000 distance away (or the furthest valid enemy if none are that far) as long as Spirit Breaker has enough mana.
-- Souvenir **Heavy Dice** now: Greater Bash heals Spirit Breaker for 50% of the damage it deals.
-- Souvenir **Planeshifting Gauntlets** now: After casting Nether Strike, Spirit Breaker becomes ethereal for 6s and gains 75 attack speed, 75 movement speed, and 25% enhanced chance for random effects to occur.
+- Souvenir **Heavy Dice** now: Greater Bash heals Spirit Breaker for 65% of the damage it deals.
+- Souvenir **Planeshifting Gauntlets** now: After casting Nether Strike, Spirit Breaker becomes ethereal for 6s and gains 95 attack speed, 95 movement speed, and 35% enhanced chance for random effects to occur.
+- Augment NEW spirit_breaker_greater_bash_debuff_immune_bonus_damage_pct: spirit_breaker_greater_bash_dc.debuff_immune_bonus_damage_pct 10 15 20 25
 - Augment spirit_breaker_charge_of_darkness_movement_speed: movement_speed 50 75 100 125 → 100 150 200 250
 - Augment spirit_breaker_bulldoze_movement_speed: movement_speed 3 4 5 6 → 6 8 10 12
 - Augment spirit_breaker_bulldoze_duration: duration 1 1.5 2 2.5 → 2 2.5 3 3.5
 - Augment spirit_breaker_nether_strike_damage: damage 50 75 100 125 → 150 200 250 300
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_admirals_cutlass_damage_cleave: NEW stat AbilityCooldown 0 0 10 20
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_tag_team_slow: NEW stat kick_crit_pct 0 0 50 100; movement_slow_pct 0 0 0 10 → 0 0 10 20; REMOVED stat radius (was 0 0 0 100)
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
-- Souvenir augment relic_planeshifting_gauntlets_attack_speed: bonus_attack_speed 0 0 30 40 → 0 0 50 75
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_heavy_dice_chance: NEW stat bash_lifesteal_pct 0 0 10 20
+- Souvenir augment relic_planeshifting_gauntlets_attack_speed: bonus_attack_speed 0 0 30 40 → 0 0 50 75; NEW stat bonus_move_speed 0 0 50 75; NEW stat ethereal_duration 0 0 0.5 1
+- [December 17th] Planeshifting Gauntlets (Spirit Breaker): Bonus attack speed after landing increased from 40 to 95
+- [December 17th] Planeshifting Gauntlets (Spirit Breaker): Now also grants 95 bonus movement speed after landing
+- [December 17th] Planeshifting Gauntlets (Spirit Breaker): Now also grants 35% enhanced chance for random effects after landing
+- [December 17th] Heavy Dice (Spirit Breaker): Greater Bash now heals for 65% of its damage dealt as spell lifesteal
+- [December 17th] Heavy Dice (Spirit Breaker): Rebash chance increased from 60% to 75% of Greater Bash's chance
+- [December 17th] Imperator's Regalia (Spirit Breaker): Distance traveled per Spirit Clone reduced from 600 to 480
+- [December 17th] Imperator's Regalia (Spirit Breaker): Clone trigger radius increased from 150 to 190
+- [December 17th] Imperator's Regalia (Spirit Breaker): Bash radius increased from 400 to 500
+- [December 17th] Imperator's Regalia (Spirit Breaker): Bash effectiveness increased from 50% to 65%
+- [December 17th] Imperator's Regalia (Spirit Breaker): Clone duration increased from 30s to 40s
+- [December 17th] Planeshifting Gauntlets (Spirit Breaker): Augment changed from 0/0/30/40 attack speed to 0/0/50/75 attack and movement speed, plus 0/0/0.5/1s ethereal duration
+- [December 17th] Heavy Dice (Spirit Breaker): Augment now adds 0/0/10/20% bash lifesteal

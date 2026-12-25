@@ -113,10 +113,11 @@ Crimson Guard, Pipe of Insight, Shiva's Guard, Assault Cuirass, Black King Bar, 
 **Tip:** Drop Arena of Blood across the route to the backline. Once it is up, use Spear of Mars to pin a priority target to a wall while allies attack from outside the scrum.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
@@ -132,19 +133,31 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment REMOVED mars_arena_of_blood_dc_duration (no longer drops)
 - Augment REMOVED mars_spear_dc_max_impale_captains (no longer drops)
 - Augment mars_spear_dc_damage: damage 50 75 100 125 → 100 150 200 250
-- Augment mars_spear_dc_stun_duration: stun_duration 0.2 0.3 0.4 0.5 → 0.4 0.6 0.8 1.0
-- Augment mars_gods_rebuke_dc_crit_mult: crit_mult 20 30 40 50 → 40 60 80 100
+- Augment mars_spear_dc_stun_duration: NEW stat spear_width 20 30 40 50; stun_duration 0.2 0.3 0.4 0.5 → 0.4 0.6 0.8 1.0
+- Augment mars_gods_rebuke_dc_crit_mult: crit_mult 20 30 40 50 → 50 75 100 125
+- Augment mars_gods_rebuke_dc_radius: NEW stat bonus_damage_vs_heroes 35 65 95 125; REMOVED stat radius (was 50 75 100 125)
+- Augment mars_gods_rebuke_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment mars_bulwark_dc_physical_damage_reduction: physical_damage_reduction 4 6 8 10 → 2 3 4 5; physical_damage_reduction_side 2 3 4 5 → 1 2 3 4
-- Augment mars_bulwark_dc_redirect_speed_penatly: redirect_speed_penatly -4 -8 -12 -16 → -3 -6 -9 -12
+- Augment mars_bulwark_dc_redirect_speed_penatly: NEW stat bonus_armor 3 5 7 9
 - Augment mars_dauntless_dc_regen_pct: regen_pct_per_boss 10 20 30 40 → 5 10 15 20; regen_pct_per_captain 5 10 15 20 → 2.5 5 7.5 10; regen_pct_per_unit 1 2 3 4 → 0.5 1 1.5 2
 - Augment mars_arena_of_blood_dc_spear_damage: spear_damage 40 60 80 100 → 80 120 160 200
 - Augment mars_arena_of_blood_dc_health_regen: health_regen 20 30 40 50 → 40 60 80 100
+- Augment mars_spear_dc_shard_dps: NEW stat max_impale_captains 0 0 1 2; REMOVED stat shard_dps (was 15 20 25 30); NEW stat shard_dps_pct 6 9 12 15
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
+- Souvenir augment relic_admirals_cutlass_damage_cleave: NEW stat AbilityCooldown 0 0 10 20
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
 - Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
 - Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_whirling_death_attributes: NEW stat armor_per_stack 0 0 0.5 1; REMOVED stat attribute_per_unit (was 0 0 0.7 1.0); REMOVED stat duration (was 0 0 2 3); NEW stat hp_regen_per_stack 0 0 0.5 1
 - Souvenir augment relic_boomstick_explosion_damage_pct: explosion_damage_pct 25 50 75 100 → 0 0 75 100
+- Souvenir augment relic_total_rebuke_bonus_knockback_distance: REMOVED stat bonus_knockback_distance (was 50 100 150 200); NEW stat bonus_radius 0 0 95 125
 - Souvenir augment relic_legion_standard_scepter_bonus_damage: scepter_bonus_damage 25 50 75 100 → 0 0 75 100
+- Souvenir augment relic_colosseum_ring_count: NEW stat bonus_duration 0 0 1 2; REMOVED stat ring_count (was 1 1 2 2)
 - New item **Crusader's Sabatons** (cost ?; = Phase Boots + Vanguard): Passive: Counterattack While phased, enemies attacking you trigger a Moment of Courage attack.  Active: Phase Gives 20% increased movement speed, and lets you move through units and turn more quickly for 3.0 seconds. Movement speed bonuses from multiple pairs of boots do not stack.  Passive: Bulwark 60% chance to block 50 damage from melee attacks and 25 from ranged attacks.
+- [December 17th] Mars: Bulwark Redirect Speed Penalty Augment increased from -3/-6/-9/-12 to -4/-8/-12/-16
+- [December 17th] Total Rebuke (Mars): Bonus Distance Augment: Bonus distance increased from 75/100 to 95/125

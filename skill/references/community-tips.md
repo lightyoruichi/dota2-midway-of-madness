@@ -3,7 +3,7 @@ Player advice: lower priority than game data and win stats. "(n)" = number of se
 
 ## Items & Daedalus
 - Stack Item Base Stats augments on Daedalus: crit chance and multiplier both scale; players reach ~700% crit (5) [1yjh2vy]
-- Buy Daedalus components only with clean sockets: an Eldritch roll eats 1 of its 3 slots. Skip cursed copies or use Augment Cleanser (1,000) (3) [1yfrnpf]
+- Buy Daedalus components only with clean sockets: an Eldritch roll eats 1 of its 3 slots. Skip cursed copies or use Augment Cleanser (625 since Dec 17) (3) [1yfrnpf]
 - Base Stats go on Daedalus, Trident or Octarine first; best late-game gold use (2) [1yj7c49]
 - Right-click carries: Satanic, Daedalus, Desolator, attack-speed item; Desolator stacks with the tank's Assault Cuirass. Skip Maelstrom (2) [1yj7c49]
 - Before the finale, add Item Extra Charge to Wind Waker: two cyclones for wheels and coffins (2) [1yj7c49]
@@ -43,14 +43,13 @@ Player advice: lower priority than game data and win stats. "(n)" = number of se
 - Insanity 8+: stack Daedalus on fast attackers (Snapfire, Kez, Muerta, Troll, Lina) (1) [1yj5w7u]
 
 ## Heroes
-- Mars Colosseum: take Crumpy's souvenir augment, not a new souvenir, to keep rolling the extra-wall Legendary (2) [1yi82r6]
 - Mars tank: Arcanist's Armor with Base Stats + Trickster Cloak + 2-charge Wind Waker survives D5 Cogliacci (1) [1yj7c49]
 - Kez: Desolator, Morbid Mask→Satanic, Daedalus, Aghs; take Yurnero's Katana, skip the Claw souvenir (4) [1yge61g]
 - Dawnbreaker: Solar Battery/Luminosity, every attack a Luminosity, ~600% crits plus team heal (3) [1yjh2vy]
 - Windranger: global Windrun souvenir, stack cooldown reduction, physical items; strong boss killer (2) [1yjh2vy]
 - Timbersaw Nishai Totem + ult damage augments clears rooms but is weak on bosses (3) [1yjh2vy]
 - Techies: only with the Taser souvenir (2) [1yjh2vy]
-- Ursa: Fury Swipes caps at 6 stacks; Aghs reportedly ignores cooldown augments (3) [1yg77mt]
+- Ursa: Fury Swipes cap is 6/7/8/9 by level since Dec 17 (was 6); Aghs reportedly ignores cooldown augments (3) [1yg77mt]
 - Invoker: boss with Forge Spirits + Cold Snap + Alacrity; Yasha/Quickening Charm, then team items (2) [1yitmnh]
 - Troll: plain right-click Daedalus beats the 0-cooldown ult build (1) [1yj7c49]
 - Largo: Insanity players rate him low after nerfs (2); one cleared D5–6 solo-queue with him [1yj5w7u]

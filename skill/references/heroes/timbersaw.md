@@ -138,18 +138,37 @@ Fight near a usable tree with a route back to your allies. With Whirlwind Rig, l
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Lifeline Chain**: barrier_duration 10 → 13; barrier_pct 100 → 125
+- Souvenir **Whirlwind Rig**: whirling_death_pct 40 → 65
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
-- Souvenir **Lifeline Chain** now: Casting Timber Chain grants Timbersaw a barrier equal to 100% of Timber Chain's damage for 10 seconds. Additionally Timber Chain can target allied heroes, also granting them the barrier.
+- Souvenir **Lifeline Chain** now: Casting Timber Chain grants Timbersaw a barrier equal to 125% of Timber Chain's damage for 13 seconds. Additionally Timber Chain can target allied heroes, also granting them the barrier.
 - Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
-- Augment shredder_timber_chain_radius_damage: damage 60 90 120 150 → 80 120 160 200
+- Augment shredder_whirling_death_radius: attribute_per_unit 0.25 0.5 0.75 1 → 0.35 0.65 0.95 1.25; whirling_radius 50 75 100 125 → 65 100 135 170
+- Augment shredder_whirling_death_damage_tree_damage_scale: tree_damage_scale 6 8 10 12 → 8 11 14 17; whirling_damage 80 120 160 200 → 100 150 200 250
+- Augment shredder_whirling_death_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment shredder_timber_chain_AbilityCastRange_speed: AbilityCastRange 150 225 300 375 → 190 285 380 475; speed 300 450 600 750 → 375 565 755 945
+- Augment shredder_timber_chain_radius_damage: damage 60 90 120 150 → 100 150 200 250; radius 40 60 80 100 → 50 75 100 125
+- Augment shredder_timber_chain_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment shredder_reactive_armor_bonus_armor_bonus_hp_regen: bonus_armor 0.1 0.15 0.2 0.25 → 0.15 0.25 0.35 0.45; bonus_hp_regen 0.1 0.15 0.2 0.25 → 0.15 0.25 0.35 0.45
+- Augment shredder_reactive_armor_stack_limit: stack_limit 4 6 8 10 → 5 8 11 14
+- Augment shredder_reactive_armor_stack_duration: stack_duration 1.25 1.5 1.75 2 → 1.75 2 2.25 2.5
 - Augment shredder_chakram_damage: damage_per_second 50 60 70 80 → 40 60 80 100; pass_damage 80 100 120 140 → 80 120 160 200
 - Augment shredder_flamethrower_damage_per_second_width_length: damage_per_second 40 50 60 70 → 24 36 48 60
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_fire_remnant_damage: REMOVED stat damage (was 0 0 150 180); NEW stat remnant_primary_pct 0 0 400 500
+- Souvenir augment relic_fire_remnant_radius: REMOVED stat burst_radius (was 0 0 50 75); NEW stat immolation_primary_pct 0 0 40 50
+- [December 17th] Whirlwind Rig (Timbersaw): Whirling Death power increased from 40% to 65%
+- [December 17th] Lifeline Chain (Timbersaw): Barrier increased from 100% to 125% of Timber Chain's damage
+- [December 17th] Lifeline Chain (Timbersaw): Barrier duration increased from 10s to 13s

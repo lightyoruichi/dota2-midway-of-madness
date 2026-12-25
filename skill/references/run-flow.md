@@ -106,7 +106,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
 - Fortuna: risky box 100–1,000 gold (Luck shifts it up) or a safe 300. DCP: take the risk.
 - Keeno: CDR (+9% CDR, -45 AoE) or AoE (+60 AoE, -11% CDR), or gold. DCP: take the gold.
 - Bashy: Glass Cannon (+10% damage dealt and taken), or gold.
-- Splashy: Plunge (±30 between two attributes) or Splash (±10), or gold. DCP: take the gold.
+- Splashy: Plunge (+30 to one attribute, −20 to another) or Splash (+10/−5) (penalties cut in the December patches; was ±30/±10), or gold. DCP: take the gold.
 - Zappy: spell amp or magic resistance (15%; DCP says good vs Cogliacci), or gold.
 - VIP and Asmodeal augments have fixed values, no rarity, and can't be upgraded.
 
@@ -185,7 +185,7 @@ Note: in the game UI a combat room is called a "stage"; data/wikis call it a "ro
   - R4 (one of):
     - Mechanical Messiah (Pugna, 12.5k HP): Nether Wards punish mana spent within 1,400. Interrupt Life Drain with 2,000 damage or a stun.
     - Maelrawn's Fabrication (Tide, 15k HP): spread for Ravage. Anchor leash breaks in 3 hits.
-    - Toothy Toothums Mk2 + Teethy Teethums (Lifestealer, 8.5k HP each): Rage triggers at 35% HP lost. They Infest each other. Kill both together.
+    - Toothy Toothums Mk2 + Teethy Teethums (Lifestealer, 8.5k HP each): Rage triggers at 30% HP lost. They Infest each other. Kill both together.
   - R9 (one of):
     - Construct of Ethreain (Lich, 35k HP): dodge the line Chain Frost. The Ice Spire chases you (4 hits to kill). Arena-wide Hypothermia.
     - Rogue Replica (Sven, 33k HP): Storm Hammer stun. God's Strength speeds up the cleave. Kite it.

@@ -64,8 +64,8 @@ How to read this file:
 - **Fishing Pole**: 20 damage block + dispel per 600 damage taken. 29% of Marci wins, otherwise rare. Melee only.
 - **Paragon's Hammer**: +20% pure on attacks, attack allies to heal them. Sniper 7%, Mirana 12%. Niche.
 - **Grand Magus Staff**: Curiosity stacks (AoE, duration). 18% of Largo wins, 9% of Muerta. Weak unless spell-dense.
-- **Slom Whistle**: 2 raptors that root. E% 2.3. Low damage.
-- **Admiral's Cutlass**: 150% cleave nuke every 13s. Low pick rate. Fine on melee carry.
+- **Slom Whistle**: 2 raptors that root. E% 2.3 before Dec 17; since then dives hit for 75% STR every 3s, so it's closer to B on STR heroes (analysis).
+- **Admiral's Cutlass**: 35 + 150% STR hit with 150% cleave, every 10s (was 13s). Low pick rate before the buff; closer to B on STR melee (analysis). Fine on melee carry.
 - **Oyo Malt Draught**: 20% status resistance, MS oscillates. Low value.
 - **Gummy Vitamin**: zombies on attack. E% 1.6 but Gyro DCP #1 (1 source; Gyro winners take it about 0%). Contested.
 - **Aiushtha's Pendant / Xin's Flame / Loomkeeper's Chausses / Snowball from Cobalt**: under 3% pick rate. Snowball (10% physical amp aura) is decent for Troll's melee stance (analysis).
@@ -99,7 +99,7 @@ How to read this file:
 - **Venomancer**: Spiteblood Gland (26%, level-1 Plague) > Miasma Fang (23%). Serpent Locket (13%, DCP #1) helps attack allies.
 - **Void Spirit**: Dimensional Blade (26%) ≈ Aether Echoes (24%, level-1 ult).
 - **New Dec 10 heroes** (analysis from game files, no data): Dawnbreaker: Gleaming Hammer (team aura, Solar Guardian at L1) > Solar Battery (burst attacker) > Sunward Armor > Pulsar Explosion (wave clear only). Bex & Bogg: Engorger's Orb (ult at L1 + scaling) > Bloated Bilesac (if Cosmic Horrors maxed) > Fertile Wraps > Curse Whistle (only with no other sustain).
-- **Chapter 2 heroes** (now unlockable since Dec 10; picks from tier-list.md, analysis): Arc Warden: Attunement Core (no Double penalties). Dazzle: Dezun Charm / Gravedigger's Cloak. Invoker: Tarak's Triune Orb. KotL: Prayer Beads. Mars: Colosseum / Legion Standard. Oracle: Fatespinner's Threads (reflects 200% of reduced damage) / False Prophet's Manuscripts (stacking +20% damage amp per save). Ursa: Bear Scout's Sash / Dirty Claws. Windranger: Bladed Fletchettes (team Windrun aura) / Behemoth's Sinew. Spirit Breaker: Heavy Dice.
+- **Chapter 2 heroes** (now unlockable since Dec 10; picks from tier-list.md, analysis): Arc Warden: Attunement Core (no Double penalties). Dazzle: Dezun Charm / Gravedigger's Cloak. Invoker: Tarak's Triune Orb. KotL: Prayer Beads. Mars: Colosseum / Legion Standard. Oracle: Fatespinner's Threads (reflects 300% of reduced damage) / False Prophet's Manuscripts (stacking +15% damage amp per save). Ursa: Bear Scout's Sash / Dirty Claws. Windranger: Bladed Fletchettes (team Windrun aura) / Behemoth's Sinew. Spirit Breaker: Heavy Dice.
 
 ## Traps & warnings
 - **Gorgon's Gem on STR heroes**: it converts base STR to INT and deletes effective HP scaling.

@@ -111,8 +111,9 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 **Tip:** Aim Illuminate down the approach before the pack reaches your team. Between waves, give Chakra Magic to the ally whose next cast you need, especially when Prayer Beads can reach a second hero.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Celestial Saddle**: move_speed_duration ∅ → 4; move_speed_pct ∅ → 20
@@ -124,14 +125,25 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Celestial Saddle** now: Allies hit by Illuminate gain 20% movement speed for 4s.
 - Souvenir **Sanctified Shroud** now: Blinding Light gives allies in its area of effect a barrier that blocks all damage equal to 75% of Blinding Light's damage. The barrier lasts 150% of Blinding Light's debuff duration.
 - Souvenir **Wizard's Staff** now: While in Spirit Form, Keeper of the Light has phased movement and deals 10 + 15% of his Intelligence as magical damage per second to enemies within 250 units. Casting a spell increases the damage and radius by 50% for 6s. Stacks independently.
+- Augment NEW keeper_of_the_light_blinding_light_damage: keeper_of_the_light_blinding_light.damage 100 150 200 250
+- Souvenir augment NEW relic_wizards_staff_empower_pct: item_dark_carnival_relic_wizards_staff.empower_pct 0 0 40 50
+- Souvenir augment NEW relic_wizards_staff_empower_duration: item_dark_carnival_relic_wizards_staff.empower_duration 0 0 2 3
 - Augment REMOVED keeper_of_the_light_blinding_light_miss_rate (no longer drops)
+- Souvenir augment REMOVED relic_wizards_staff_health_restoration_pct (no longer drops)
 - Augment keeper_of_the_light_illuminate_total_damage: total_damage 80 120 160 200 → 160 240 320 400
 - Augment keeper_of_the_light_illuminate_range: range 150 225 300 375 → 200 300 400 500
 - Augment keeper_of_the_light_chakra_magic_mana_restore: mana_restore 40 60 80 100 → 100 150 200 250
-- Augment keeper_of_the_light_spirit_form_duration: duration 8 12 16 20 → 4 6 8 10
+- Augment keeper_of_the_light_spirit_form_duration: NEW stat cast_range 20 30 40 50; duration 8 12 16 20 → 4 6 8 10
 - Augment keeper_of_the_light_will_o_wisp_wisp_damage: wisp_damage 80 120 160 200 → 100 150 200 250
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
+- Souvenir augment relic_whirling_death_attributes: NEW stat armor_per_stack 0 0 0.5 1; REMOVED stat attribute_per_unit (was 0 0 0.7 1.0); REMOVED stat duration (was 0 0 2 3); NEW stat hp_regen_per_stack 0 0 0.5 1
+- Souvenir augment relic_celestial_saddle_solar_bind_duration: NEW stat move_speed_duration 0 0 1.5 2
+- Souvenir augment relic_sanctified_shroud_evasion_pct: NEW stat barrier_pct 0 0 15 20; REMOVED stat evasion_pct (was 0 0 20 25)
 - Ability **keeper_of_the_light_chakra_magic**: AbilityCooldown 30 26 22 18 → 24 20 16 12; mana_restore 105 170 235 300 → 125 200 275 350
 - Ability **keeper_of_the_light_spirit_form**: AbilityCooldown 85 80 75 → 60 50 40; duration 40.0 45.0 50.0 → 30 35 40

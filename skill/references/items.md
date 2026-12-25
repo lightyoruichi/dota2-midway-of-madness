@@ -428,7 +428,7 @@ Overrides everything above.
 Not in any pre-patch data. Shop pool unknown (compiled data): treat as possible, confirm in game.
 - **Souvenirs** (cost 0): Activates your souvenirs that can be activated.
 - **Augment** (cost 0): Use: Socket Drag this augment to an item which has a free socket to active its effect.
-- **Augment Cleanser** (cost 1000): Use: Cleanse Click to select an Eldritch augment to cleanse. A normal augment loses its Eldritch power. A full Eldritch augment is destroyed.
+- **Augment Cleanser** (cost 625): Use: Cleanse Click to select an Eldritch augment to cleanse. A normal augment loses its Eldritch power. A full Eldritch augment is destroyed.
 - **Scurry Tome** (cost 400): Passive: Endless Scurry Scurry effect becomes passive. Increases Mistwoods Wayfarer's redirect chance by 20%.
 - **Mistwoods Striders** (cost ?; = Arcane Boots + Drum of Endurance): Active: All Scurry Grants Scurry to every ally and restores 250 mana to them, anywhere on the map.  Passive: Endless Scurry Scurry effect becomes passive for the wearer.  Passive: Trailblazer Grows a tree behind you every 550 units. Trees last 12 seconds.
 - **Divine Regalia** (cost 5000; = Sacred Relic + Diadem): Passive: Exalted Increases outgoing damage by 20%. Dying destroys the item and renders the item slot inert.

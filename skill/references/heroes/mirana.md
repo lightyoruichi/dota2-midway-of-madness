@@ -99,23 +99,35 @@ Guardian Greaves, Hydra's Breath, Manta Style, Hurricane Pike, Mjollnir, Daedalu
 **Tip:** Line up Sacred Arrow with a clear lane to the Captain. With Moonlit Fletching, hold the arrow until it can finish the target, and keep Leap available if the front collapses.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
-- Souvenir **Moonlit Fletching**: damage_per_kill_pct 2 → 3
+- Souvenir **Moonlit Fletching**: damage_per_kill_pct 2 → 4
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
-- Augment mirana_starfall_damage: damage 90 135 180 225 → 100 150 200 250
-- Augment mirana_arrow_arrow_bonus_damage: arrow_bonus_damage 90 135 180 225 → 100 150 200 250
+- Augment mirana_starfall_damage: damage 90 135 180 225 → 125 190 255 320
+- Augment mirana_starfall_radius: starfall_radius 75 100 125 150 → 100 130 160 190; starfall_secondary_radius 75 100 125 150 → 100 130 160 190
+- Augment mirana_starfall_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment mirana_arrow_arrow_bonus_damage: arrow_bonus_damage 90 135 180 225 → 125 190 255 320
+- Augment mirana_arrow_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
 - Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
 - Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_moonlit_fletching_chance: damage_per_kill_pct 0 0 1 2 → 0 0 2 3
+- Souvenir augment relic_fire_remnant_damage: REMOVED stat damage (was 0 0 150 180); NEW stat remnant_primary_pct 0 0 400 500
+- Souvenir augment relic_fire_remnant_radius: REMOVED stat burst_radius (was 0 0 50 75); NEW stat immolation_primary_pct 0 0 40 50
+- [December 17th] Moonlit Fletching (Mirana): Sacred Arrow damage per Captain or Boss kill increased from 3% to 4%

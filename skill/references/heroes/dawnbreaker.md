@@ -32,9 +32,9 @@ Primary DOTA_ATTRIBUTE_STRENGTH · BaseStrength 25 · StrengthGain 3.40000 · Ba
 - fire_wreath_radius_stun: swipe_radius 40 60 80 100; smash_radius 40 60 80 100; smash_stun_duration 0.2 0.3 0.4 0.5
 - fire_wreath_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20; AbilityManaCost 4 6 8 10
 - fire_wreath_level: additional_levels 0 0 1 2
-- celestial_hammer_damage: hammer_damage 50 75 100 125; burn_damage 16 24 32 40; flare_debuff_duration 0.5 0.75 1 1.25
-- celestial_hammer_range_radius: range 150 225 300 375; flare_radius 40 60 80 100
-- celestial_hammer_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20; AbilityManaCost 4 6 8 10
+- celestial_hammer_damage: hammer_damage 65 100 135 170; burn_damage 20 30 40 50; flare_debuff_duration 0.7 1 1.3 1.6
+- celestial_hammer_range_radius: range 190 285 380 475; flare_radius 50 75 100 125
+- celestial_hammer_AbilityCooldown_AbilityManaCost: AbilityCooldown 10 15 20 25; AbilityManaCost 7 10 13 16
 - celestial_hammer_level: additional_levels 0 0 1 2
 - luminosity_heal: heal_pct 4 8 12 16; heal_pct_from_units 2 4 6 8; heal_radius 100 150 200 250
 - luminosity_bonus_damage: bonus_damage 20 30 40 50

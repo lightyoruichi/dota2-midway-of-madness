@@ -104,25 +104,39 @@ Battle Fury, Mjollnir, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, S
 **Tip:** Build Fury Swipes on the enemy that will survive the first burst. With Sharp Shredders, finish a nearby weak creep while Overpower is active to extend the buff.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
+- Souvenir **Dirty Claws**: spell_lifesteal_pct 30 → 50; stacks_applied 1 → 2
 - Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
 - Souvenir **Rampage Paws** now: When Enrage is cast, Ursa releases an Earthshock at his position, and again every 1.0s while it is active.
-- Augment ursa_earthshock_shock_radius_hop_distance: hop_distance 40 60 80 100 → 50 75 100 125; shock_radius 40 60 80 100 → 50 75 100 125
-- Augment ursa_earthshock_AbilityDamage: AbilityDamage 90 135 180 225 → 100 150 200 250
+- Augment REMOVED ursa_fury_swipes_dc_bonus_reset_time (no longer drops)
+- Augment ursa_earthshock_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment ursa_earthshock_shock_radius_hop_distance: hop_distance 40 60 80 100 → 65 100 135 170; movement_slow -4 -6 -8 -10 → -5 -8 -11 -14; shock_radius 40 60 80 100 → 65 100 135 170
+- Augment ursa_earthshock_AbilityDamage: AbilityDamage 90 135 180 225 → 125 190 255 320
+- Augment ursa_overpower_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment ursa_overpower_attack_speed_bonus_pct: attack_speed_bonus_pct 30 45 60 75 → 40 60 80 100
 - Augment ursa_fury_swipes_dc_damage_per_stack: damage_per_stack 3 4 5 6 → 8 10 12 14
-- Augment ursa_fury_swipes_dc_max_swipe_stack: max_swipe_stack 0 1 1 2 → 1 2 3 4
+- Augment ursa_fury_swipes_dc_max_swipe_stack: NEW stat bonus_reset_time 1 1.5 2 2.5; NEW stat bonus_reset_time_roshan 1 1.5 2 2.5; max_swipe_stack 0 1 1 2 → 1 2 3 4
 - Augment ursa_enrage_duration: duration 0.25 0.5 0.75 1.0 → 0.6 0.9 1.2 1.5
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_admirals_cutlass_damage_cleave: NEW stat AbilityCooldown 0 0 10 20
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_dirty_claws_stacks_applied: spell_lifesteal_pct 0 0 6 12 → 0 0 20 30
 - Ability **ursa_enrage**: AbilityCooldown 60 45 30 → 45 40 35; damage_reduction 80 → 30 40 50
+- [December 17th] Ursa: Fury Swipes max stacks changed from 6 to 6/7/8/9
+- [December 17th] Dirty Claws (Ursa): Fury Swipes stacks increased to 2, spell lifesteal increased to 50%, and augments increased to 20/30%
+- [December 17th] Ursa: Fury Swipes Max Stacks Augment and Reset Time Augment have been combined into one augment

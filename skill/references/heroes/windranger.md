@@ -115,10 +115,11 @@ Mjollnir, Daedalus, Hurricane Pike, Octarine Core, Monkey King Bar, Satanic, Bla
 **Tip:** With Scattering Prism, vary your distance to control which enemies enter the firing radius. To concentrate on a Captain, move so fewer small creeps are in range.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Sunbreeze Twine**: buff_duration 7 → 8; creep_tree_amp_pct 25 → 10; damage_amp_per_hero 12 → 20
 - Souvenir **Behemoth's Sinew**: creep_kills_per_damage 1 → ∅; damage_per_marked_kill 5 → 8; mark_duration 4 → 3; one_tooltip 1 → ∅
@@ -130,16 +131,24 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Bladed Fletchettes** now: Windrun is now a global aura that affects all allied heroes.
 - Augment windrunner_tailwind_dc_duration: duration 0.25 0.5 0.75 1 → 0.5 0.75 1 1.25
 - Augment windrunner_tailwind_dc_movespeed_bonus_max_movespeed: max_movespeed 25 50 75 100 → 40 60 80 100
-- Augment windrunner_shackleshot_dc_stun_duration: stun_duration 0.5 0.75 1.0 1.25 → 0.8 1.2 1.6 2.0
-- Augment windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange: arrow_width 10 15 20 25 → 10 20 30 40
-- Augment windrunner_powershot_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25
+- Augment windrunner_shackleshot_dc_stun_duration: stun_duration 0.5 0.75 1.0 1.25 → 1 1.5 2 2.5
+- Augment windrunner_shackleshot_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Augment windrunner_shackleshot_dc_damage_amplification: NEW stat damage 100 150 200 250; REMOVED stat stun_damage_amp_duration (was 1 2 3 4); REMOVED stat stun_damage_amp_pct (was 3 4 5 6)
+- Augment windrunner_powershot_dc_slow_slow_duration: NEW stat powershot_damage 125 190 255 320; REMOVED stat slow (was 5 10 15 20); REMOVED stat slow_duration (was 0.5 1 1.5 2)
+- Augment windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange: REMOVED stat AbilityCastRange (was 200 300 400 500); REMOVED stat arrow_range (was 200 300 400 500); arrow_width 10 15 20 25 → 13 26 39 52; NEW stat slow 13 20 27 34; NEW stat slow_duration 1.25 2 2.75 3.5
+- Augment windrunner_powershot_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment windrunner_windrun_dc_movespeed_bonus_pct: movespeed_bonus_pct 5 10 15 20 → 10 15 20 25
 - Augment windrunner_windrun_dc_AbilityDuration: AbilityDuration 0.4 0.6 0.8 1.0 → 0.75 1.0 1.25 1.5
 - Augment windrunner_focusfire_dc_AbilityDuration: AbilityDuration 2 4 6 8 → 2 3 4 5
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
 - Souvenir augment relic_sunbreeze_twine_buff_duration: buff_duration 0 0 3 4 → 0 0 2 3
 - Souvenir augment relic_behemoths_sinew_damage_per_marked_kill: damage_per_marked_kill 0 0 4 5 → 3 5 7 9
 - Souvenir augment relic_bladed_fletchettes_attack_damage_pct: attack_damage_pct 0 0 30 40 → 15 25 35 45

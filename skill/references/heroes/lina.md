@@ -131,24 +131,34 @@ Cast from the second line. With Splintered Bolt, face the high-health group befo
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Dragon Wings**: light_strike_array_pct ∅ → 50; strike_interval_distance ∅ → 250
+- Souvenir **Brightest Core**: projectile_count 5 → 7
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Dragon Wings** now: Every 250 units Dragon Slave travels, it calls down a Light Strike Array with 50% radius and damage.
-- Augment lina_dragon_slave_damage: dragon_slave_damage 60 90 120 150 → 100 150 200 250
+- Augment lina_dragon_slave_damage: dragon_slave_damage 60 90 120 150 → 125 190 255 320
+- Augment lina_dragon_slave_width: dragon_slave_width_end 30 60 90 120 → 40 80 120 160; dragon_slave_width_initial 30 60 90 120 → 40 80 120 160
+- Augment lina_dragon_slave_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment lina_light_strike_array_damage: light_strike_array_damage 50 75 100 125 → 100 150 200 250
 - Augment lina_flame_cloak_flame_cloak_duration: flame_cloak_duration 1 2 3 4 → 0 1 2 3
 - Augment lina_flame_cloak_spell_amp_magic_resistance: spell_amp 6 8 10 12 → 3 5 7 9
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
 - Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
 - Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
-- Souvenir augment relic_dancing_dragon_cast_range: bonus_cast_range 0 0 50 100 → 0 0 250 500
+- Souvenir augment relic_dancing_dragon_cast_range: bonus_cast_range 0 0 50 100 → 0 0 250 500; NEW stat light_strike_array_pct 0 0 10 20
+- Souvenir augment relic_splintered_bolt_damage: REMOVED stat bonus_damage (was 0 0 100 200)
 - Ability **lina_laguna_blade**: damage 500 650 800 → 450 600 750
+- [December 17th] Brightest Core (Lina): Fireballs increased from 5 to 7
+- [December 17th] Dragon Wings (Lina): Light Strike Array factor augment decreased from 0/0/25/50% to 0/0/10/20%

@@ -108,7 +108,7 @@ Common thread: **CM + Lina with no dedicated ranged boss carry**, too much burst
 - **Venomancer Snakekiss + attack carry** (Sniper, Troll, Muerta): heal + AS/MS buff. With Serpent Locket, attacks detonate 40% of the remaining Poison Sting.
 - **Axe Battle Hunger + melee ally**: lifesteal on all damage. With Bloody Stew it splashes heals to allies within 600.
 - **Marci + backline carry**: Bodyguard barrier (Royal Escort Sash is now 175%) and Rebound/Dispose to reposition.
-- **Oracle False Promise / Dazzle Shallow Grave + LC or Axe diver** (Ch. 2, analysis): makes the tank unkillable through boss bursts. Fatespinner's Threads turns damage reduced by Fate's Edict into a 200% AoE reflect. False Prophet's Manuscripts stacks +20% damage amp per save or revive for the rest of the stage.
+- **Oracle False Promise / Dazzle Shallow Grave + LC or Axe diver** (Ch. 2, analysis): makes the tank unkillable through boss bursts. Fatespinner's Threads turns damage reduced by Fate's Edict into a 300% AoE reflect. False Prophet's Manuscripts stacks +15% damage amp per save or revive for the rest of the stage.
 - **KotL Chakra Magic + Timbersaw / Lina / CM** (Ch. 2): mana plus flat cooldown reduction. Solves the mana-starved casters.
 - **CM Arcane Aura + Timber / Largo / Kunkka**: map-wide mana regen for mana-hungry spammers. But CM is the worst DCP hero (−6.9); bring her only if she can survive (Gorgon's Gem, Glacial Guard).
 

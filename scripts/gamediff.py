@@ -91,41 +91,56 @@ md = [f"# Game update — client {inf.get('ClientVersion')} ({inf.get('VersionDa
 # Valve's in-game "Recent Changes" panel
 notes = sorted(((k, v) for k, v in tok.items() if k.startswith("DarkCarnival_HeroSelect_RecentChanges_Notes_")),
                key=lambda kv_: [-1 if x == "Header" else int(x) for x in kv_[0].split("_Notes_")[1].split("_")])
-if notes:
-    md.append("## Valve patch notes (in-game Recent Changes)")
-    md += [f"### {v}" if k.endswith("Header") else f"- {v}" for k, v in notes]
-    md.append("")
-
 from collections import defaultdict
 per = defaultdict(list)  # hero short_name -> change lines for heroes/<slug>.md
+hero_notes = defaultdict(list)  # hero short_name -> Valve note lines
 
 # heroes
 herolist = [h.replace("npc_dota_hero_", "") for h in K("herolist")]
 base_heroes = {h["short_name"]: h for h in json.loads((B / "heroes.json").read_text())}
+hero_by_name = {**{h.replace("_", " "): h for h in herolist}, **{h["name_en"].lower(): hn for hn, h in base_heroes.items()}}
+
+
+def note_hero(v):
+    """'Axe: …' or 'Heavy Dice (Spirit Breaker): …' -> hero short_name, else None (general note)."""
+    m = re.match(r"(?:[^:]*\(([^()]+)\)|([^:(]+)):", v)
+    return hero_by_name.get((m.group(1) or m.group(2)).strip().lower()) if m else None
+
+
+assert note_hero("Heavy Dice (Spirit Breaker): x") == "spirit_breaker" and note_hero("Axe: x") == "axe" and note_hero("Slom Whistle: x") is None
+if notes:
+    md += ["## Valve patch notes (in-game Recent Changes)", "General notes only; hero notes are in each hero's file."]
+    date = ""
+    for k, v in notes:
+        if k.endswith("Header"):
+            date = v
+            md.append(f"### {v}")
+        elif note_hero(v):
+            hero_notes[note_hero(v)].append((date, v))
+        else:
+            md.append(f"- {v}")
+    md.append("")
+
+
+def notes_for(hn, body):
+    """This hero's Valve notes, minus ability-augment notes whose new values body already lists.
+    ponytail: matches values, not the ability name (Valve's names differ from the file ids)."""
+    out, body = [], re.sub(r"[^;:\n]*→", "", body)  # drop old sides
+    for date, v in hero_notes[hn]:
+        m = re.search(r" to (-?[\d.]+(?:/-?[\d.]+){2,})%?$", v)
+        if "(" in v.split(":")[0] or not (m and m.group(1).replace("/", " ") in body):
+            out.append(f"- [{date.split(',')[0]}] {v}")
+    return out
+
 pool_of = defaultdict(set)  # souvenir id -> hero short_names
 for hn, h in base_heroes.items():
     for r in h["pools"].get("souvenirs", []) + h["pools"].get("flex_souvenirs", []):
         pool_of[r].add(hn)
 new_heroes = [h for h in herolist if h not in base_heroes]
-md += ["## Roster", f"{len(herolist)} heroes. New: {', '.join(new_heroes) or 'none'}.", ""]
+md += ["## Roster", f"{len(herolist)} heroes. New: {', '.join(new_heroes) or 'none'} (abilities, souvenirs and augments in their hero files).", ""]
 
 ab_over = K("npc_abilities_override")
 affixes = K("npc_items_affixes")
-for h in new_heroes:
-    md += [f"## New hero: {h}", "Midway ability changes (vs normal Dota):"]
-    for aid, a in ab_over.items():
-        if isinstance(a, dict) and aid.startswith(h + "_"):
-            vals = flat(a.get("AbilityValues"))
-            name, desc = text(aid, vals)
-            md.append(f"- **{name}** ({aid}): {desc}")
-            if vals:
-                md.append("  - Values: " + "; ".join(f"{k} {v}" for k, v in vals.items()))
-    md.append("Skill augments:")
-    for fid, f in affixes.items():
-        if h + "_" in fid:
-            vals = flat(f.get("AbilityValues"))
-            md.append(f"- {fid.replace('item_dark_carnival_affix_', '')}: " + "; ".join(f"{k} {v}" for k, v in vals.items()))
-    md.append("")
 
 # souvenirs
 relics = {k: v for k, v in K("npc_items_relics").items() if isinstance(v, dict)}
@@ -167,17 +182,35 @@ md.append("")
 base_aff = {a["id"]: a for a in json.loads((B / "affixes.json").read_text())}
 allaff = {**affixes, **K("npc_items_souvenir_affixes"), **K("npc_items_affixes_event_npcs")}
 allaff = {k: v for k, v in allaff.items() if isinstance(v, dict) and k.startswith("item_dark_carnival_affix")}
+
+
+def owners(a):
+    """(relic id or None, heroes that can use this augment)."""
+    rel = next((r for r in pool_of if a.startswith(r.replace("item_dark_carnival_relic_", "item_dark_carnival_affix_relic_") + "_")), None)
+    return rel, (pool_of[rel] if rel else [hn for hn in base_heroes if f"affix_{hn}_" in a])
+
+
+hero_changed = defaultdict(list)  # hero short_name -> ability-augment lines, for "New since"
+
+
+def add_aug(a, line, tag=""):
+    rel, hns = owners(a)
+    if rel or not hns:
+        md.append("- " + line)
+    for hn in hns:
+        per[hn].append(("Souvenir augment " if rel else "Augment ") + tag + line)
+        if not rel:
+            hero_changed[hn].append(per[hn][-1])
+
+
 new_a = [a for a in allaff if a not in base_aff and not any(h + "_" in a for h in new_heroes)]
-md += [f"## Augments: {len(allaff)} in these files", "### New (excluding new heroes)"]
-md += [f"- {a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(f"{k} {v}" for k, v in flat(allaff[a].get('AbilityValues')).items()) for a in new_a] or ["- none"]
+md += [f"## Augments: {len(allaff)} in these files", "Hero ability augments: see each hero's file.", "### New (excluding new heroes)"]
+for a in new_a:
+    add_aug(a, f"{a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(f"{k} {v}" for k, v in flat(allaff[a].get("AbilityValues")).items()), "NEW ")
 md.append("### Removed")
 gone_a = [a for a in base_aff if a not in allaff]
 for a in gone_a:
-    line = f"{a.replace('item_dark_carnival_affix_', '')} (no longer drops)"
-    md.append("- " + line)
-    for hn in base_heroes:
-        if f"affix_{hn}_" in a:
-            per[hn].append("Augment REMOVED " + line)
+    add_aug(a, f"{a.replace('item_dark_carnival_affix_', '')} (no longer drops)", "REMOVED ")
 if not gone_a:
     md.append("- none")
 md.append("### Value changes")
@@ -186,15 +219,11 @@ for a, v in allaff.items():
     if a in base_aff and base_aff[a].get("stats"):
         old = {f"{s['target']}.{s['stat_key']}" if s.get("target") else s["stat_key"]: str(s.get("raw_value")).strip() for s in base_aff[a]["stats"]}
         new = flat(v.get("AbilityValues"))
-        common = {k: new[k] for k in new if k in old or k.split(".")[-1] in {o.split(".")[-1] for o in old}}
-        ch = [c for c in changes({k.split(".")[-1]: x for k, x in old.items()}, {k.split(".")[-1]: x for k, x in common.items()}) if "∅" not in c]
+        last = lambda d: {k.split(".")[-1]: x for k, x in d.items()}
+        ch = [re.sub(r"^(\S+) ∅ → (.*)", r"NEW stat \1 \2", re.sub(r"^(\S+) (.*) → ∅$", r"REMOVED stat \1 (was \2)", c)) for c in changes(last(old), last(new))]
         if ch:
             nchg += 1
-            line = f"{a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(ch)
-            md.append("- " + line)
-            rel = next((r for r in pool_of if a.startswith(r.replace("item_dark_carnival_relic_", "item_dark_carnival_affix_relic_") + "_")), None)
-            for hn in (pool_of[rel] if rel else [hn for hn in base_heroes if f"affix_{hn}_" in a]):
-                per[hn].append(("Souvenir augment " if rel else "Augment ") + line)
+            add_aug(a, f"{a.replace('item_dark_carnival_affix_', '')}: " + "; ".join(ch))
 if not nchg:
     md.append("- none")
 md.append("")
@@ -282,7 +311,9 @@ for b in json.loads((B / "run_data.json").read_text())["bosses"]:
     u, st = units.get(b["unit_id"], {}), b.get("stats") or {}
     new = {"hp": u.get("StatusHealth"), "armor": u.get("ArmorPhysical"), "magic_resist": u.get("MagicalResistance"), "move_speed": u.get("MovementSpeed")}
     ch = [f"{k} {st.get(k)} → {n}" for k, n in new.items() if n is not None and st.get(k) is not None and str(st.get(k)) != str(n).split(".")[0]]
-    md.append(f"- **{b['name_en']}**: " + ("; ".join(ch) if ch else "no base change"))
+    gain, hp = next((x["HPGain"] for x in u.values() if isinstance(x, dict) and "HPGain" in x), u.get("HPGain")), u.get("StatusHealth")
+    md.append(f"- **{b['name_en']}**: " + ("; ".join(ch) if ch else "no base change")
+              + (f"; +{gain} HP per difficulty step ({100 * float(gain) / float(hp):.0f}%)" if gain and hp and float(gain) else ""))
 bab = {}
 for f in ("npc_abilities_pugna_boss", "npc_abilities_morphling_boss", "npc_abilities_axe_automaton", "npc_abilities_cogliacci_boss", "npc_abilities_event_rounds", "npc_abilities_custom"):
     if (G / "npc" / f"{f}.txt").exists():
@@ -327,14 +358,22 @@ NEW = "## New since client "
 old = OUT.read_text() if OUT.exists() else ""
 oldver = re.search(r"client (\d+)", old.split("\n", 1)[0])
 if oldver and oldver.group(1) != inf.get("ClientVersion"):
-    seen, fresh, parent = set(old.splitlines()), [], None
+    old = re.sub(rf"(?ms)^{re.escape(NEW)}.*?(?=^## )", "", old)  # its own ‹was› lines are not data
+    vn = {f"- {v}" for _, v in notes}
+    seen, fresh, parent = set(old.splitlines()) | vn, [], None
     for l in md:
         if l.startswith("- "): parent = l
         if l.strip().startswith("- ") and l not in seen:
             if l.startswith("  ") and parent and parent not in fresh: fresh.append(parent)
-            prev = next((o for o in old.splitlines() if ":" in l and o.startswith(l.split(":", 1)[0] + ":")), None)
+            prev = next((o for o in old.splitlines() if ":" in l and o.startswith(l.split(":", 1)[0] + ":") and ("→" in o) == ("→" in l)), None)
             fresh.append(l + (f"  ‹was in {oldver.group(1)}: {prev.split(':', 1)[1].strip()}›" if prev and l.startswith("- ") and len(prev) < 300 else ""))
-    latest = [f"{NEW}{oldver.group(1)} (latest update; no patch notes, read from the game files. → arrows compare to the pre-Dec 10 datamine; ‹was› gives the previous client's line)"] + (fresh or ["- none"]) + [""]
+    for hn, ls in hero_changed.items():
+        f = OUT.parent / "heroes" / f"{base_heroes[hn]['name_en'].lower().replace(' ', '-')}.md"
+        was = f.read_text() if f.exists() else ""
+        names = [re.sub(r"^Augment (?:NEW |REMOVED )?", "", l).split(":")[0].split(" (")[0].replace(hn + "_", "", 1) for l in ls if f"- {l}\n" not in was]
+        if names:
+            fresh.append(f"- {base_heroes[hn]['name_en']} ability augments (values in the hero file): " + ", ".join(names))
+    latest = [f"{NEW}{oldver.group(1)} (read from the game files; Valve's own notes are in the next section. → arrows compare to the pre-Dec 10 datamine; ‹was› gives the previous client's line)"] + (fresh or ["- none"]) + [""]
 else:  # same client as last run: keep that section
     m = re.search(rf"^{re.escape(NEW)}.*?\n\n", old, re.S | re.M)
     latest = m.group(0).rstrip("\n").split("\n") + [""] if m else []
@@ -350,7 +389,9 @@ for hn in base_heroes:
     if f.exists():
         body = f.read_text().split(MARK)[0].rstrip("\n")
         lines = per[hn] or ["No value changes found for this hero's abilities, souvenirs or augments."]
-        f.write_text(body + "\n" + MARK + "\nOverrides values above. Win data in winning-builds.md is pre-patch.\n" + "\n".join("- " + l for l in lines) + "\n")
+        lines = ["- " + l for l in lines]
+        lines += notes_for(hn, "\n".join(lines))
+        f.write_text(body + "\n" + MARK + f"\nCurrent as of client {inf.get('ClientVersion')} ({inf.get('VersionDate')}). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.\n" + "\n".join(lines) + "\n")
 
 DOTA_PAK = DOTA / "dota/pak01_dir.vpk"
 NAMES = {"bex": "Bex & Bogg"}
@@ -392,6 +433,8 @@ for hn in new_heroes:
     for fid, fv in affixes.items():
         if f"affix_{hn}_" in fid:
             out.append(f"- {fid.split(f'affix_{hn}_')[1]}: " + "; ".join(f"{k.split('.')[-1]} {v}" for k, v in flat(fv.get("AbilityValues")).items()))
+    vnotes = notes_for(hn, "\n".join(out))
+    out += (["", "## Valve patch notes (values above are already current)"] + vnotes) if vnotes else []
     (HD / f"{hslug}.md").write_text("\n".join(out) + "\n")
     if f"heroes/{hslug}.md" not in index:
         ROLE = {"dawnbreaker": "Melee frontline + sustain (analysis)", "bex": "Ranged control + wave clear (analysis)"}

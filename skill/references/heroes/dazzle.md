@@ -116,10 +116,11 @@ Boots of Bearing, Guardian Greaves, Kaya and Sange, Octarine Core, Wind Waker, C
 **Tip:** Keep the frontline within Shadow Wave's bounce range. With Dezun Charm, refresh the physical barrier as Weave stacks rise, and hold Shallow Grave for lethal pressure.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
@@ -128,8 +129,16 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment dazzle_shadow_wave_damage: damage 30 45 60 75 → 60 90 120 150
 - Augment dazzle_innate_weave_armor_change: armor_change 0.4 0.6 0.8 1.0 → 0.2 0.3 0.4 0.5
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
 - Ability **Weave** now: Weave has 50% effect on enemies that cannot be disabled.

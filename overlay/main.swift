@@ -7,7 +7,13 @@ import Security
 
 // MARK: - Config
 
-let models = ["claude-opus-5-5": "Opus 5.5 (smarter)", "claude-sonnet-5-5": "Sonnet 5.5 (faster, cheaper)"]
+let models = ["claude-opus-5-6": "Opus 5.6 (smarter)", "claude-sonnet-5-6": "Sonnet 5.6 (half the cost)"]
+let defaultModel = "claude-sonnet-5-6"
+/// Saved model → a model this version offers: a retired pick moves to the newest of the same family.
+func currentModel(_ saved: String?) -> String {
+    guard let saved, models[saved] == nil else { return saved ?? defaultModel }
+    return saved.contains("opus") ? "claude-opus-5-6" : defaultModel
+}
 let difficulties = ["1 Clown", "2 Joker", "3 Jester", "4 Harlequin", "5 Puppet King", "6+ Insanity"]
 let gsiPort: UInt16 = 3070
 let maxHistory = 20   // ponytail: 10 asks per run memory, then auto-reset; add summarise-and-carry if runs feel amnesic
@@ -60,6 +66,7 @@ func coreSystem() -> String {
         .filter { $0.hasSuffix(".md") && !skipRefs.contains($0) }.sorted().map { "references/\($0)" }
     return (["SKILL.md"] + refs).map { f -> String in
         var t = read(f)
+        if f.hasSuffix("/game-update.md") { t = t.replacingOccurrences(of: section(t, "New since client"), with: "") }   // repeats lines from the sections below it
         if f.hasSuffix("/souvenirs.md") { t = t.replacingOccurrences(of: section(t, "Exclusive"), with: "## Exclusive\nIn each hero's file (sent with the hero).") }
         if f.hasSuffix("/winning-builds.md"), let r = t.range(of: "\n## ", range: t.range(of: "## Room pool")!.upperBound..<t.endIndex) {
             t = String(t[..<r.lowerBound]) + "\n\nPer-hero sections: sent with the hero's file."
@@ -221,8 +228,10 @@ enum GSI {
     /// Is the GSI payload from Midway? Checks the map block (name / customgamename) for the addon name.
     static func isMidway(_ j: [String: Any]) -> Bool {
         let m = String(describing: j["map"] ?? "").lowercased().components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
-        if m != loggedMap { loggedMap = m; log("gsi map: \(m.prefix(300))") }   // learn real field values from a live game
-        return m.contains("dark_carnival") || m.contains("midway")
+        let yes = m.contains("dark_carnival") || m.contains("midway")
+        let state = "\(yes ? "midway" : "not midway") \((j["map"] as? [String: Any])?["name"] ?? "-")"   // not the whole block: its clock changes every tick
+        if state != loggedMap { loggedMap = state; log("gsi map: \(state)") }
+        return yes
     }
 
     /// Fresh (<20 s) live data as one line, or nil.
@@ -276,7 +285,7 @@ func screenshot() throws -> Data {
 
 // MARK: - Claude API (raw HTTPS: no official Swift SDK)
 
-func buildBody(model: String, messages: [[String: Any]], stream: Bool, maxTokens: Int) -> [String: Any] {
+func buildBody(model: String, messages: [[String: Any]], stream: Bool, maxTokens: Int, skill: String? = nil) -> [String: Any] {
     var b: [String: Any] = [
         "model": model,
         "max_tokens": maxTokens,
@@ -285,7 +294,7 @@ func buildBody(model: String, messages: [[String: Any]], stream: Bool, maxTokens
         "thinking": ["type": "adaptive", "block_binding": ["prefix_mismatch_behavior": "drop_block"]],
         "fallbacks": "default",
         "system": [
-            ["type": "text", "text": "You are the dota2-midway build advisor. The user is mid-game: be terse, no preamble. This conversation is one run; remember earlier buys and picks. Skill files follow.\n\n" + coreSystem(),
+            ["type": "text", "text": "You are the dota2-midway build advisor. The user is mid-game: be terse, no preamble. This conversation is one run; remember earlier buys and picks. Skill files follow.\n\n" + (skill ?? coreSystem()),
              "cache_control": ["type": "ephemeral", "ttl": "1h"]],
         ],
         "messages": messages,
@@ -417,7 +426,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var sentHero: String?   // hero file already in this run's conversation
     let d = UserDefaults.standard
 
-    var model: String { d.string(forKey: "model") ?? "claude-sonnet-5-5" }
+    var model: String { currentModel(d.string(forKey: "model")) }
     var speak: Bool { d.object(forKey: "speak") as? Bool ?? true }
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -701,7 +710,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
             } catch { err = "⚠️ \(error.localizedDescription)" }
             let u = acc.usage
             let stats = String(format: "%.1fs", Date().timeIntervalSince(started))
-                + " · in \(u["input_tokens"] ?? 0) cached \(u["cache_read_input_tokens"] ?? 0) out \(u["output_tokens"] ?? 0)"
+                + " · in \(u["input_tokens"] ?? 0) cached \(u["cache_read_input_tokens"] ?? 0) wrote \(u["cache_creation_input_tokens"] ?? 0) out \(u["output_tokens"] ?? 0)"
             log("ask \(model): " + (err ?? "ok stop=\(acc.stop ?? "?") chars=\(acc.text.count)") + " · " + stats)
             let text = acc.text
             await MainActor.run {
@@ -732,7 +741,7 @@ if CommandLine.arguments.contains("--selftest") {
     let hs = heroes()
     precondition(hs.count >= 31, "heroes.md not parsed: \(hs.count) (skill dir \(skillDir.path))")
     let core = coreSystem()
-    precondition(core.contains("game-update.md") && core.contains("Admiral's Cutlass") && !core.contains("Shodo Sai can parry") && !core.contains("## Sniper — ") && !core.contains("community-notes.md\">") && core.count < 320_000, "core incomplete: \(core.count)")
+    precondition(core.contains("game-update.md") && core.contains("Admiral's Cutlass") && !core.contains("Shodo Sai can parry") && !core.contains("## Sniper — ") && !core.contains("community-notes.md\">") && !core.contains("\n## New since client") && core.contains("\n## Valve patch notes") && core.contains("\n## Cogliacci (true form data)") && core.count < 300_000, "core incomplete: \(core.count)")
     let o = parseOptions("A: Point Booster — Agh in 2 waves | Aghanim's Scepter | Blade Mail\nB: Blink Dagger — if you keep dying | Heart")
     precondition(o.count == 2 && o[0].count == 3 && o[1].count == 2, "options shape")
     precondition(o[0][0].name == "Point Booster" && o[0][0].why == "Agh in 2 waves" && o[0][1].why == "", "pick split")
@@ -779,33 +788,38 @@ if CommandLine.arguments.contains("--selftest") {
     precondition(GSI.isMidway(["map": ["name": "start", "customgamename": "/Steam/steamapps/common/dota 2 beta/game/dota_addons/dark_carnival"]]))
     precondition(!GSI.isMidway(["map": ["name": "dota", "customgamename": ""]]) && !GSI.isMidway([:]))
 
-    let body = buildBody(model: "claude-opus-5-5", messages: [], stream: true, maxTokens: 1)
+    precondition(currentModel(nil) == defaultModel && currentModel("claude-opus-5-5") == "claude-opus-5-6" && currentModel("claude-sonnet-5-5") == defaultModel
+                 && models.keys.allSatisfy { currentModel($0) == $0 }, "model upgrade")
+    let body = buildBody(model: defaultModel, messages: [], stream: true, maxTokens: 1)
     precondition(JSONSerialization.isValidJSONObject(body))
     precondition((body["system"] as! [[String: Any]]).count == 1, "system must stay fixed per run (no hero block)")
     print("ok heroes=\(hs.count) core=\(core.count) chars · stream parser ok · gsi: \(s)")
     exit(0)
 }
 
-/// Real 2-turn API check on the app's own path (stream + history replay + hero switch). Key stays in-process.
+/// Real 2-turn API check of every model on the app's own path (stream + history replay + hero switch). Key stays in-process.
+/// Sends one hero file instead of the whole skill, so it costs cents.
 if CommandLine.arguments.contains("--apitest") {
     guard let key = keychainGet() else { print("no key"); exit(1) }
     let hs = heroes()
-    func turn(_ msgs: [[String: Any]]) async throws -> StreamAcc {
+    func turn(_ model: String, _ msgs: [[String: Any]]) async throws -> StreamAcc {
         var acc = StreamAcc()
-        let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: buildBody(model: "claude-sonnet-5-5", messages: msgs, stream: true, maxTokens: 300)))
+        let (bytes, resp) = try await URLSession.shared.bytes(for: request(key: key, body: buildBody(model: model, messages: msgs, stream: true, maxTokens: 1000, skill: read("SKILL.md"))))
         if let h = resp as? HTTPURLResponse, h.statusCode != 200 { var d = Data(); for try await b in bytes { d.append(b) }; throw apiError(h.statusCode, d) }
         for try await line in bytes.lines { _ = try acc.feed(line) }
         return acc
     }
     Task {
         do {
+          for m in models.keys.sorted() {
             let u1: [String: Any] = ["role": "user", "content": "Test 1: hero unknown. Start with: SEEN: ? | ? | ?  then reply ok1."]
-            let a1 = try await turn([u1])
-            print("turn1 stop=\(a1.stop ?? "?") blocks=\(a1.blocks.compactMap { $0["type"] as? String }) text=\(visible(a1.text).prefix(60))")
+            let a1 = try await turn(m, [u1])
+            print("\(m) turn1 stop=\(a1.stop ?? "?") blocks=\(a1.blocks.compactMap { $0["type"] as? String }) text=\(visible(a1.text).prefix(60))")
             let u2: [String: Any] = ["role": "user", "content": heroBlock(hs.first { $0.name == "Axe" }) + "\n\nTest 2: hero is now Axe. One line: Axe's #1 item."]
-            let a2 = try await turn([u1, ["role": "assistant", "content": a1.blocks], u2])
-            print("turn2 stop=\(a2.stop ?? "?") cached=\(a2.usage["cache_read_input_tokens"] ?? 0) text=\(a2.text.prefix(120))")
-            exit(0)
+            let a2 = try await turn(m, [u1, ["role": "assistant", "content": a1.blocks], u2])
+            print("\(m) turn2 stop=\(a2.stop ?? "?") cached=\(a2.usage["cache_read_input_tokens"] ?? 0) text=\(a2.text.prefix(120))")
+          }
+          exit(0)
         } catch { print("FAIL \(error.localizedDescription)"); exit(1) }
     }
     dispatchMain()

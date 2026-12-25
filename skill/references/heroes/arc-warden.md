@@ -108,7 +108,7 @@ Mjollnir, Butterfly, Hurricane Pike, Hydra's Breath, Satanic, Wind Waker, Gleipn
 **Tip:** Put Magnetic Field around the ranged line and lay Spark Wraiths on its approach. Keep Tempest Double casting while the original stays inside the field.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
@@ -125,14 +125,20 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment arc_warden_flux_dc_duration: duration 1 2 3 4 → 1.5 3 4.5 6
 - Augment arc_warden_flux_dc_damage_per_second: damage_per_second 10 20 30 40 → 20 30 40 50
 - Augment arc_warden_magnetic_field_dc_attack_speed_bonus: attack_speed_bonus 15 30 45 60 → 20 40 60 80
-- Augment arc_warden_magnetic_field_dc_radius: radius 40 80 120 160 → 50 75 100 125
+- Augment arc_warden_magnetic_field_dc_radius: NEW stat duration 0.5 1 1.5 2; radius 40 80 120 160 → 50 75 100 125
 - Augment arc_warden_spark_wraith_dc_spark_damage_base: spark_damage_base 40 80 120 160 → 100 150 200 250
-- Augment arc_warden_spark_wraith_dc_damage_radius: damage_radius 40 80 120 160 → 75 125 175 225
+- Augment arc_warden_spark_wraith_dc_damage_radius: damage_radius 40 80 120 160 → 75 125 175 225; NEW stat radius 75 125 175 225
+- Augment arc_warden_spark_wraith_dc_AbilityCooldown_AbilityManaCost: NEW stat ministun_duration 0.2 0.3 0.4 0.5
 - Augment arc_warden_tempest_double_dc_duration: duration 2 4 6 8 → 0 3 5 7
 - Augment arc_warden_tempest_double_dc_AbilityCooldown_AbilityCastRange: AbilityCooldown 5 10 15 20 → 8 12 16 20
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
-- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_tag_team_slow: NEW stat kick_crit_pct 0 0 50 100; movement_slow_pct 0 0 0 10 → 0 0 10 20; REMOVED stat radius (was 0 0 0 100)
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
-- Souvenir augment relic_flux_repulsor_push_damage_multiplier: push_damage_multiplier 0 0 0.75 1.0 → 0 0.5 1.0 1.5
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
+- Souvenir augment relic_flux_repulsor_push_damage_multiplier: NEW stat bonus_knockback_radius 0 40 80 120; push_damage_multiplier 0 0 0.75 1.0 → 0 0.5 1.0 1.5
+- Souvenir augment relic_double_bubble_bonus_charges: NEW stat bonus_attack_range 0 15 25 35; REMOVED stat bonus_charges (was 0 0 1 2); NEW stat bonus_damage 0 15 25 35
+- Souvenir augment relic_blastfire_wraith_num_attacks: REMOVED stat num_attacks (was 0 0 -1 -2); NEW stat spark_damage_pct 0 25 50 75
 - Souvenir augment relic_attunement_core_duration_AbilityCooldown: AbilityCooldown 0 0 8 12 → 0 0 6 9

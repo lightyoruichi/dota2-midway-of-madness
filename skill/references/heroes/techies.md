@@ -114,9 +114,10 @@ Crella's Crozier, Shiva's Guard, Arcane Blink, Consecrated Wraps, Aghanim's Scep
 **Tip:** Mine the approach while the room is quiet. Throw Sticky Bomb into a tightly packed wave so the two weaker bombs from Cluster Charge still have targets nearby.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Medic Spring**: bonus_cast_range ∅ → 400
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
@@ -124,11 +125,20 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
 - Augment techies_sticky_bomb_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment techies_reactive_tazer_damage: damage 90 135 180 225 → 100 150 200 250
-- Augment techies_suicide_damage: damage 120 180 240 300 → 175 250 325 400
+- Augment techies_suicide_radius: radius 50 75 100 125 → 65 100 135 170
+- Augment techies_suicide_damage: damage 120 180 240 300 → 220 315 410 505
+- Augment techies_suicide_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_medic_spring_heal: heal_pct 0 0 20 30 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_medic_spring_heal: NEW stat bonus_cast_range 0 0 200 400; heal_pct 0 0 20 30 → 0 0 25 50
+- Souvenir augment relic_fire_remnant_damage: REMOVED stat damage (was 0 0 150 180); NEW stat remnant_primary_pct 0 0 400 500
+- Souvenir augment relic_fire_remnant_radius: REMOVED stat burst_radius (was 0 0 50 75); NEW stat immolation_primary_pct 0 0 40 50
 - New item **Sticky Bomb Tome** (cost 750): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 1 more Sticky Bombs that seek new victims within 900 units.
 - New item **Cluster Bomb** (cost ?; = Aether Lens + Chasm Stone): Passive: Cluster Charge When a Sticky Bomb explodes while attached to a target, it releases 2 more Sticky Bombs that seek new victims within 900 units.
 - New item **Reactive Tazer Tome** (cost 700): Active: Tesla Coil Places a Tesla Coil that shocks the closest enemy within 400 units every 1.0 seconds, dealing Reactive Tazer's damage, disarming it, and applying a Basic Dispel. Lasts twice as long as Reactive Tazer's duration.

@@ -131,23 +131,42 @@ Fire from the rear with a retreat lane open. With Training Scope, put the Captai
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
-- Souvenir **Sawed-off Barrel**: cooldown 10 → 8; headshot_damage_multiplier ∅ → 2; mana_cost 50 → 40
+- Souvenir **Sawed-off Barrel**: cooldown 10 → 6; distance 600 → 750; headshot_damage_multiplier ∅ → 2.5; headshot_multiplier 10 → 13; knockback_pct 50 → 65; mana_cost 50 → 30
 - Souvenir **Training Scope**: max_stacks_per_round ∅ → 5
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Zaru'Kina Cape** now: Your movement speed is uncapped.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Training Scope** now: Up to 5 Captain kills count per stage.
-- Augment sniper_shrapnel_damage: shrapnel_damage 16 24 32 40 → 20 35 50 65
+- Augment sniper_shrapnel_damage: shrapnel_damage 16 24 32 40 → 25 45 65 85
+- Augment sniper_shrapnel_radius: radius 50 75 100 125 → 65 100 135 170
+- Augment sniper_shrapnel_AbilityChargeRestoreTime_AbilityManaCost: AbilityChargeRestoreTime 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment sniper_assassinate_damage: damage 150 225 300 375 → 175 250 325 400
 - Augment sniper_concussive_grenade_damage_knockback_distance: damage 50 100 150 200 → 100 150 200 250; knockback_distance 50 100 150 200 → 100 150 200 250
 - Augment sniper_concussive_grenade_radius_slow_debuff_duration: debuff_duration 0.5 1.0 1.5 2.0 → 1.25 1.5 1.75 2.0; radius 25 50 75 100 → 50 75 100 125; slow 5 10 15 20 → 10 15 20 25
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
+- Souvenir augment relic_sawed_off_barrel_multiplier_distance: distance 0 0 150 225 → 0 0 190 285; NEW stat headshot_damage_multiplier 0 0 0.35 0.65; headshot_multiplier 0 0 4 6 → 0 0 5 8
+- Souvenir augment relic_flak_bombs_damage_pct_stun_duration: damage_pct 0 0 35 50 → 0 0 45 65; stun_duration 0 0 0.75 1 → 0 0 1 1.25
 - Ability **sniper_shrapnel**: AbilityChargeRestoreTime 25 → 25 23 21 19
+- [December 17th] Sawed-off Barrel (Sniper): Cooldown reduced from 10s to 6s
+- [December 17th] Sawed-off Barrel (Sniper): Mana cost reduced from 50 to 30
+- [December 17th] Sawed-off Barrel (Sniper): Range increased from 600 to 750
+- [December 17th] Sawed-off Barrel (Sniper): Barrel attack now deals 2.5x Headshot damage
+- [December 17th] Sawed-off Barrel (Sniper): Slow multiplier increased from 10x to 13x
+- [December 17th] Sawed-off Barrel (Sniper): Knockback increased from 50% to 65% of the multiplier
+- [December 17th] Sawed-off Barrel (Sniper): Multiplier / Distance Augment now adds 0.35/0.65 to the Headshot damage multiplier
+- [December 17th] Sawed-off Barrel (Sniper): Multiplier / Distance Augment: Slow Multiplier increased from 4/6 to 5/8
+- [December 17th] Sawed-off Barrel (Sniper): Multiplier / Distance Augment: Range increased from 150/225 to 190/285
+- [December 17th] Flak Bombs (Sniper): Damage / Stun Augment: Shrapnel damage dealt increased from 35/50% to 45/65%
+- [December 17th] Flak Bombs (Sniper): Damage / Stun Augment: Stun duration increased from 0.75/1s to 1/1.25s

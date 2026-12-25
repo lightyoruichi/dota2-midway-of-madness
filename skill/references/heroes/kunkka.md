@@ -142,11 +142,13 @@ Attack from one edge of the pack so Tidebringer cleaves through the enemies behi
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
+- Souvenir **Sea Legs**: torrent_power_pct 60 → 75
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
@@ -155,16 +157,24 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Augment kunkka_admirals_rum_ghostship_absorb_AbilityCooldown: ghostship_absorb 6 9 12 15 → 3 5 7 9
 - Augment kunkka_torrent_torrent_damage: torrent_damage 90 135 180 225 → 100 150 200 250
 - Augment kunkka_tidebringer_damage_bonus_cleave_damage: damage_bonus 35 55 75 95 → 40 70 100 130
-- Augment kunkka_x_marks_the_spot_return_damage: return_damage 75 125 175 225 → 100 150 200 250
+- Augment kunkka_x_marks_the_spot_return_damage: return_damage 75 125 175 225 → 125 190 255 320
+- Augment kunkka_x_marks_the_spot_ally_ms_armor: ally_armor 3 4 5 6 → 5 6 7 8; ally_ms 6 9 12 15 → 8 12 16 20
 - Augment kunkka_ghostship_AbilityDamage: AbilityDamage 150 225 300 375 → 160 240 320 400
 - Augment kunkka_ghostship_fleet_count: fleet_count 0 0 1 2 → 0 0 0 1
 - Augment kunkka_ghostship_cannon_ball_damage_pct: cannon_ball_damage_pct 20 25 30 35 → 10 15 20 25; num_cannon_volleys 0 1 2 3 → 0 0 1 2
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_tag_team_slow: NEW stat kick_crit_pct 0 0 50 100; movement_slow_pct 0 0 0 10 → 0 0 10 20; REMOVED stat radius (was 0 0 0 100)
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_captains_wheel_duration: torrent_storm_duration 0 0 2 3 → 0 0 1 2
+- Souvenir augment relic_claddish_cutlass_speed_stacks: NEW stat tidebringer_charges 0 0 1 2
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- [December 17th] Sea Legs (Kunkka): Torrent damage increased from 60% to 75%
+- [December 17th] Admiral's Cutlass (Kunkka): Cooldown decreased from 13s to 10s, and the Damage/Cleave augment now also reduces cooldown by 0/0/10/20%
+- [December 17th] Claddish Cutlass (Kunkka): Augment now adds 0/0/1/2 Tidebringer charges

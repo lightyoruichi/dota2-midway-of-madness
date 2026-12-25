@@ -131,15 +131,17 @@ Harpoon, Eye of Skadi, Butterfly, Daedalus, Satanic, Swift Blink, Moon Shard, Ba
 **Tip:** Leave yourself an enemy to grapple to when trading at close range. Kraw's Old Faithful makes the claw's attack a heal, so use it after taking damage if your position allows.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
 - Souvenir **Kraw's Old Faithful**: image_damage_pct ∅ → 100; image_radius_pct ∅ → 25; image_raptor_factor_pct 25 → ∅
+- Souvenir **Shadowhawk's Charm**: cooldown_reduction 3 → 4; invis_duration 3 → 4
 - Souvenir **Azwraith's Spear**: illusion_damage_out_pct -40 → -60; tooltip_illusion_damage 60 → 40
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Xin's Flame**: damage 180 → ∅; immolation_primary_pct ∅ → 50; immolation_radius ∅ → 300; immolation_tick_interval ∅ → 0.5; remnant_primary_pct ∅ → 500
@@ -150,14 +152,30 @@ Overrides values above. Win data in winning-builds.md is pre-patch.
 - Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
 - Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
 - Souvenir **Xin's Flame** now: Enemies within 300 units of you take 50% of your primary attribute as magical damage per second. Right click the remnant to dash to it and explode in a 450 unit radius. All enemies you pass through and are caught in the explosion are dealt 500% of your primary attribute as magical damage.
+- Augment NEW kez_raptor_dance_damage: kez_raptor_dance.base_damage 60 80 100 120
+- Augment kez_grappling_claw_talon_toss_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment kez_talon_toss_damage: damage 90 135 180 225 → 100 150 200 250
 - Augment kez_shodo_sai_sai_proc_vuln_chance: sai_proc_vuln_chance 3 4 5 6 → 3 5 7 9
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_admirals_cutlass_damage_cleave: NEW stat AbilityCooldown 0 0 10 20
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_tag_team_slow: NEW stat kick_crit_pct 0 0 50 100; movement_slow_pct 0 0 0 10 → 0 0 10 20; REMOVED stat radius (was 0 0 0 100)
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
 - Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
+- Souvenir augment relic_kraws_old_faithful_slash: NEW stat image_radius_pct 0 0 25 50; REMOVED stat image_raptor_factor_pct (was 0 0 10 20)
+- Souvenir augment relic_resonant_uchigatana_width: NEW stat katana_strikes 0 0 1 2; NEW stat strike_interval 0 0 10 20
+- Souvenir augment relic_fire_remnant_damage: REMOVED stat damage (was 0 0 150 180); NEW stat remnant_primary_pct 0 0 400 500
+- Souvenir augment relic_fire_remnant_radius: REMOVED stat burst_radius (was 0 0 50 75); NEW stat immolation_primary_pct 0 0 40 50
+- Souvenir augment relic_whirling_death_attributes: NEW stat armor_per_stack 0 0 0.5 1; REMOVED stat attribute_per_unit (was 0 0 0.7 1.0); REMOVED stat duration (was 0 0 2 3); NEW stat hp_regen_per_stack 0 0 0.5 1
 - Ability **kez_shodo_sai**: sai_proc_vuln_chance 24 → 22 23 24 25
+- [December 17th] Kez: Critical strike chance now increases per level, and critical strike chance augments have been increased
+- [December 17th] Shadowhawk's Charm (Kez): Cooldown reduction per mark increased from 3s to 4s
+- [December 17th] Shadowhawk's Charm (Kez): Invisibility duration increased from 3s to 4s
+- [December 17th] Kez: Added a Raptor Dance Damage Augment (60/80/100/120)
+- [December 17th] Kez: Echo Slash +1/2 Katana Strikes moved from the shop augment to the Resonant Uchigatana augment, which also reduces Echo Slash strike interval by 0/0/10/20%

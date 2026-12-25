@@ -115,29 +115,42 @@ Battle Fury, Mjollnir, Daedalus, Butterfly, Satanic, Eye of Skadi, Moon Shard, S
 **Tip:** Stay on a high-health target long enough to build Fervor. Rage Band softens a forced switch, but you still give up half your stacks each time you change targets.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Slyrak's Heart**: ranged_splash_damage_pct 50 → 35
 - Souvenir **Admiral's Cutlass**: AbilityCooldown 13.0 → 10.0; str_damage_pct ∅ → 150
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Snowball from Cobalt**: air_time ∅ → 1.0; kick_air_height ∅ → 360; kick_chance_pct ∅ → 5; kick_crit_pct ∅ → 150; kick_push_length ∅ → 1200; punch_air_height ∅ → 650; punch_chance_pct ∅ → 20; punch_crit_pct ∅ → 250
 - Souvenir **Nothl Spear**: health_cost_multiplier 2 → 1.5; health_regen_per_strength_pct 3 → 4
 - Souvenir **Yurnero's Katana**: post_swiftslash_invulnerability_duration ∅ → 0.3
 - Souvenir **Fishing Pole**: permanent_attack_range_gain None → ∅; permanent_attack_range_gain.dynamic_value ∅ → true; permanent_damage_block_gain None → ∅; permanent_damage_block_gain.dynamic_value ∅ → true
+- Souvenir **Trick Hatchets**: AbilityCooldown 3 → 2.25; axe_count 1 → 2; search_radius 700 → 875
 - Souvenir **Hypnotic Salts**: max_bonus_duration_pct ∅ → 200
 - Souvenir **Admiral's Cutlass** now: Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Snowball from Cobalt** now: Your attacks have a 20% chance to Walrus Punch for a 250% critical strike, and a 5% chance to Walrus Kick for a 150% critical strike.
 - Souvenir **Yurnero's Katana** now: You are invulnerable for 0.3s after it ends.
+- Souvenir **Berserker's Kit** now: Whirling Axes trigger an instant attack for 50% damage on each enemy hit, and always apply Berserker's Rage effects at 50% of their normal damage and duration.
 - Souvenir **Hypnotic Salts** now: Bonus duration is capped at 200% of the base duration.
 - Augment troll_warlord_whirling_axes_damage: axe_damage 90 135 180 225 → 100 150 200 250; damage 90 135 180 225 → 100 150 200 250
 - Souvenir augment relic_eldwurms_heart_duration: duration 0 0 4 5 → 0 0 2 3
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_admirals_cutlass_damage_cleave: NEW stat AbilityCooldown 0 0 10 20
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_tag_team_slow: movement_slow_pct 0 0 0 10 → 0 0 10 20
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_tag_team_slow: NEW stat kick_crit_pct 0 0 50 100; movement_slow_pct 0 0 0 10 → 0 0 10 20; REMOVED stat radius (was 0 0 0 100)
 - Souvenir augment relic_tag_team_damage: attack_speed_slow 0 0 15 20 → 0 0 30 60; physical_damage_amp_pct 0 0 8 10 → 0 0 10 20
 - Souvenir augment relic_berserkers_blood_burn: burn_damage_per_stack 0 0 9 12 → 0 0 9 18
 - Souvenir augment relic_berserkers_blood_regen: health_regen_per_strength_pct 0 0 2 3 → 0 0 3 4
 - Souvenir augment relic_bristleback_reduction: back_damage_reduction 0 0 15 20 → 0 0 5 10; side_damage_reduction 0 0 7 10 → 0 0 3 5
 - Souvenir augment relic_bristleback_quills: quill_stack_damage 0 0 8 10 → 0 0 12 15
+- Souvenir augment relic_berserkers_kit_rage_effect_pct: rage_effect_pct 0 0 30 45 → 0 0 25 50
 - New item **Pyrebrand** (cost ?; = Radiance): Passive: Commander's Aura Every second, burns enemies within 650 units for magical damage equal to your health regeneration.  Passive: Scorch Burns nearby enemies within 650 units for 60 damage per second.  Passive: Commander's Fervor Press the Attack also grants its target Commander's Aura for its duration.
+- [December 17th] Troll Warlord: Aghanim's Scepter axes cooldown reduction changed from 5s to 50%
+- [December 17th] Trick Hatchets (Troll Warlord): Ranged Form axes increased from 1 to 2
+- [December 17th] Trick Hatchets (Troll Warlord): Search range increased from 700 to 875
+- [December 17th] Trick Hatchets (Troll Warlord): Cooldown reduced from 3s to 2.25s
+- [December 17th] Berserker's Kit (Troll Warlord): Now applies an instant attack at 50% damage (same factor as the maim/ensnare effects), and augments changed from 30/45% to 25/50%

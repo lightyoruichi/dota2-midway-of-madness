@@ -135,41 +135,57 @@ Guardian Greaves, Octarine Core, Bloodstone, Refresher Orb, Shiva's Guard, Crell
 **Tip:** Line Chaos Meteor up with the pack's direction of travel. With Sol Apex Mirror, check your own position before Sun Strike: the landing point can trade places with the enemies you hit.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
-- Souvenir **Sadron's Fourfold Splinter**: ice_wall_damage_pct ∅ → 50; ice_wall_slow_pct ∅ → 50; icicle_damage_pct 80 → 100
+- Souvenir **Sadron's Fourfold Splinter**: cold_snap_bounce_radius 500 → 625; ice_wall_damage_pct ∅ → 65; ice_wall_slow_pct ∅ → 65; icicle_damage_pct 80 → 125
 - Souvenir **Buluphont's Aureal Halo**: confusion_attack_range_bonus ∅ → 150; confusion_attack_range_min ∅ → 600; confusion_attack_speed ∅ → 100; confusion_damage_pct ∅ → 25; confusion_duration_pct ∅ → 150; confusion_fake_self_attack_lifetime ∅ → 0.8; confusion_force_attack_buffer ∅ → 200; confusion_movement_speed_pct ∅ → 35
 - Souvenir **Gaster's Focusing Lens**: attack_damage_pct 75 → 100; sun_strike_burn_duration ∅ → 3; sun_strike_damage_pct ∅ → 20
 - Souvenir **Sol Apex Mirror**: charge_cooldown ∅ → 0.1; charge_think_interval ∅ → 0.5; ice_wall_damage_pct 50 → ∅; ice_wall_duration 3 → ∅; ice_wall_slow_pct 50 → ∅; meteor_burn_duration ∅ → 3; meteor_burn_pct ∅ → 100; meteor_damage_pct ∅ → 75; sun_strike_bonus_radius ∅ → 200; sun_strike_charges ∅ → 2; sun_strike_delay ∅ → 0.5
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
-- Souvenir **Sadron's Fourfold Splinter** now: Cold Snap causes icicles to fly out of its target, dealing 100% of the freeze damage to enemies they pass through and applying 50% of Ice Wall's damage and slow. If the target dies, Cold Snap bounces to the nearest enemy within 500 units.
+- Souvenir **Sadron's Fourfold Splinter** now: Cold Snap causes icicles to fly out of its target, dealing 125% of the freeze damage to enemies they pass through and applying 65% of Ice Wall's damage and slow. If the target dies, Cold Snap bounces to the nearest enemy within 625 units.
 - Souvenir **Buluphont's Aureal Halo** now: Instead of being disarmed, enemies become confused for 150% of the disarm duration. Confused enemies become ranged, gain 100 attack speed and 25% bonus damage, and attack their nearest ally, or themselves if there is no ally.
 - Souvenir **Gaster's Focusing Lens** now: Alacrity lasts 3s longer and causes attacks to become fireballs. Fireballs hit their target and continue traveling for 700 units, dealing 100% of the original attack damage to every enemy and burning them for 20% of Sun Strike's damage per second for 3 seconds.
 - Souvenir **Sol Apex Mirror** now: Sun Strike gains 2 charges, 200 radius, and lands after 0.5 seconds. Upon landing, all units within each Sun Strike are teleported to the other. All enemies hit take 75% of Chaos Meteor's damage and burn for 3 seconds.
-- Augment invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_cold_snap_dc_freeze_damage_duration: freeze_damage 7 14 21 28 → 8 16 24 32
-- Augment invoker_ghost_walk_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_ghost_walk_self_slow_health_regen: health_regen 2 4 6 8 → 4 6 8 10
-- Augment invoker_tornado_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_tornado_dc_base_damage_travel_distance: base_damage 20 40 60 80 → 100 150 200 250
+- Augment NEW invoker_forge_spirit_spirit_count: invoker_forge_spirit.extra_spirit_count_quas 0 0 0 1; invoker_forge_spirit.extra_spirit_count_exort 0 0 0 1
+- Souvenir augment NEW relic_resounding_gong_duration_attack_speed_damage: item_dark_carnival_relic_resounding_gong.confusion_duration_pct 0 0 25 50; item_dark_carnival_relic_resounding_gong.confusion_attack_speed 0 0 30 50; item_dark_carnival_relic_resounding_gong.confusion_damage_pct 0 0 10 15
+- Augment invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_cold_snap_dc_freeze_damage_duration: duration 0.35 0.7 1.05 1.4 → 0.5 1 1.5 2; freeze_damage 7 14 21 28 → 10 20 30 40
+- Augment invoker_ghost_walk_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_ghost_walk_self_slow_health_regen: health_regen 2 4 6 8 → 5 8 11 14; self_slow 4 8 12 16 → 5 10 15 20
+- Augment invoker_tornado_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_tornado_dc_base_damage_travel_distance: base_damage 20 40 60 80 → 125 190 255 320; travel_distance 135 255 375 495 → 170 320 470 620
 - Augment invoker_emp_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
 - Augment invoker_emp_dc_mana_restore_damage: damage 25 50 75 100 → 100 150 200 250; mana_restore_per_captain 15 25 35 45 → 20 30 40 50; mana_restore_per_unit 2 4 6 8 → 2 3 4 5
 - Augment invoker_emp_dc_area_of_effect: area_of_effect 45 85 125 165 → 100 125 150 175
 - Augment invoker_alacrity_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_alacrity_bonus_attack_speed_duration: bonus_attack_speed 15 25 35 45 → 16 24 32 40
+- Augment invoker_alacrity_bonus_attack_speed_duration: bonus_attack_speed 15 25 35 45 → 16 24 32 40; NEW stat bonus_damage 16 24 32 40
 - Augment invoker_chaos_meteor_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_chaos_meteor_burn_dps_travel_distance: burn_dps 7 14 21 28 → 8 16 32 40
+- Augment invoker_chaos_meteor_burn_dps_travel_distance: burn_dps 7 14 21 28 → 8 16 32 40; NEW stat main_damage 100 150 200 250
 - Augment invoker_sun_strike_dc_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
 - Augment invoker_forge_spirit_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
 - Augment invoker_forge_spirit_spirit_damage_spirit_hp: spirit_damage 9 17 25 33 → 16 24 32 40; spirit_hp 90 170 250 330 → 200 300 400 500
-- Augment invoker_ice_wall_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
-- Augment invoker_ice_wall_damage_per_second_duration: damage_per_second 9 17 25 33 → 16 24 32 40; duration 0.45 0.85 1.25 1.65 → 2.5 3.0 3.5 4
+- Augment invoker_ice_wall_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 8 12 16 20
+- Augment invoker_ice_wall_damage_per_second_duration: damage_per_second 9 17 25 33 → 20 30 40 50; duration 0.45 0.85 1.25 1.65 → 3.5 4 4.5 5
 - Augment invoker_deafening_blast_AbilityCooldown_AbilityManaCost: AbilityManaCost 4 6 8 10 → 8 12 16 20
 - Augment invoker_deafening_blast_damage_knockback_duration: damage 35 70 105 140 → 100 150 200 250; knockback_duration 0.2 0.35 0.5 0.65 → 0.4 0.6 0.8 1.0
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
+- Souvenir augment relic_frostbound_compass_damage_distance: NEW stat ice_wall_damage_pct 0 0 20 30
+- Souvenir augment relic_solar_mirror_chill_damage_duration: REMOVED stat ice_wall_damage_pct (was 0 0 20 30); REMOVED stat ice_wall_duration (was 0 0 2 3); NEW stat meteor_burn_pct 0 0 20 30; NEW stat sun_strike_bonus_radius 0 0 50 75
 - Ability **invoker_ghost_walk**: AbilityCooldown 30 → 25
+- [December 17th] Sadron's Fourfold Splinter (Invoker): Icicle damage increased from 100% to 125% of freeze damage
+- [December 17th] Sadron's Fourfold Splinter (Invoker): Ice Wall damage and slow applied increased from 50% to 65%
+- [December 17th] Sadron's Fourfold Splinter (Invoker): Cold Snap bounce radius increased from 500 to 625

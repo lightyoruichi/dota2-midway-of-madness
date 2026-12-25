@@ -137,18 +137,32 @@ Set up behind the frontline. With Arctic Coat, steer Freezing Field from that po
 Restock before Cogliacci. Neither the finale nor the Encore has a passage shrine. Reserve 500–800 gold for a life, depending on difficulty. Dying with no lives left triggers Automaton Curse. If Cogliacci boxes a teammate, switch targets together and break the box to revive them.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
-- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75
+- Souvenir **Slom Whistle**: dive_damage_strength_pct 50 → 75; hawk_base_attack_interval 4 → 3
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Olympian Gauntlets**: int_damage_pct 40 → 50
-- Souvenir **Miniature Igloo**: heal_pct 30 → 50
+- Souvenir **Frosty Locket**: nova_damage_pct 50 → 65
+- Souvenir **Miniature Igloo**: heal_pct 30 → 100
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
+- Souvenir **Miniature Igloo** now: Frostbite lasts 1 seconds longer and can target allies. Friendly Frostbite heals for 100% of its damage, and enemies that attack the target are Frostbitten for 50% of the duration.
 - Augment crystal_maiden_crystal_nova_damage: nova_damage 90 135 185 225 → 100 150 200 250
 - Augment crystal_maiden_brilliance_aura_mana_regen: base_mana_regen 0.5 0.75 1.0 1.25 → 1.0 1.25 1.5 1.75; mana_amount 50 75 100 125 → 100 150 200 250
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
 - Souvenir augment relic_wild_raptors_dive: dive_damage 0 0 10 10 → 0 0 10 20; dive_damage_strength_pct 0 0 15 20 → 0 0 50 75
-- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50
+- Souvenir augment relic_holy_persuasion_health: bonus_health 0 0 20 25 → 0 0 25 35
+- Souvenir augment relic_holy_persuasion_speed: bonus_move_speed 0 0 20 25 → 0 0 25 35; duration 0 0 3 4 → 0 0 4 5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_lightning_hands_damage: int_damage_pct 0 0 10 20 → 0 0 25 50; NEW stat proc_chance_pct 0 0 5 10
 - Souvenir augment relic_frosty_locket_damage: nova_damage_pct 0 0 20 30 → 0 0 25 50
 - Souvenir augment relic_miniature_igloo_duration_heal: heal_pct 0 0 15 30 → 0 0 25 50
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
+- [December 17th] Crystal Maiden: Frostbite damage per second increased from 100 to 100/120/140/160
+- [December 17th] Frosty Locket (Crystal Maiden): Crystal Nova damage granted to allies as barrier increased from 50% to 65%
+- [December 17th] Miniature Igloo (Crystal Maiden): Healing factor increased from 50% to 100%, and now applies to allies along the path if an enemy is targeted

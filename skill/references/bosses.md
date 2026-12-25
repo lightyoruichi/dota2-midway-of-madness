@@ -110,7 +110,7 @@ Base attack Melee · 0
 Positioning Leave room to back away when a twin enrages. Give an infested teammate space before the boss emerges.
 Moves and responses
 Rage
-Each twin has its own Rage meter. Taking damage fills it, with 35% of max HP as the meter’s damage scale. A full meter triggers Rage and strengthens Swipe.
+Each twin has its own Rage meter. Taking damage fills it, with 30% of max HP (35% before Dec 14) as the meter’s damage scale. A full meter triggers Rage and strengthens Swipe.
 Respond Watch both meters. Back away from the twin whose meter fills and stay out of its frontal Swipe.
 Duration 6 s
 Move speed bonus 300
@@ -421,7 +421,7 @@ Life gold
 +39%
 +2% / +3%
 800
-The last row shows the first Insanity tier. Each Insanity tier adds about 2 percentage points to base attack and 3 to max HP. Bosses gain only these Insanity increments, listed as attack then HP.
+The last row shows the first Insanity tier. Each Insanity tier adds about 2 percentage points to base attack and 3 to max HP. Bosses gain these Insanity increments, listed as attack then HP; the +0% rows for D1-5 are outdated, automaton bosses also gain about 6% HP per difficulty (see the end block).
 Clown Beat Cogliacci to clear the run.
 Joker Cooldowns carry over between rooms and shrines restore some health.
 Jester Shop Augments and door-prize or Crumpy Souvenirs can roll Eldritch modifiers.
@@ -443,16 +443,16 @@ Dota 2 game art © Valve Corporation.
 Overrides everything above.
 
 ### Boss stat changes (base, before difficulty scaling)
-- **Mechanical Messiah · Save Your Soul**: no base change
-- **Maelrawn's Fabrication · Anchor Management**: no base change
-- **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside**: no base change
-- **Construct of Ethreain · Rimes with Death**: no base change
-- **Rogue Replica · Clockwork Cleaver**: no base change
-- **Elemental Mimictron · Liquid Metal**: no base change
-- **The Puppet King**: no base change
-- **Silk Spinner · Silk And Destroy**: hp 4200 → 3850; move_speed 350 → 330
-- **Festering Jester · Grave Mistake**: no base change
-- **Mane Attraction · Pride and Predators**: no base change
+- **Mechanical Messiah · Save Your Soul**: no base change; +750 HP per difficulty step (6%)
+- **Maelrawn's Fabrication · Anchor Management**: no base change; +900 HP per difficulty step (6%)
+- **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside**: no base change; +500 HP per difficulty step (6%)
+- **Construct of Ethreain · Rimes with Death**: no base change; +2000 HP per difficulty step (6%)
+- **Rogue Replica · Clockwork Cleaver**: no base change; +2000 HP per difficulty step (6%)
+- **Elemental Mimictron · Liquid Metal**: no base change; +1800 HP per difficulty step (6%)
+- **The Puppet King**: no base change; +22500 HP per difficulty step (15%)
+- **Silk Spinner · Silk And Destroy**: hp 4200 → 3850; move_speed 350 → 330; +1000 HP per difficulty step (26%)
+- **Festering Jester · Grave Mistake**: no base change; +1100 HP per difficulty step (6%)
+- **Mane Attraction · Pride and Predators**: no base change; +1500 HP per difficulty step (10%)
 ### Boss ability value changes
 - **Toothy Toothums Mk2 & Teethy Teethums · Devils Inside** Open Wounds Leap: radius 350 → 275
 - **Construct of Ethreain · Rimes with Death** Linear Chain Frost: damage 1000 1150 1300 1450 1600 → 950 1100 1250 1400 1550

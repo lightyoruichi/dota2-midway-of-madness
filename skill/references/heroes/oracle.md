@@ -119,25 +119,40 @@ Boots of Bearing, Guardian Greaves, Octarine Core, Wind Waker, Consecrated Wraps
 **Tip:** Put False Promise on the ally taking the burst, then heal during its delay. With Flameweaver's Spark, account for the extra Purifying Flames each time you cast another ability.
 
 ## Dec 10 patch changes (game files)
-Overrides values above. Win data in winning-builds.md is pre-patch.
+Current as of client 7052 (Dec 23 2026). Overrides values above. [Dated] lines are Valve's notes. Win data in winning-builds.md is pre-patch.
 - Souvenir **Fundamental Threads**: tether_attack_damage_pct None → ∅; tether_attack_damage_pct.special_bonus_unique_wisp_4 ∅ → =50; tether_heal_amp 60 → 40; tether_mana_amp 60 → 40
+- Souvenir **Phoenix Ash**: egg_attacks 8 → 10
 - Souvenir **Rizzrak's Saw**: armor_max_stacks ∅ → 10; armor_per_stack ∅ → 1; armor_stack_duration ∅ → 10; attribute_per_unit 1 → ∅; damage_per_armor ∅ → 10; hp_regen_per_stack ∅ → 0.5
 - Souvenir **Wheel of Fortune**: crit_chance 30 → 35; crit_multiplier 350 → 400
 - Souvenir **Fatespinner's Threads**: radius 600 → 900; reflect_damage_pct 200 → 300
 - Souvenir **Flameweaver's Spark**: efficacy_pct 100 → 90
+- Souvenir **False Prophet's Manuscripts**: bonus_damage_amp_pct 20 → 15
 - Souvenir **Chaotic Sacrifice** now: When a stage starts, when you die, or when an allied hero dies, summon a controllable golem which lasts for 360s.
 - Souvenir **Phoenix Ash** now: After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities.
 - Souvenir **Rizzrak's Saw** now: Casting an ability whirls extremely sharp edges around you, dealing 100 + 10 times your armor as pure damage to enemies within 325 units and cutting down trees, with 16 bonus damage per tree. Being attacked grants a Reactive Armor stack for 10s, up to 10 stacks. Each stack grants 1 armor and 0.5 health regeneration.
 - Souvenir **False Prophet's Manuscripts** now: False Promise can be learned at level 1.
+- Augment oracle_diviners_deck_dc_cards_pulled: NEW stat card_bonus_pct 50 75 100 125; REMOVED stat cards_pulled (was 0 0 0 1)
+- Augment oracle_fortunes_end_dc_damage: damage 50 100 150 200 → 65 130 195 260
+- Augment oracle_fortunes_end_dc_purge_duration_radius: maximum_purge_duration 0.25 0.5 0.75 1.0 → 0.35 0.65 0.95 1.25; minimum_purge_duration 0.25 0.5 0.75 1.0 → 0.35 0.65 0.95 1.25; radius 50 75 100 125 → 65 100 135 170
+- Augment oracle_fortunes_end_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment oracle_fates_edict_dc_damage_reduction_pct: damage_reduction_pct 6 9 12 15 → 1 2 3 4
-- Augment oracle_purifying_flames_dc_damage: damage 90 135 180 225 → 100 150 200 250
-- Augment oracle_purifying_flames_dc_heal_per_second: heal_per_second 5 10 15 20 → 12 16 20 24; total_heal_tooltip 50 100 150 200 → 120 160 200 240
+- Augment oracle_purifying_flames_dc_damage: damage 90 135 180 225 → 125 190 255 320
+- Augment oracle_purifying_flames_dc_heal_per_second: heal_per_second 5 10 15 20 → 15 20 25 30; total_heal_tooltip 50 100 150 200 → 150 200 250 300
+- Augment oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20 → 10 15 20 25; AbilityManaCost 4 6 8 10 → 7 10 13 16
 - Augment oracle_false_promise_dc_duration: duration 1.0 2.0 3.0 4.0 → 1.0 1.5 2.0 2.5
 - Augment oracle_false_promise_dc_heal_amp_pct: heal_amp_pct 15 30 45 60 → 20 30 40 50
 - Augment oracle_rain_of_destiny_dc_damage_duration_radius: duration 1 2 3 4 → 0.5 1 1.5 2.0
+- Souvenir augment relic_strygwyrs_tooth_heal: max_health_on_kill 0 0 0.75 1.0 → 0 0 1 1.25
+- Souvenir augment relic_strygwyrs_tooth_blood_rite: AbilityCooldown 0 0 14 20 → 0 0 18 25; blood_rite_damage 0 0 70 100 → 0 0 90 125
 - Souvenir augment relic_aggrons_lucky_tibia_chance: refresh_pct 0 0 10 15 → 0 0 7 12
 - Souvenir augment relic_clasureme_cloak_chance: dodge_chance_pct 0 0 10 15 → 0 0 5 10; speed_duration 0 0 0.5 0.75 → 0 0 0.25 0.5
+- Souvenir augment relic_supernova_burn: burn_damage_per_second 0 0 20 40 → 0 0 25 50
+- Souvenir augment relic_sun_beam_damage: REMOVED stat beam_length (was 0 0 200 300); NEW stat damage_per_second 0 0 40 60; NEW stat heal_per_second 0 0 20 30
+- Souvenir augment relic_sun_beam_heal: REMOVED stat damage_per_second (was 0 0 40 60); REMOVED stat heal_per_second (was 0 0 20 30); NEW stat str_damage_pct 0 0 40 60; NEW stat str_heal_pct 0 0 20 30
+- Souvenir augment relic_shukuchi_damage: damage 0 0 100 150 → 0 0 150 300
+- Souvenir augment relic_whirling_death_attributes: NEW stat armor_per_stack 0 0 0.5 1; REMOVED stat attribute_per_unit (was 0 0 0.7 1.0); REMOVED stat duration (was 0 0 2 3); NEW stat hp_regen_per_stack 0 0 0.5 1
 - Souvenir augment relic_wheel_of_fortune_crit_multiplier: crit_multiplier 0 0 100 150 → 0 100 150 200
 - Souvenir augment relic_fatespinners_threads_reflect_damage_pct: reflect_damage_pct 0 0 35 50 → 0 50 100 150
 - Souvenir augment relic_pyromancers_flint_efficacy_pct: efficacy_pct 0 0 40 60 → 0 20 30 40
 - Souvenir augment relic_false_prophets_manuscripts_damage_amp: bonus_damage_amp_pct 0 0 10 15 → 0 0 5 10
+- [December 17th] False Prophet's Manuscripts (Oracle): Damage amplification per stack reduced from 20% to 15%

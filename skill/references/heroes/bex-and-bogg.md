@@ -29,7 +29,7 @@ Primary DOTA_ATTRIBUTE_INTELLECT · BaseStrength 20 · StrengthGain 2.4 · BaseA
 
 ## Souvenirs (exclusive)
 - **Bloated Bilesac**: Cosmic Horrors explode when they die, dealing 100% of Cosmic Horrors' Impact Damage and Madness to all enemies within its Impact Radius. Enemies hit are slowed by 100% for 0.2s. Lesser horrors explode for 50% of the damage, Madness, and slow duration. Augments: impact_pct
-- **Fertile Wraps**: Enemies that die while under the effects of Eldritch Grasp have a 50% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned. Augments: spawn_chance
+- **Fertile Wraps**: Enemies that die while under the effects of Eldritch Grasp have a 65% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned. Augments: spawn_chance
 - **Curse Whistle**: Allies hit by Shriek of Shuggoth are healed for its damage value and gain 40% physical and magical lifesteal for 3s. Bex also gains the lifesteal buff while Shriek of Shuggoth is active. Augments: lifesteal_pct
 - **Engorger's Orb**: The Howling Mass can be learned at level 1 and gains +1 max level. While The Howling Mass is active, each enemy Bex kills within 600 units grants +1 AoE bonus for the rest of The Howling Mass and extends its duration by 1s for captains or 0.1s for other units. Bonus duration is capped at 200% of the base duration. Augments: aoe_per_kill
 
@@ -38,9 +38,9 @@ Primary DOTA_ATTRIBUTE_INTELLECT · BaseStrength 20 · StrengthGain 2.4 · BaseA
 - cosmic_horrors_horror_stats: horror_health 80 120 160 200; horror_damage_tooltip 15 20 25 30; horror_damage_min 15 20 25 30; horror_damage_max 15 20 25 30; horror_speed 20 30 40 50
 - cosmic_horrors_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20; AbilityManaCost 4 6 8 10
 - cosmic_horrors_level: additional_levels 0 0 1 2
-- eldritch_grasp_damage: damage_per_second 10 15 20 25; pull_damage 80 120 160 200
-- eldritch_grasp_radius_slow_snap: tentacle_range 50 75 100 125; latch_range 50 75 100 125; slow_pct 8 12 16 20; pull_break_distance 50 175 100 125
-- eldritch_grasp_AbilityCooldown_AbilityManaCost: AbilityCooldown 8 12 16 20; AbilityManaCost 4 6 8 10
+- eldritch_grasp_damage: damage_per_second 13 20 27 34; pull_damage 100 150 200 250
+- eldritch_grasp_radius_slow_snap: tentacle_range 65 100 135 170; latch_range 65 100 135 170; slow_pct 10 15 20 25; pull_break_distance 65 220 125 160
+- eldritch_grasp_AbilityCooldown_AbilityManaCost: AbilityCooldown 10 15 20 25; AbilityManaCost 7 10 13 16
 - eldritch_grasp_level: additional_levels 0 0 1 2
 - shriek_damage_instances: damage 12 18 24 30; projectile_count 4 5 6 7
 - shriek_radius: projectile_width_end 30 60 90 120; radial_blast_radius 30 60 90 120
@@ -54,3 +54,6 @@ Primary DOTA_ATTRIBUTE_INTELLECT · BaseStrength 20 · StrengthGain 2.4 · BaseA
 - madness_damage: bonus_magic_damage 20 30 40 50; absolute_no_cc_damage 80 120 160 200
 - tendril_damage_attack_rate: damage 100 150 200 250; attack_rate_tooltip 8 12 16 20
 - tendril_attack_range_slow: attack_range 75 125 175 200; slow_duration 0.2 0.3 0.4 0.5
+
+## Valve patch notes (values above are already current)
+- [December 17th] Fertile Wraps (Bex): Cosmic Horror spawn chance increased from 50% to 65%

@@ -34,7 +34,7 @@ Install and first-run steps are in the [main README](../README.md#midway-for-mac
 - **Hero** and **Difficulty**: Auto reads them from the screen; pick one to override until you set it back to Auto. The last team read from the screen is shown too.
 - **New run** clears the run memory. It also resets on its own after 30 minutes without an ask, or after 10 asks.
 - **Review this run**: 3 lessons for next time, saved to `run-reviews.md`.
-- **Model**: Sonnet 5.5 (default, cheaper) or Opus 5.5 (smarter, about twice the cost). Switching starts a new run.
+- **Model**: Sonnet 5.6 (default) or Opus 5.6 (smarter, about twice the cost; Anthropic keeps its requests for 30 days). Switching starts a new run.
 - **Read answers aloud**: says Option A's first pick.
 - **Reinstall Dota GSI config**, **Set API key…**, **Quit**.
 
